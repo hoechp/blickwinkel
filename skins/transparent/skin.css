@@ -139,7 +139,7 @@ body.fest:not(.ohnerahmen) .hoch .ueber{top:37px}.hoch .menueliste{display:flex;
 .quer>.feld{grid-area:2/1/3/3;overflow-y:auto}.quer>.start{grid-area:1/1/3/3;overflow-y:auto}.quer>.ueber{grid-area:1/1/3/3}
 .quer .feld.p3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:4px;overflow:hidden}
 .quer .p3 .gegnerreihe{grid-area:1/1/6/2;max-height:100%;align-self:start}.quer .p3 .du:not(.fakten){grid-area:1/2;margin:0!important}.quer .p3 .boni{grid-area:2/2}.quer .p3 .info{grid-area:3/2;height:34px}.quer .p3 .hand[data-r]{grid-area:4/2;min-height:0;max-height:100%}.quer .p3 .ende{grid-area:5/2;height:46px}.quer .p3 .ende .knopf{min-height:36px}
-.quer .gegner{min-height:0;padding-top:3px;padding-bottom:3px}.quer .gegner .absicht{line-height:1.2}
+.quer .gegner{min-height:0;padding-top:3px;padding-bottom:3px}.quer .gegnerreihe:not(.eng) .gegner{min-height:68px}.quer .gegner .absicht{line-height:1.2}
 .quer .feld:not(.p3)>[data-r]{overflow:visible;flex:none}.quer .feld:not(.p3)>.mehr::after{display:none}
 .quer .wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.quer .hand:not(.p3 .hand){grid-template-columns:repeat(4,minmax(0,1fr))}
 .skin-transparent.quer .feld:not(.p3)>.unten{position:sticky;bottom:0;z-index:3;margin-top:auto!important}

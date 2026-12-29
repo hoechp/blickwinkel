@@ -220,3 +220,5 @@ Quer blicken die eigenen Leute nach rechts und die Gesandten nach links. Hochkan
 - **Rot: Gegner schwebten vor der Wand** (quer ab drei, hochkant bei zwei Reihen): Die Bodenkante der Kulisse folgt jetzt den Füßen (`boden` in `gruft.js`), wer weiter oben steht, steht weiter hinten. Keine neuen Bilder nötig. Geprüft in `fallen.py`.
 
 **Staffelung in Gelb (PK, 29.12.2026):** Hoch steht in beiden Reihen die Mitte hinten und etwas dunkler, nach außen kommt jeder weiter nach vorn. Quer wechseln sich in beiden Gruppen hinten und vorn ab, gezählt von der Tischmitte nach außen; der Innerste steht hinten (`tiefe` in `gelb/skin.js`). Gemälde hängen hinter allen. Geprüft in `blick.py`.
+
+**Transparent quer:** Ein Gegenüber mit nur einer Zeile Text schnitt seine Gestalt an (fiel erst mit den Schriften von Windows auf); es hat jetzt eine Mindesthöhe. Bewacht von `quer.py`.

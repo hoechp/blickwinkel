@@ -90,4 +90,4 @@ class Seite:
         except Exception: pass
         try: s.p.wait(5)
         except subprocess.TimeoutExpired: s.p.kill()
-        s.server.shutdown(); shutil.rmtree(s.dir, ignore_errors=True)
+        s.server.shutdown(); [time.sleep(.3) for _ in range(10) if os.path.exists(s.dir) and not shutil.rmtree(s.dir, ignore_errors=True) and os.path.exists(s.dir)]   # Windows gibt die Dateien verzögert frei
