@@ -167,7 +167,7 @@ STRESSER|Lastendes|Fackellöscher|Pusteblume|Klatschmaul|Handysucht
 KLEIN|Kleines|Ratte|Radieschen|Krämer|Kleinkram
 KLEIN_RUF|Kleines|Ratte|kleine Minze|Krämer|Kleinkram
 KLEIN_GIFT|Kleines Nagendes|Skorpion|Kapuzinerkresse|Torwächter|Zigarette
-TEILER|Teilbares|Schleim|Erdbeere|Erben­gemein­schaft|Unordnung
+TEILER|Teilbares|Schleim|Erdbeere|Erbengemeinschaft|Unordnung
 TEIL|Geteiltes|kleiner Schleim|Ableger|Miterbe|Haufen
 STACHEL|Erwiderndes|Stachelbestie|Rhabarber|Feilscher|Grübeln
 UHR|Sammelndes|Oger|Mais|Unterhändler|aufgeschobenes Ding
