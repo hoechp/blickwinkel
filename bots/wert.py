@@ -7,11 +7,11 @@ KERN = dict(R='R2/1 R1/1', G='G1/1 G5/1', K='K3/1 K1/1', W='W3/1 W2/1', L='L1/1 
 def laufe(n, L):
     e = '\n'.join(f"{a};{','.join(str(K.index(x.split('/')[0])) + '/' + x.split('/')[1] for x in d.split())};{','.join(str(R.index(x)) for x in r.split())}" for a, d, r in L)
     o = {}
-    for z in subprocess.run(['bau/sandkasten', str(n), *map(str, STRESS)], input=e + '\n', capture_output=True, text=True, check=True).stdout.splitlines():
+    for z in subprocess.run(['bau/sandkasten.exe', str(n), *map(str, STRESS)], input=e + '\n', capture_output=True, text=True, check=True).stdout.splitlines():
         p = re.findall(r'(\d+)%(.{5}).{4}R', z[26:]); o[z[:26].strip()] = st.mean(int(a) / 100 * (70 - int(b)) for a, b in p)      # übriges Leben, Tod = 0
     return o
 if __name__ == '__main__':
-    n, was, stufe = int(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '1'; bericht.baue('bau/sandkasten', 'bots/sandkasten.cpp')
+    n, was, stufe = int(sys.argv[1]), sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '1'; bericht.baue('bau/sandkasten.exe', 'bots/sandkasten.cpp')
     N = K[2:] if was == 'karten' else R; art = lambda x: w.KARTEN[x]['art'] if was == 'karten' else w.REGELN[x][2][0]
     L = [('0 allein', '', '')] + [('0 ' + a, d, '') for a, d in KERN.items()]
     for x in N: k, r = (f'{x}/{stufe} {x}/{stufe}', '') if was == 'karten' else ('', x); L += [(x + ' a', k, r), (x + ' b', KERN[art(x)] + ' ' + k, r)]

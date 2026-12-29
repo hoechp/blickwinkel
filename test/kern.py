@@ -2,7 +2,7 @@
 import subprocess, os, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path[:0] = ['.', 'bots']; import bericht, erzeuge, werkzeug
 erzeuge.schreibe(); import werte; NN = 'static const char *KNAME[] = {%s}, *GNAME[] = {%s};' % (','.join(f'\"{k}\"' for k in werte.KARTEN), ','.join(f'\"{k}\"' for k in werte.GEGNER))
-open('bau/pruef.c', 'w').write(r'''
+open('bau/pruef.c', 'w', encoding='utf-8').write(r'''
 #include "../kern/bot.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -100,4 +100,4 @@ int main(int c, char **v) {
     printf("Kern: %lu Eingaben, %lu Kampfzustände geprüft, %lu Ansagen genau eingetroffen, Lebensverlust in %lu Schritten und %lu Siegen richtig gezählt, %lu Rückwegbegegnungen wie liegen gelassen, %lu gezielte Fälle, alles in Ordnung\n", n_zug, n_kampf, n_an, n_weh, n_sieg, n_rueck, n_gez); return 0;
 }'''.replace('@NAMEN@', NN))
 f = ['-std=gnu11', '-O2', '-g', '-fsanitize=address,undefined', '-fno-sanitize-recover', '-Ikern', '-Ibau/gen', '-w']
-subprocess.run([werkzeug.cc(), *f, 'bau/pruef.c', 'kern/kern.c', 'kern/bot.c', '-o', 'bau/pruef'], check=True); r = subprocess.run(['bau/pruef'], capture_output=True, text=True); print(r.stdout[-600:], r.stderr[-1500:]); sys.exit(r.returncode)
+subprocess.run([werkzeug.cc(), *f, 'bau/pruef.c', 'kern/kern.c', 'kern/bot.c', '-o', 'bau/pruef.exe'], check=True); r = subprocess.run(['bau/pruef.exe'], capture_output=True, text=True); print(r.stdout[-600:], r.stderr[-1500:]); sys.exit(r.returncode)

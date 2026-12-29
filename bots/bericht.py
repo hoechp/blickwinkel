@@ -2,13 +2,13 @@
 import json, os, statistics as st, subprocess, sys, collections, time
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, '.')
 import erzeuge, werkzeug, werte as w
-def baue(ziel='bau/balance', quelle='bots/balance.cpp'):
+def baue(ziel='bau/balance.exe', quelle='bots/balance.cpp'):
     erzeuge.schreibe(); q = ['kern/kern.c', 'kern/kern.h', 'kern/zustand.def', 'kern/bot.c', 'kern/bot.h', quelle, 'bau/gen/werte.h']
     if os.path.exists(ziel) and os.path.getmtime(ziel) > max(map(os.path.getmtime, q)): return
     f = ['-O3', '-march=native', '-DSTUMM', '-Ikern', '-Ibau/gen', '-w']
-    subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/kern.c', '-o', 'bau/kern.o'], check=True); subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/bot.c', '-o', 'bau/bot.o'], check=True); subprocess.run(['g++', '-std=c++17', *f, quelle, 'bau/kern.o', 'bau/bot.o', '-o', ziel, '-lpthread'], check=True)
+    subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/kern.c', '-o', 'bau/kern.o'], check=True); subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/bot.c', '-o', 'bau/bot.o'], check=True); subprocess.run([werkzeug.cxx(), '-std=c++17', *f, quelle, 'bau/kern.o', 'bau/bot.o', '-o', ziel, '-lpthread'], check=True)
 def spiele(n, bots, saat=1000):
-    baue(); L = list(w.BOTS); P = [json.loads(z) for z in subprocess.run(['bau/balance', str(n), str(saat), *(str(L.index(b.upper())) for b in bots)], capture_output=True, text=True, check=True).stdout.splitlines()]
+    baue(); L = list(w.BOTS); P = [json.loads(z) for z in subprocess.run(['bau/balance.exe', str(n), str(saat), *(str(L.index(b.upper())) for b in bots)], capture_output=True, text=True, check=True).stdout.splitlines()]
     for x in P: x['bot'] = L[x['bot']]
     return P
 q = lambda l, p: sorted(l)[min(len(l) - 1, int(len(l) * p))]

@@ -84,5 +84,5 @@ def pruefe():
     if f: raise SystemExit('\n'.join(f))
 def schreibe():
     pruefe(); os.makedirs('bau/gen', exist_ok=True); t = kopf()
-    if not os.path.exists('bau/gen/werte.h') or open('bau/gen/werte.h').read() != t: open('bau/gen/werte.h', 'w').write(t)
+    if not os.path.exists('bau/gen/werte.h') or open('bau/gen/werte.h').read() != t: open('bau/gen/werte.h', 'w', encoding='utf-8', newline='\n').write(t)
 if __name__ == '__main__': schreibe(); print('werte.h geschrieben')

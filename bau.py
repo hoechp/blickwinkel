@@ -7,7 +7,7 @@ subprocess.run([werkzeug.clang(), '--target=wasm32', '-O3', '-std=gnu11', '-nost
                 '-Wl,--no-entry', '-Wl,--export-dynamic', '-Wl,--strip-all', '-Wl,-z,stack-size=262144', '-o', 'bau/kern.wasm', 'kern/kern.c', 'kern/bot.c', 'skins/bruecke.c'], check=True, env=werkzeug.umgebung)
 lies = lambda p: open(p, encoding='utf-8').read()
 WEB, PROBE = os.environ.get('WEB', 'bau/web'), bool(os.environ.get('PROBE'))   # PROBE: eigenständige Seite zum Ausprobieren, ohne Offline-Dienst und mit eigenem Speicher
-skins = [d for d in sorted(glob.glob('skins/*/')) if os.path.exists(d + 'skin.js') and not d.startswith('skins/_')]
+skins = [d for d in werkzeug.dateien('skins/*/') if os.path.exists(d + 'skin.js') and not d.startswith('skins/_')]
 seite = lies('skins/seite.html')
 def spalten(datei):
     """worte.txt, saetze.txt, namen.txt -> je Spalte ein Verzeichnis: Kern, Rot, Grün, Gelb, Blau"""
@@ -33,7 +33,7 @@ def reden():
 # fertige Bilder der Welten: skins/<welt>/bilder/….webp -> b/<inhalt>.webp; der Name nach Inhalt spart dem Handy das erneute Laden
 import hashlib, shutil
 BILDER = {}; os.makedirs(WEB + '/b', exist_ok=True)
-for p in sorted(glob.glob('skins/*/bilder/**/*.webp', recursive=True)):
+for p in werkzeug.dateien('skins/*/bilder/**/*.webp'):
     n = p[6:-5].replace('/bilder/', '/'); z = 'b/' + hashlib.sha1(open(p, 'rb').read()).hexdigest()[:10] + '.webp'; BILDER[n] = z
     if not os.path.exists(f'{WEB}/{z}'): shutil.copy(p, f'{WEB}/{z}')
 for p in glob.glob(WEB + '/b/*'):
@@ -41,7 +41,7 @@ for p in glob.glob(WEB + '/b/*'):
 # Klang: skins/<welt>/klang.txt sagt, was wann klingt; die Tondateien liegen in skins/<welt>/klang/ (oder zum Probehören in KLANG=<ordner>/<welt>/). Ohne Dateien bleibt alles still.
 def klang():
     da, plan = {}, {}
-    for d in sorted(glob.glob('skins/*/klang.txt')):
+    for d in werkzeug.dateien('skins/*/klang.txt'):
         w = d.split('/')[1]; ort = f"{os.environ['KLANG']}/{w}" if os.environ.get('KLANG') else f'skins/{w}/klang'; dat = {os.path.basename(p)[:-4]: p for p in glob.glob(ort + '/*.ogg')}; fehlt = set(); P = dict(auf={}, kulisse=[], zufall=[], musik=[], zeit={})
         if not dat: continue
         for nr, z in enumerate(lies(d).split('\n'), 1):
@@ -70,7 +70,7 @@ import datetime, hashlib, shutil
 NAME = 'Blickwinkel'; SYMBOLE = ['symbol-192.png', 'symbol-512.png', 'symbol-voll-192.png', 'symbol-voll-512.png']
 app = lies('app/app.js'); sw = lies('app/sw.js'); inhalt = hashlib.sha1((seite + app + sw).encode()).hexdigest()[:6]
 fassung = datetime.datetime.now().strftime('%d.%m. %H:%M'); seite = seite.replace('/*FASSUNG*/', fassung).replace('/*INHALT*/', inhalt); d = erzeuge.daten()
-os.makedirs(WEB, exist_ok=True); schreib = lambda p, t: open(p, 'w', encoding='utf-8').write(t)
+os.makedirs(WEB, exist_ok=True); schreib = lambda p, t: open(p, 'w', encoding='utf-8', newline='\n').write(t)
 if PROBE:                                                    # eigener Speicher: die Probe rührt den Spielstand der App nicht an
     NAME += ' Vorschau'; eigen = "<script>{const l=localStorage,v='vorschau-';Object.defineProperty(window,'localStorage',{value:{getItem:k=>l.getItem(v+k),setItem:(k,w)=>l.setItem(v+k,w),removeItem:k=>l.removeItem(v+k)}})}</script>"
     schreib(WEB + '/index.html', seite.replace('<!--KOPF-->', '<link rel="manifest" href="manifest.json"><link rel="icon" href="symbol-192.png">' + eigen).replace('<!--APP-->', '').replace('<title>Blickwinkel<', f'<title>{NAME}<')); [shutil.copy('app/' + p, WEB) for p in SYMBOLE]

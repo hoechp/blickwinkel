@@ -1,6 +1,6 @@
 """Neue Sätze prüfen und übernehmen. python3 test/saetze.py <neue datei> [nimm]
    Vergleicht jede Zelle mit skins/saetze.txt: gleiche Schlüssel, fünf Spalten, nur bekannte Platzhalter, wichtige Zahlen noch drin, Klammern heil, keine fremden Wörter, nicht zu lang.
-   Ohne „nimm“ nur Bericht; mit „nimm“ werden alle fehlerfreien Zellen übernommen (danach sh test/alles.sh)."""
+   Ohne „nimm“ nur Bericht; mit „nimm“ werden alle fehlerfreien Zellen übernommen (danach python3 test/alles.py)."""
 import collections, os, re, sys
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ALT = W + '/skins/saetze.txt'; SP = ('Kern', 'Rot', 'Grün', 'Gelb', 'Blau'); SK = ('transparent', 'rot', 'gruen', 'gelb', 'blau')
 exec('\n'.join(l for l in open(W + '/test/worte.py', encoding='utf-8') if re.match('KERN|FREMD|ERLAUBT', l)), globals())

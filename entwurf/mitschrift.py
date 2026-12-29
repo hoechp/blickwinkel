@@ -17,9 +17,9 @@ def baue():
     e('if (m > 0) { A(g_leben)[j] += m;', '{ A(g_leben)[j] += m > 0 ? m : 0; ereignis(113, j, m > 0 ? m : 0, stark(n)); } if (m > 0) {')
     e('{ treffer_du(angriff(g, n));', '{ ereignis(114, g, angriff(g, n), (i16)stark(n + A(g_wut)[g])); treffer_du(angriff(g, n));'); e('A(g_lim)[g]; if (n > l) n = l;', 'A(g_lim)[g]; if (n > l) { ereignis(115, g, n, l); n = l; }')
     e('if (kampfstress()) stresse(', 'if (kampfstress()) ereignis(116, V(k_weh), 0, 0), stresse(')
-    open('bau/mit_kern.c', 'w').write(t); subprocess.run([werkzeug.cc(), '-std=gnu11', '-O2', '-w', '-Ikern', '-Ibau/gen', 'bau/mit_kern.c', 'kern/bot.c', 'entwurf/mitschrift.c', '-o', 'bau/mitschrift'], check=True); os.chdir(alt)
+    open('bau/mit_kern.c', 'w').write(t); subprocess.run([werkzeug.cc(), '-std=gnu11', '-O2', '-w', '-Ikern', '-Ibau/gen', 'bau/mit_kern.c', 'kern/bot.c', 'entwurf/mitschrift.c', '-o', 'bau/mitschrift.exe'], check=True); os.chdir(alt)
 def laufe(zeilen):
-    r = subprocess.run([W + '/bau/mitschrift'], input='\n'.join(zeilen) + '\n', capture_output=True, text=True, timeout=110); assert r.returncode == 0, r.stderr
+    r = subprocess.run([W + '/bau/mitschrift.exe'], input='\n'.join(zeilen) + '\n', capture_output=True, text=True, timeout=110); assert r.returncode == 0, r.stderr
     l, akt = [], []
     for z in r.stdout.splitlines():
         d = json.loads(z)

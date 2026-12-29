@@ -13,7 +13,7 @@ Läuft im Browser, hoch und quer, installierbar und ohne Netz. Alles auf Deutsch
 ## Bauen
 ```
 python3 bau.py          # ergibt bau/deckbau.html (eine Datei) und bau/web (installierbar)
-sh test/alles.sh        # alle Prüfungen
+python3 test/alles.py   # alle Prüfungen
 ```
 Gebraucht werden Python und clang mit wasm-ld, für die Prüfungen ein Chromium-Browser. Mehr in [LIESMICH.md](LIESMICH.md).
 

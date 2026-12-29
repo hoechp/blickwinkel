@@ -26,14 +26,14 @@ Was das Spiel sein soll, steht in `KONZEPT.md`, der aktuelle Ideenstand in `ARBE
 - `python3 bau.py` → `bau/deckbau.html` (eine Datei, läuft ohne Netz) · `python3 snes/bau.py` → `bau/deckbau.sfc`
 - `python3 test/saetze.py <datei> [nimm]` prüft neue Sätze (Platzhalter, fremde Wörter, Länge) und übernimmt die fehlerfreien; `test/zaeh.py finger|speicher|lang` spielt mit wilden Fingern, kaputtem Speicher und sehr langen Partien
 - `python3 test/anzeige.py` vergleicht, was die Anzeige verspricht, mit dem, was der Kern danach tut; `python3 test/start.py [ordner]` prüft (und fotografiert) alle Titelseiten
-- `sh test/alles.sh` prüft Kern, Skins, Handybedienung, alle Welten in Hoch- und Querformat, Tablet und App; mit Zahl zusätzlich SNES: `sh test/alles.sh 8`
-- `sh veroeffentliche.sh` prüft alles und stellt die App nach `~/apps/blickwinkel`; ausgeliefert wird sie von dort über HTTPS, bisher nur im privaten Netz. Installierte Apps holen sie beim nächsten Öffnen; ändert sie Regeln oder Werte, erst nach der laufenden Partie
+- `python3 test/alles.py [so viele zugleich]` prüft Kern, Skins, Handybedienung, alle Welten in Hoch- und Querformat, Tablet und App; währenddessen nicht neu bauen. `test/snes.py` prüft die ruhende SNES-Fassung
+- `python3 veroeffentliche.py` prüft alles und stellt die App in das Ziel aus `lokal.json` (Ordner oder `rechner:ordner` über ssh); ausgeliefert wird sie von dort über HTTPS, bisher nur im privaten Netz. Installierte Apps holen sie beim nächsten Öffnen; ändert sie Regeln oder Werte, erst nach der laufenden Partie
 - `python3 test/welten.py <welt> [breite höhe [mass]]` eine Welt in beliebiger Größe: 1178 Zustände auf Abgeschnittenes, dazu echte Berührungen (`mass`: nur Maße)
 - `python3 test/hoch.py [höhe] [bild-ordner]` Hochformat 360 Punkte breit (übliche Handybreite)
 - `sh bots/runde.sh` ein ganzer Messdurchgang (rund 20 s)
 
 ## Was man braucht
-Python 3.11 oder neuer, clang mit wasm-ld (LLVM ab 14), einen Browser (Chromium, Chrome oder Edge), einen C-Compiler für die Kernprüfung, ffmpeg nur für neue Klänge, Pillow nur für neue Bilder. `werkzeug.py` findet sie unter Linux und Windows selbst; Abweichendes steht in `lokal.json` (nicht im Repo). Unter Windows vorher `PYTHONUTF8=1` setzen. Alles, was entsteht, landet in `bau/`.
+Python 3.11 oder neuer, clang mit wasm-ld (LLVM ab 14), einen Browser (Chromium, Chrome oder Edge), einen C-Compiler für die Kernprüfung, ffmpeg nur für neue Klänge, Pillow nur für neue Bilder. `werkzeug.py` findet sie unter Linux und Windows selbst; Abweichendes steht in `lokal.json` (nicht im Repo). Unter Windows: `winget install Git.Git LLVM.LLVM MartinStorsjo.LLVM-MinGW.UCRT`. Alles, was entsteht, landet in `bau/`.
 
 ## Erweitern
 **Karte, Regel, Gegner, Kampf:** Zeile in `werte.py`. Ein neuer Gegner braucht außerdem je eine Zeile in `skins/reden.txt`. Neue Wirkungen: Kürzel in `erzeuge.py` (`OPS`), Verhalten in `kern.c` (`spiele`), Text in `skins/worte.txt`, Name eines Gegners in `skins/namen.txt`, seine Glasgestalt in `skins/transparent/glas.js`. `test/worte.py` sucht in allen Ansichten nach fremden Wörtern, `test/skins.py` meldet jedes Kürzel ohne Text.

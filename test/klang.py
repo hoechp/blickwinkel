@@ -8,7 +8,7 @@ HELFER = re.search(r'HELFER = """(.*?)"""', open(W + '/test/skins.py', encoding=
 # alle Anlässe, die der Rahmen kennt; steht in einer Tabelle ein anderer, klingt er nie
 KENNT = set('karte ziehen ziehen:nach treffer treffer:schwer prallt zehrt schutz gegner:schutz abwehr wunde wunde:schwer gift gift:du heil besiegt besiegt:boss sieg flucht wut ruf klau bricht stress weg weg:kampf weg:tausch weg:boss umkehr dazu helfer hilft bau sturm wert wert:1 wert:2 wert:3 wert:4 kippt vorhaben gewonnen heim lohn lohn:karte lohn:nichts verbessern entsorgen kopie tausch rast abbau regel behalten aufbruch ende'.split())
 WANN = set('immer anfang kampf boss heim ende weg rueckweg stress licht gefahr tief fruehling sommer herbst winter kueche bahn buero laden sofa bett'.split())
-import glob; tab = {p.split('/')[-2]: open(p, encoding='utf-8').read().split('\n') for p in glob.glob(W + '/skins/*/klang.txt')}; fremd = []; namen = {}
+import glob; tab = {p.split('/')[-2]: open(p, encoding='utf-8').read().split('\n') for p in browser.werkzeug.dateien(W + '/skins/*/klang.txt')}; fremd = []; namen = {}
 for w, l in tab.items():
     for z in l:
         if not z.strip() or z[0] in '#!': continue
@@ -24,7 +24,7 @@ O = tempfile.mkdtemp(prefix='klang_', dir=W + '/bau'); Q = sys.argv[1] if len(sy
 try:
     echt = all(glob.glob(f'{W}/skins/{w}/klang/*.ogg') for w in tab)
     if Q == O + '/ton' and echt:                              # die Klänge des Spiels selbst
-        os.makedirs(Q); [os.symlink(f'{W}/skins/{w}/klang', f'{Q}/{w}') for w in tab]
+        os.makedirs(Q); [shutil.copytree(f'{W}/skins/{w}/klang', f'{Q}/{w}') for w in tab]
     elif Q == O + '/ton':
         p = []
         for w, n in namen.items():
