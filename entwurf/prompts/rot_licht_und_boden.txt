@@ -5,13 +5,13 @@ Hochkant sieht man den Helden im Verlies von schräg hinten, die Gegner stehen v
 1. Held neu beleuchtet
 Vorlage: alle 30 Bilder held0_*, held1_*, held2_* in skins/rot/bilder/figuren_hoch.
 - Figur, Haltung, Umriss, Lage im Bild und Tuschestil bleiben gleich, nur das Licht ändert sich. Die Bilder müssen sich deckungsgleich austauschen lassen.
-- Licht kommt von der Fackel: links neben ihm, etwa in Kopfhöhe, ein Stück vor ihm. Warm beleuchtet sind nur Flächen, die zu ihr zeigen: linker Arm, linke Seite von Kopf und Schulter, linke Kanten von Umhang, Rüstung und Bein.
+- Licht kommt nur von der Fackel: Er hält sie links neben sich hoch, ein Stück vor sich, sie leuchtet also schräg von oben auf ihn herab. Warm beleuchtet sind nur Flächen, die zu ihr zeigen: linker Arm, Kopf und Schulter oben links, linke Kanten von Umhang, Rüstung und Bein.
 - Rücken und rechte Seite liegen im Schatten: tiefes, dunkles Rot und kühles Dunkelgrau, nicht reines Schwarz. Falten, Rüstung und Waffe bleiben auf dem Handy erkennbar. Ein feiner Lichtrand rechts darf ihn vom Hintergrund lösen.
 - Bei Angriff, Abwehr, Treffer und Schwäche ist keine Fackel zu sehen. Das Licht kommt trotzdem von derselben Stelle.
 - Die Fackel bleibt ohne Flamme, die zeichnet das Spiel.
 
 2. Sein Schatten, je Haltung eine eigene Datei
-- Stell dir den Helden als Körper im Raum vor, von der Fackel aus gesehen: Sie sieht ihn von seiner linken Seite. Dieser Umriss mit Kopf, Umhang und Waffe liegt auf dem Boden. Als Hilfe zeigt skins/rot/bilder/figuren dieselben Haltungen von der Seite.
+- Aus dem Umriss von hinten lässt er sich nicht ableiten. Stell dir den Helden als Körper im Raum vor, von der Fackel aus gesehen: von seiner linken Seite und schräg von oben. Was sie so sieht, liegt als Schatten auf dem Boden: Kopf, Schultern, Arme, Umhang, Waffe, auch Einzelheiten, die von hinten verdeckt sind. Als Hilfe zeigt skins/rot/bilder/figuren dieselben Haltungen von der Seite. Die Ausgestaltung ist deine künstlerische Freiheit, solange er glaubhaft zur Fackel passt.
 - Er beginnt genau an den Füßen, fällt nach rechts und leicht nach vorn, wird mit der Entfernung größer, weicher und blasser. Man soll den Helden darin erkennen, kein Oval und keine Kopie der Rückenansicht. Fackel und Flamme werfen keinen Schatten.
 - Format: 1440 × 960, durchsichtig, nur Schwarz mit Deckkraft. Das Figurenbild (720 × 720) liegt darin bei x 240 bis 960, y 0 bis 720. Zeichne die Figur nicht mit. Name: wie die Figur mit _schatten.
 
