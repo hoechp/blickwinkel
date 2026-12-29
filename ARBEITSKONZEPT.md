@@ -71,4 +71,4 @@ Stand 29.12.2026. Gebaut und ausgerollt.
 Gestaltungsregel: Die Sache muss zu den Zügen der Farbe passen (Rot schlägt, also braucht es eine Gestalt, kein Geröll).
 Gelb, Grün und Blau dürfen nirgends wie Kampf wirken; Abschlüsse werden kurz gefeiert (PK, 29.12.2026).
 Nächster Schritt: PK spielt die ausgerollte Fassung, danach nur noch Feinschliff und Balance. Die Farm hat seit 29.12. die Zeichnung von Codex (Wahl PK). In Arbeit bei anderen: Rot-Figuren fürs Hochformat von Codex.
-Ausgerollt ist seit 29.12.2026 die Fassung 17:21. Bis dahin ging jede Deckung für Schiff, Barrikade, Prachtkürbis und Urlaubsplan versehentlich an den Spieler; PKs Eindruck, das Aufbauen dauere ewig, stammt aus dieser Zeit.
+Ausgerollt ist seit 29.12.2026 die Fassung 19:25. Bis zur Fassung 17:21 ging jede Deckung für Schiff, Barrikade, Prachtkürbis und Urlaubsplan versehentlich an den Spieler; PKs Eindruck, das Aufbauen dauere ewig, stammt aus dieser Zeit.
