@@ -10,7 +10,7 @@ window.nr=(...g)=>DATEN.kaempfe.findIndex(k=>k.g.map(x=>DATEN.gegner[x].id).join
 window.kreuz=(...ids)=>{setz({phase:api.C.P_WEG,w_n:3,w_art:[0,0,0],w_id:[...ids,0,1,2].slice(0,3),w_beute:[8,8,9],w_stress:[1,0,1],w_da:1,dazu:0});aktiv.zeige(api,[])};
 window.rein=id=>{kreuz(id);api.zug(api.C.T_WAHL,0)};
 window.runde=()=>api.zug(api.C.T_FERTIG);
-window.ruhe=()=>{for(const k of ['x_rue','x_gift','x_treffer','x_weh','x_heim','x_dazu','x_gut','x_bau','x_wert','x_uhr'])for(const w of ['rot','gruen','gelb','blau'])wissen[w+k]=1};
+window.ruhe=()=>{for(const k of ['x_rue','x_gift','x_treffer','x_weh','x_heim','x_dazu','x_gut','x_bau','x_wert','x_uhr'])for(const w of ['rot','gruen','gelb','blau'])wissen[w+k]=1;for(const k of ['x_schwere','x_schwund','x_nachwirkung'])wissen['transparent'+k]=1};
 window.neu=(skin,ziel=1)=>{ruhe();api.ui.o=null;skinWechsel(SKINS.find(x=>x.id==skin));api.erster=false;api.neu([1000,4660],[]);api.zug(api.C.T_WAHL,ziel);api.zug(api.C.T_WAHL,0);setz({leben:52,stress:9});};
 """
 LAGE = {  # Name: Handlung

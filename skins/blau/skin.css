@@ -72,7 +72,7 @@
 .skin-blau .notiz{position:absolute;left:0;right:0;z-index:6;bottom:6px;padding:0 10px 0 10px;justify-content:flex-end}.skin-blau .notiz .knopf{flex:0 1 auto;padding:6px 14px;background:#fff6c9!important;color:#2b2a1c!important;border:0!important;border-radius:3px;box-shadow:0 3px 8px #0007}
 .skin-blau .nacht .kulisse.foto{filter:brightness(.42) saturate(.7) hue-rotate(10deg)}.skin-blau .nacht.nah .kulisse.foto{filter:brightness(.4) blur(5px)}
 .skin-blau .info .selbst{display:inline;background:none}.skin-blau .n1.inhalte:has(.gesendet){grid-template-rows:minmax(0,1fr) auto}.skin-blau .n2.inhalte:has(.gesendet){grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}
-.skin-blau .satz .mal{font-weight:600;font-size:.82em;opacity:.7;white-space:nowrap}
+.skin-blau .satz .mal{display:inline-block;padding:0 6px;border-radius:9px;background:#dbe7fb;color:#1d4fa3;font-weight:700;font-size:.8em;line-height:1.4;white-space:nowrap}
 /* Antippbares im Foto: Tasse am Frühstückstisch, Stift auf dem Schreibtisch, Fernbedienung auf dem Couchtisch */
 .skin-blau .mitfoto:is(.ort-kueche,.ort-buero,.ort-sofa) .griff{right:auto;bottom:auto}.skin-blau .mitfoto.ort-kueche .griff{left:56%;top:59%}.skin-blau .mitfoto.ort-buero .griff{left:76%;top:54%}.skin-blau .mitfoto.ort-sofa .griff{left:22%;top:72%}
 

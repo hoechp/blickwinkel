@@ -3,7 +3,7 @@
 **Werde mächtig, übernimm dich nicht, und bring dein Vorhaben zu Ende.**
 
 ## Umbau vom 29.12.2026 (Freigabe PK; geht Älterem unten vor)
-- **Ziel statt sicherem Untergang:** Zu Beginn wählt man eins von drei Zielen (250, 500 oder 900 Gewinn). Zu Hause kauft man, was man braucht; der übrige Gewinn fließt ins Vorhaben. Vollendet = gewonnen. Bots gewinnen klein 79 %, mittel 59 %, groß 28 % (Annahmen Claude, feinjustierbar).
+- **Ziel statt sicherem Untergang:** Zu Beginn wählt man eins von drei Zielen (250, 500 oder 900 Gewinn). Zu Hause kauft man, was man braucht; der übrige Gewinn fließt ins Vorhaben. Vollendet = gewonnen. Der gute Bot gewinnt klein 77 %, mittel 59 %, groß 26 % (gemessen 30.12.2026) (Annahmen Claude, feinjustierbar).
 - **Bis zu vier Begegnungen zugleich:** dazunehmen jederzeit, bringt 50 % mehr Gewinn. **Umkehren** jederzeit, Offenes kommt mit.
 - **Zeit:** alle vier Runden Schwere +1, dafür werden Gegenüber nicht mehr ab Runde sechs stärker.
 - **Fünf Formen,** je Farbe eigen erzählt: hilft mit (GHUL+SOELDNER), tut gut (PLAGE+QUELLE), lang und ruhig (WAECHTER), aufbauen und bestehen (BAU→STURM), wird wertvoller und kippt (DIEB, sichtbar heruntergezählt).
@@ -177,11 +177,11 @@ Alle Zahlen stehen führend in `werte.py`, hier nur, was über das Abgestimmte h
 ## Zur Besprechung: Regeln, die Claude nicht allein ändert (gemessen 28.12.2026)
 - **Beute verfällt bei der Heimkehr.** Deshalb wirken die Preise der Dauerregeln kaum: Doppelte Preise änderten die Spiellänge nicht messbar (Mitte 45 statt 46). Zwei Auswege, beide gemessen und im Gleichgewicht: Nach einem Regelkauf bleibt die Hälfte des Rests für die nächste Reise (Mitte 48), oder der Rest heilt zum halben Satz (Mitte 49, statt 1,4 werden 2,0 Regeln je Partie gekauft). Empfehlung: der heilende Rest.
 - **Zwei Regeln zusammen sind sehr stark:** Rüstung in Höhe des Stress + Rüstung bleibt (Mitte 96 statt 46, wenn man beide von Anfang an hat). Starke Verbindungen zu finden ist Teil des Spaßes; Empfehlung: so lassen und beobachten.
-- **Sieben Regeln bringen fast nichts:** ein Angebot mehr, Karten für Stress ziehen, Energie bei halbem Leben, Rüstung für bezahltes Leben, Höchstleben, übrige Energie bleibt, Gift erben. Empfehlung: jede von Hand reizvoller machen, nicht pauschal die Zahlen erhöhen.
-- **Kurze Reisen sind fast so gut wie mutige.** Wer immer nach zwei Schritten umkehrt, kommt auf 41 Begegnungen (Mitte), ganz ohne Boss und ohne Tod auf der ersten Reise; der gute Spieler schafft 45. Die Tiefe lohnt sich also zu wenig. Umkehr erst ab Tiefe 3 (Vorschlag agy) hilft nicht, sie macht den Vorsichtigen sogar besser (50). Empfehlung: Tiefe reizvoller machen (bessere Funde unten), nicht das Umkehren erschweren.
+- **Schwache Dauerregeln: umgesetzt 30.12.2026** (Entscheidung PK: jede einzeln). Gemessen mit `bots/regeln.py`, Punkte Siegquote vorher → nachher: ein Angebot mehr ist jetzt schon verbessert (−1 → 0, für Bots kaum messbar, weil „Mittel“ Karten nicht vergleicht), Züge für Schwere ziehen 2 statt 1 (+2 → +4), Energie bei halber Substanz +2 statt +1 (+2 → +5), Puffer für bezahlte Substanz 4‑fach statt 3‑fach (+3 → +4), höchste Substanz +30 statt +20 (−1 → 0), Nachwirkung geht 2‑fach über (+3 → +5). „Übrige Energie bleibt“ blieb: Sie sah nur schwach aus, weil der Bot hortete; richtig gespielt bringt sie +7.
+- **Tiefe lohnt mehr: umgesetzt 30.12.2026** (Entscheidung PK). Je Entfernung kommt etwas weniger Gewinn dazu als vorher (1,5 statt 2), ab der fünften Begegnung aber je Schritt 3 zusätzlich; angebotene Karten sind weiter draußen häufiger schon verbessert (6 statt 4 % je Entfernung). Umkehren geht weiter jederzeit. Gemessen mit `bots/tiefe.py`: Wer höchstens 2 weit geht, erreicht das mittlere Ziel in 5 % der Partien, wer 4 bis 7 weit geht, in 70 bis 80 %.
 - **Gemiedene Bosse warten auf dem Rückweg.** Lässt man sie weg: guter Spieler gleich (45), mittlerer 24 → 27 und nur noch 6 statt 12 % Tod auf der ersten Reise, aber er trifft dann fast nie einen Boss. Das Liegengelassene ist eine Regel aus PKs zweitem Playtest. Empfehlung: Regel behalten, beim Wählen deutlicher sagen, dass der gemiedene Boss später warten kann.
 - **Rückweg etwas kürzer** (60 statt 70 %): Es sterben weniger auf dem Rückweg (guter Spieler 67 statt 74 % der Tode), aber niemand kommt weiter. Empfehlung: so lassen.
-- **Dünnes Deck** (Dauerregel, höchstens 9 Karten: 1 Energie mehr) ist bei jedem Aufbruch aus, weil das Deck auf 10 aufgefüllt wird. Mit Grenze 10: Mitte 56 statt 51 (wenn man sie von Anfang an hat). Empfehlung: auf 10 ändern.
+- **Kleiner Vorrat** (Dauerregel, je Runde 1 Energie mehr) gilt seit 30.12.2026 bis 10 Karten statt 9 (Entscheidung PK), also schon beim Aufbruch: +3 → +7 Punkte.
 - Weitere Zahlenvorschläge von agy (Karten L3, T3, K3, einzelne Tausche, Regelpreise) stehen in seinem Bericht `pruefung/bericht.md`, Abschnitt 4.2; von Claude nicht nachgemessen.
 
 ## Klang (Stand 28.12.2026)
@@ -222,3 +222,15 @@ Quer blicken die eigenen Leute nach rechts und die Gesandten nach links. Hochkan
 **Staffelung in Gelb (PK, 29.12.2026):** Hoch steht in beiden Reihen die Mitte hinten und etwas dunkler, nach außen kommt jeder weiter nach vorn. Quer wechseln sich in beiden Gruppen hinten und vorn ab, gezählt von der Tischmitte nach außen; der Innerste steht hinten (`tiefe` in `gelb/skin.js`). Gemälde hängen hinter allen. Geprüft in `blick.py`.
 
 **Transparent quer:** Ein Gegenüber mit nur einer Zeile Text schnitt seine Gestalt an (fiel erst mit den Schriften von Windows auf); es hat jetzt eine Mindesthöhe. Bewacht von `quer.py`.
+
+## Rot hochkant aus der Tiefe (30.12.2026)
+- **Eigene Bilder:** Hochkant sieht man den Helden von schräg hinten und die Gegner von vorn (Bilder von Codex, `figuren_hoch`, `effekte_hoch`). Quer bleibt die Seitenansicht. Beim Drehen des Geräts wendet sich jede Figur über ein Zwischenbild.
+- **Platz (Wunsch PK):** Der Kopf des Helden sitzt im Goldenen Schnitt (38 % von links). Wer links davon steht, schaut nach rechts zu ihm und rückt etwas ab; alle anderen schauen nach links. Alle Füße stehen auf dem Boden, nie an der Wand.
+- **Schatten (Wunsch PK):** Er fällt von der Fackel weg nach hinten. Jede Körperhöhe wirft einen Strahl: Trifft er den Boden vor der Wand, liegt der Schatten dort, sonst steigt er ab der Kante die Wand hinauf, größer und zur Seite gewandert. Beide Teile schließen an der Kante ohne Sprung an. Quer bleibt der bisherige Schlagschatten.
+- **Größe:** Lange Tiere sind von vorn schmaler; Ratten, Skorpione, Wölfe und Spinnen werden deshalb größer gezeichnet.
+- **Nach dem letzten Treffer** geht es rund 0,2 bis 0,4 s früher weiter.
+- Geprüft von `test/figuren.py`.
+
+**Aufbauen (Schiff, Barrikade, Prachtkürbis, Urlaubsplan):** gemessen und so gelassen. Samt der Probe danach dauert es im Schnitt 5,1 Runden, der große Ruhige 6,7.
+
+**Transparent erklärt** Schwere, Schwund und Nachwirkung je einmal mit einem Satz, sobald sie zum ersten Mal zählen. Die Zahl am Stapel („3×“) steht in allen Welten. Geprüft von `test/einmal.py`.

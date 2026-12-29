@@ -108,7 +108,7 @@
     const fertig = `${knopf(A.ui.sicher ? W.d.endefrage : W.d.ende + (hoch ? '' : '<kbd> [E]</kbd>'), 'data-e', '', vonSelbst() ? ' laeuft' : '')}<span>${A.ui.sicher ? nachfrage() : `dann: ${endeText()}`}</span>`;
     if (hoch) return o + duHoch(m) + hand(u) + `<div class="unten doppelt">${leiste}<section class="ende">${fertig}</section></div>`;
     o += `<section class="du">${leib()}<span>${W.d.ene} <b>${S.energie}</b></span>${nebenbei().map(x => `<span>${x}</span>`).join('')}${m.map(x => `<span><b>${x}</b></span>`).join('')}${stressDanach()}</section>`;
-    o += `<section class="ende">${fertig}${vonSelbst() ? `<span class="selbst">${W.d.vonselbst}</span>` : ''}</section>${leiste}`; return o + hand(u) + (u.h != null ? hinweis(u) : '');
+    o += `<section class="ende">${fertig}${vonSelbst() ? `<span class="selbst">${W.d.vonselbst}</span>` : ''}</section>${leiste}`; return o + hand(u) + (u.h != null ? hinweis(u) : u.neu ? `<p class="hinweis einmal">${u.neu}</p>` : '');
   }
   /* du: deine Substanz als Glaskörper; Puffer liegt als zweite Schicht außen herum, je mehr, desto dicker */
   const leib = () => `<div class="leib${S.ruestung ? ' umhuellt' : ''}${A.ui.h != null && baut(A.ui.h) ? ' ziel' : ''}" data-ich style="--schicht:${S.ruestung ? Math.min(9, 2 + Math.sqrt(S.ruestung) * .9).toFixed(1) : 0}px"><div class="kern"><i style="width:${100 * Math.max(0, S.leben) / S.lebenmax}%"></i><em>${W.d.leben} <b>${S.leben}<small>/${S.lebenmax}</small></b></em></div><span>${W.d.rue} <b>${S.ruestung}</b></span></div>`;
@@ -124,7 +124,7 @@
   }
   const hinweis = u => { const zi = waehlt(u.h), z = zi && u.tz == null ? K.zielt(handk(u.h)) ? W.d.ziel : W.d.bau_wo : zi || toedlich(u.h) ? `${W.d.letztes} Trotzdem: noch einmal antippen` : W.d.los; return `<p class="hinweis">${z}${dich(u.h)}${hoch ? '' : '. Daneben tippen hebt die Auswahl auf<kbd> (oder Esc)</kbd>.'}</p>`; };
   /* Hochformat: deine Werte und eine Zeile fester Höhe, damit beim Antippen nichts springt */
-  const duHoch = m => `<section class="du"><div class="reihe1">${leib()}${zelle(W.d.ene, S.energie, ' gross')}</div><div class="reihe2">${nebenbei().map(x => `<span>${x.replace('Züge gemacht', 'gemacht')}</span>`).join('')}</div></section>${m.length ? `<section class="boni">${m.join(' · ')}</section>` : ''}<section class="info"><div>${A.ui.h != null ? hinweis(A.ui) : stressDanach() + (vonSelbst() ? `<br><span class="selbst">${W.d.vonselbst}</span>` : `<br>${uhrGleich() ? `<b>${W.d.uhr1}</b>` : uhrText()}`)}</div></section>`;
+  const duHoch = m => `<section class="du"><div class="reihe1">${leib()}${zelle(W.d.ene, S.energie, ' gross')}</div><div class="reihe2">${nebenbei().map(x => `<span>${x.replace('Züge gemacht', 'gemacht')}</span>`).join('')}</div></section>${m.length ? `<section class="boni">${m.join(' · ')}</section>` : ''}<section class="info"><div>${A.ui.h != null ? hinweis(A.ui) : A.ui.neu ? `<p class="einmal">${A.ui.neu}</p>` : stressDanach() + (vonSelbst() ? `<br><span class="selbst">${W.d.vonselbst}</span>` : `<br>${uhrGleich() ? `<b>${W.d.uhr1}</b>` : uhrText()}`)}</div></section>`;
   function zeigVorschau(i, z) {
     A.ort.querySelectorAll('.wirkt').forEach(e => { e.textContent = ''; }); if (i == null) return; const r = vorschau(i, z == null && !K.zielt(handk(i)) && baut(i) ? C.ZU_BAU + bauPlatz() : z); if (!r) return;
     for (const g in r.g) { const x = r.g[g], e = A.ort.querySelector(`[data-w="${g}"]`), t = []; if (x.l || x.r) t.push(`${z0('g_ab', { n: x.l })}${x.r ? ` (${W.d.g_rue} −${x.r})` : ''}${x.l >= S.g_leben[g] ? ' = ' + W.d.fertig : ''}`); if (x.bau) t.push(`${W.d.bau_l} ${Math.max(0, S.g_leben[g] - x.bau)}`); if (x.gm) t.push(`${W.d.g_gift} = ${x.gm}`); if (x.gift) t.push(`${W.d.g_gift} +${x.gift}`); if (e) e.textContent = '⇒ ' + t.join(', '); }
@@ -222,7 +222,7 @@
   /* ---------------- Überlagerungen */
   function hilfe() {
     const g = D.grund, st = S.stress;
-    const rang = D.rang_hin.map((r, i) => `<b>${i == D.rang_hin.length - 1 ? z0('h_tiefer', { n: i + 1 }) : i + 1}:</b> ${r.map((x, j) => x ? `${W.rang[j]} ${x} %` : '').filter(Boolean).join(', ')}`).join('; '), x = { ...g, BT: g.BEUTE_TIEFE / 2, RANG: rang };
+    const rang = D.rang_hin.map((r, i) => `<b>${i == D.rang_hin.length - 1 ? z0('h_tiefer', { n: i + 1 }) : i + 1}:</b> ${r.map((x, j) => x ? `${W.rang[j]} ${x} %` : '').filter(Boolean).join(', ')}`).join('; '), x = { ...g, TA: g.TIEF_AB + 2, RANG: rang };
     return `<h2>${W.d.h_regeln}</h2><ol>
 ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<li>${z0('h' + i, x)}</li>`).join('\n')}</ol>
 <h2>${W.d.h_karten}</h2><p>${W.d.h_stufe}</p>${[1, 2, 3, 4, 5, 6, 7, 0].map(a => `<h3>${W.bauart[a]}</h3><table class="liste"><tr>${W.st.map(q => `<th>${q}</th>`).join('')}<th></th></tr>${D.karten.map((c, k) => c.art != a ? '' : `<tr>${[0, 1, 2].map(s => `<td><i>${kosten(k, s)}</i><br>${zeilen(k, s).map(h).join('<br>')}</td>`).join('')}<td>${c.h ? ['', 'selten', 'mittel', 'häufig'][c.h] : ''}</td></tr>`).join('')}</table>`).join('')}
@@ -233,9 +233,14 @@ ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<li>${z0('h' + i, x)}</li>`).joi
     return `<section class="start"><h1>Blickwinkel</h1><canvas data-stein="anfang"></canvas><p>${W.d.anfang}</p><p class="los">${knopf(W.d.beginne, 'data-neu="1"')} <label>oder mit Startzahl <input id="saat" size="9" placeholder="123-456" inputmode="numeric"></label></p><ol><li>Du machst Züge. Dein Gegenüber zeigt vorher, was es tut.</li><li>Nach jeder gelösten Begegnung wählst du eins aus drei. Manche Züge und Dauerregeln verstärken einander stark.</li><li>Je weiter du gehst, desto mehr Gewinn, desto zäher das Gegenüber und desto länger der Rückweg.</li><li>Du kannst mehrere Begegnungen zugleich offen haben und jederzeit umkehren.</li><li>Am Ausgangspunkt kaufst du mit dem Gewinn Substanz, Leichtigkeit und Dauerregeln. Der Rest fließt in dein Vorhaben. Ist es vollendet, hast du gewonnen. Ist deine Substanz vorher aufgebraucht, ist die Partie vorbei.</li><li>Jede Begegnung schleift eine Facette in deinen Stein, in der Farbe der Welt, in der du sie spielst.</li></ol><fieldset><legend>Mitspieler (Computer, ohne Einfluss)</legend>${mitWahl(A.mitwahl)}</fieldset>${sammlung()}</section>`;
   }
   const letzte = () => { const t = zuletztSaetze(0).map(h).join(' '); return t == 'Runde 1' ? 'Das Gegenüber zeigt, was es gleich tut. Du bist dran.' : t; };
+  /* Drei Begriffe erklären sich einmal je Gerät mit einem Satz, sobald sie zum ersten Mal zählen; er steht dort, wo sonst die Hinweise stehen, bis zum nächsten Zug */
+  function erklaere(e) {
+    if (S.phase != C.P_KAMPF) return ''; const da = { x_schwund: S.gift > 0 && { n: S.gift }, x_nachwirkung: e.some(x => x.t == C.E_GEGNER_GIFT) && {}, x_schwere: S.stress > 0 && { n: D.grund.STRESS_PRO } };
+    for (const k in da) if (da[k] && !wissen['transparent' + k]) { kennt('transparent' + k); return TT.s(k, da[k]); } return '';
+  }
   function zeige(api, e) {
     const vorher = e && e.length ? merkeKoerper() : []; W = TT; licht(true);
-    A = api; K = api.K; S = api.s; C = api.C; D = api.D; const u = A.ui; uhrAus(); hoch = HOCH.matches; quer = QUER.matches; A.ort.classList.toggle('hoch', hoch); A.ort.classList.toggle('quer', quer); document.body.classList.toggle('fest', hoch); document.body.classList.toggle('ohnerahmen', hoch && !A.erster && u.o != 'menue'); if (e && e.length) { u.h = null; halt = false; }
+    A = api; K = api.K; S = api.s; C = api.C; D = api.D; const u = A.ui; uhrAus(); hoch = HOCH.matches; quer = QUER.matches; A.ort.classList.toggle('hoch', hoch); A.ort.classList.toggle('quer', quer); document.body.classList.toggle('fest', hoch); document.body.classList.toggle('ohnerahmen', hoch && !A.erster && u.o != 'menue'); if (e && e.length) { u.h = null; halt = false; u.neu = erklaere(e); }
     const st = GLAS.stufe(A.erster ? 0 : S.stress); A.ort.style.setProperty('--karo', GLAS.karo(st)); A.ort.style.setProperty('--dick', (1 + st * .45).toFixed(1) + 'px');
     if (A.erster) { A.ort.innerHTML = start() + (u.o == 'stein' ? `<div class="ueber" role="dialog" aria-modal="true"><div>${steinSeite()}</div>${knopf('schließen', 'data-zu')}</div>` : ''); belebe(); return binde(); }
     const f = { [C.P_ZIEL]: zielwahl, [C.P_KAMPF]: kampf, [C.P_WEG]: weg, [C.P_LOHN]: lohn, [C.P_KARTE]: kartenwahl, [C.P_TAUSCH]: tausch, [C.P_BASIS]: basis, [C.P_BEHALTEN]: behalten, [C.P_ENDE]: ende }[S.phase], neuePhase = u.phase != S.phase; u.phase = S.phase;

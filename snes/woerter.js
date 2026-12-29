@@ -17,10 +17,10 @@ const TT = {
   regel(id, n) {
     return {
       RUE_BLEIBT: 'Rüstung verfällt nicht mehr', RUE_TRIFFT: 'Rüstung, die den Zug der Gegner übersteht, macht allen so viel Schaden', RUE_STRESS: 'Kampfbeginn: Rüstung + dein Stress', GIFT_ZWEI: 'Gift auf Gegnern wirkt 2-mal je Runde',
-      GIFT_ERBE: 'Stirbt ein Gegner, geht sein Gift auf alle anderen über', GIFT_START: `Kampfbeginn: Gift ${n} auf alle Gegner`, GIFT_LAEHMT: `Angriffe eines Gegners: minus sein Gift, höchstens −${n} %`, KETTE: `jede ${n}. Karte einer Runde: Energie +1 und ziehe 1`,
+      GIFT_ERBE: `Stirbt ein Gegner, geht sein Gift ${n}-fach auf alle anderen über`, GIFT_START: `Kampfbeginn: Gift ${n} auf alle Gegner`, GIFT_LAEHMT: `Angriffe eines Gegners: minus sein Gift, höchstens −${n} %`, KETTE: `jede ${n}. Karte einer Runde: Energie +1 und ziehe 1`,
       KETTE_SCH: `Schaden +${n} je Karte, die in dieser Runde schon gespielt wurde`, KARTE_PLUS: `je Runde ${n} Karte mehr`, ENERGIE_PLUS: `je Runde ${n} Energie mehr`, ENERGIE_BLEIBT: 'übrige Energie bleibt für die nächste Runde', ERSTER: 'die erste Schadenskarte jeder Runde macht doppelten Schaden',
       WUNDE: `Schaden +1 je ${n} fehlendes Leben`, BLUT_RUE: `kostet eine Karte Leben: Rüstung + das ${n}-Fache`, NACH_KAMPF: `nach jedem Kampf Leben +${n}`, STRESS_SCH: `Schaden +1 je ${n} Stress`, STRESS_ZIEH: `kostet eine Karte Stress: ziehe ${n}`,
-      HALB_ENE: `Leben bei Rundenbeginn höchstens halb: Energie +${n}`, LEBEN_PLUS: `Höchstleben +${n}, sofort Leben +${n}`, PLATZ: `bei der Heimkehr ${n} Karte mehr behalten`, DUENN: `Deck hat höchstens ${n} Karten: je Runde Energie +1`, WAHL: `nach jedem Kampf ${n} Angebot mehr`,
+      HALB_ENE: `Leben bei Rundenbeginn höchstens halb: Energie +${n}`, LEBEN_PLUS: `Höchstleben +${n}, sofort Leben +${n}`, PLATZ: `bei der Heimkehr ${n} Karte mehr behalten`, DUENN: `Deck hat höchstens ${n} Karten: je Runde Energie +1`, WAHL: `nach jedem Kampf ${n} Angebot mehr, schon verbessert`,
     }[id];
   },
   schritt(op, n, m, wert) {                                /* wert: Zahl beim jetzigen Stress */

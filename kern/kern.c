@@ -148,7 +148,7 @@ static void raeume(void) {
             gift = A(g_gift)[g]; if (A(g_x)[g] > 0) { V(beute) += A(g_x)[g]; ereignis(E_BEUTE, A(g_x)[g], 0, 0); }
             ereignis(E_TOT, g, art, 0); gegner_weg(g); if (G_ENTSPANNT[art]) stresse(-G_ENTSPANNT[art]);
             for (i = 0; i < (u16)V(g_n); ++i) {
-                if (HAT(R_GIFT_ERBE) && gift && greifbar(i)) { u16 m; for (m = 0; m < (u16)WERT(R_GIFT_ERBE); ++m) plus(&A(g_gift)[i], gift); ereignis(E_GEGNER_GIFT, i, gift, 0); }
+                if (HAT(R_GIFT_ERBE) && gift && greifbar(i)) { i16 m = grenze((i32)gift * WERT(R_GIFT_ERBE)); plus(&A(g_gift)[i], m); ereignis(E_GEGNER_GIFT, i, m, 0); }
                 if (G_RACHE[A(g_art)[i]] && A(g_leben)[i] > 0) { plus(&A(g_wut)[i], G_RACHE[A(g_art)[i]]); ereignis(E_WUT, i, G_RACHE[A(g_art)[i]], 0); }
             }
             continue;

@@ -162,3 +162,4 @@
 /* Hoch stehen bis zu fünf Tiefen hintereinander: Leute 2–8, Tisch 10, Papiere 11, Hinweise 12 */
 .skin-gelb .w-hoch .stube .leute .d0 .f0{z-index:7}.skin-gelb .w-hoch .stube .leute .d1 .f0{z-index:6}.skin-gelb .w-hoch .stube .leute .d2 .f0{z-index:5}.skin-gelb .w-hoch .stube .leute .d3 .f0{z-index:4}.skin-gelb .w-hoch .stube .leute .d4 .f0{z-index:3}.skin-gelb .w-hoch .stube .leute .gew .f0{z-index:8}
 .skin-gelb .w-hoch .stube>.unterwegs{z-index:9}.skin-gelb .w-hoch .stube>.tisch{z-index:10}.skin-gelb .w-hoch .stube :is(.leute .zettel,.mitte,.runde,.beistand){z-index:11}.skin-gelb .w-hoch .stube>:is(.info,.nebenher),.skin-gelb .w-hoch .stube .leute.wmehrquer::after{z-index:12}
+.skin-gelb .stube :is(.n5,.n6).fahnen .person .schild{padding-left:2px;padding-right:2px}.skin-gelb .stube :is(.n5,.n6).fahnen .schild .gj b{font-size:9.8px;letter-spacing:-.45px}.skin-gelb .stube :is(.n5,.n6).fahnen .schild .gd{letter-spacing:-.25px}
