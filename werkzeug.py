@@ -12,7 +12,7 @@ def finde(was, *namen, pflicht=True):
     for n in (os.environ.get(was.upper()), L.get(was), *namen):
         if n and (p := shutil.which(n) or (n if os.path.isfile(n) else None)): return p
     if pflicht: sys.exit(f'{was} nicht gefunden: installieren oder in lokal.json eintragen (siehe LIESMICH.md)')
-def clang(): return finde('clang', 'clang', P[0] + '/LLVM/bin/clang.exe')
+def clang(): return finde('clang', P[0] + '/LLVM/bin/clang.exe', 'clang')
 def wasm_ld():
     c = os.path.realpath(clang()); n = os.path.dirname(c) + '/wasm-ld' + ('.exe' if os.name == 'nt' else ''); return finde('wasm_ld', n, 'wasm-ld', *(f'wasm-ld-{i}' for i in range(24, 12, -1)))
 def cc(): return finde('cc', *(sorted(glob.glob(MINGW + 'gcc.exe'))[-1:] if MINGW else ()), 'gcc', 'cc')
