@@ -148,7 +148,7 @@ static void raeume(void) {
             gift = A(g_gift)[g]; if (A(g_x)[g] > 0) { V(beute) += A(g_x)[g]; ereignis(E_BEUTE, A(g_x)[g], 0, 0); }
             ereignis(E_TOT, g, art, 0); gegner_weg(g); if (G_ENTSPANNT[art]) stresse(-G_ENTSPANNT[art]);
             for (i = 0; i < (u16)V(g_n); ++i) {
-                if (HAT(R_GIFT_ERBE) && gift && greifbar(i)) { plus(&A(g_gift)[i], gift); ereignis(E_GEGNER_GIFT, i, gift, 0); }
+                if (HAT(R_GIFT_ERBE) && gift && greifbar(i)) { u16 m; for (m = 0; m < (u16)WERT(R_GIFT_ERBE); ++m) plus(&A(g_gift)[i], gift); ereignis(E_GEGNER_GIFT, i, gift, 0); }
                 if (G_RACHE[A(g_art)[i]] && A(g_leben)[i] > 0) { plus(&A(g_wut)[i], G_RACHE[A(g_art)[i]]); ereignis(E_WUT, i, G_RACHE[A(g_art)[i]], 0); }
             }
             continue;
@@ -208,7 +208,7 @@ static void lohn(u16 anlass, u16 stufe, u16 id) {
     V(b_n) = 0; V(anlass) = anlass; V(phase) = P_LOHN;
     if (anlass != AN_KAMPF) { for (i = 0; i < G_ANGEBOTE; ++i) lohn_karte(stufe); return; }
     rang = KA_RANG[id];
-    for (i = 1; i < n; ++i) lohn_karte(rang == 3 || zufall_w(100) < rang * 15 + V(tiefe) * 4 ? 1 : 0);
+    for (i = 1; i < n; ++i) lohn_karte(i >= G_ANGEBOTE || rang == 3 || zufall_w(100) < rang * 15 + V(tiefe) * G_FUND_TIEFE ? 1 : 0);
     i = V(b_n)++; A(b_k)[i] = A(b_s)[i] = 0;
     A(b_art)[i] = aufwertbar() && (rang >= 2 || zufall_w(100) < 60) ? B_UPGRADE : B_ENTSORGEN;
 }
@@ -221,7 +221,7 @@ static u16 rang_los(const unsigned char *g) { u16 r = zufall_w(100), i, s = 0; f
 /* Was man dazunimmt, während anderes offen ist, bringt mehr Beute: je offener Begegnung G_DAZU_BEUTE % */
 i16 wegbeute(u16 j) { u16 i, n = 0; for (i = 0; i < PLAETZE; ++i) if (V(g_n) && A(o_id)[i]) ++n; return A(w_beute)[j] + (i16)(((i32)A(w_beute)[j] * n * G_DAZU_BEUTE + 50) / 100); }
 static void weg_setze(u16 j, u16 id, u16 hin) {
-    A(w_art)[j] = W_KAMPF; A(w_id)[j] = id; A(w_beute)[j] = KA_BEUTE[id] + (hin ? V(tiefe) * G_BEUTE_TIEFE / 2 : 0); A(w_stress)[j] = KA_STRESS[id] + (hin ? V(tiefe) / G_STRESS_TIEFE : 0);
+    A(w_art)[j] = W_KAMPF; A(w_id)[j] = id; A(w_beute)[j] = KA_BEUTE[id] + (hin ? V(tiefe) * G_BEUTE_TIEFE / 2 + (V(tiefe) > G_TIEF_AB ? (V(tiefe) - G_TIEF_AB) * G_TIEF_BEUTE : 0) : 0); A(w_stress)[j] = KA_STRESS[id] + (hin ? V(tiefe) / G_STRESS_TIEFE : 0);
 }
 static void weg_kampf(u16 j, const unsigned char *g, u16 hin) {
     u16 id, i, v = 0;

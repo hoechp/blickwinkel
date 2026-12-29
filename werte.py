@@ -24,7 +24,9 @@ GRUND = dict(
     ANGEBOTE=3, REGELN=3,
     PASSEND=35,           # % der Kartenangebote kommen aus der stärksten Bauart im Deck, der Rest reihum aus allen anderen
     TAUSCH_CHANCE=30,     # % je Kreuzung, dass ein Weg ein Tausch ist
-    BEUTE_TIEFE=4,        # Beute je Kampf auf dem Hinweg zusätzlich: Tiefe * n / 2
+    TIEF_AB=3, TIEF_BEUTE=3,   # ab der nächsten Tiefe kommt je Schritt noch so viel Beute dazu: Mut lohnt sich
+    FUND_TIEFE=6,         # % je Tiefe, dass eine angebotene Karte schon verbessert ist
+    BEUTE_TIEFE=3,        # Beute je Kampf auf dem Hinweg zusätzlich: Tiefe * n / 2
     START_STUFE=1,        # Stufe der drei Karten zur Wahl am Anfang
     GEGNER_PROZENT=70,    # Gegnerwerte bei 0 Stress in % der Tabelle unten
 )
@@ -91,7 +93,7 @@ REGELN = dict(
     RUE_TRIFFT=(40, 0, 'R'),      # Rüstung, die den Zug der Gegner übersteht, trifft alle Gegner
     RUE_STRESS=(28, 0, 'RS'),     # Kampfbeginn: Rüstung in Höhe des Stress
     GIFT_ZWEI=(52, 0, 'G'),       # Gift wirkt zweimal je Runde
-    GIFT_ERBE=(22, 0, 'G'),       # Stirbt ein Gegner, geht sein Gift auf alle anderen über
+    GIFT_ERBE=(22, 2, 'G'),       # Stirbt ein Gegner, geht sein Gift n-fach auf alle anderen über
     GIFT_START=(28, 3, 'G'),      # Kampfbeginn: alle Gegner n Gift
     KETTE=(44, 3, 'K'),           # Jede n. Karte einer Runde: Energie +1, 1 Karte ziehen
     KARTE_PLUS=(36, 1, 'KA'),     # n Karten mehr je Runde
@@ -99,17 +101,17 @@ REGELN = dict(
     ENERGIE_BLEIBT=(20, 0, 'W'),  # ungenutzte Energie bleibt
     ERSTER=(48, 0, 'W'),          # der erste Schaden jeder Runde ist verdoppelt
     WUNDE=(32, 5, 'L'),           # je n fehlendem Leben: Schaden +1
-    BLUT_RUE=(26, 3, 'L'),        # Karte kostet Leben: Rüstung n mal so viel
+    BLUT_RUE=(26, 4, 'L'),        # Karte kostet Leben: Rüstung n mal so viel
     NACH_KAMPF=(32, 5, 'L'),      # nach jedem Kampf n Leben heilen
     STRESS_SCH=(36, 5, 'S'),      # je n Stress: Schaden +1
-    STRESS_ZIEH=(24, 1, 'S'),     # Karten, die Stress kosten, ziehen n Karten nach
+    STRESS_ZIEH=(24, 2, 'S'),     # Karten, die Stress kosten, ziehen n Karten nach
     GIFT_LAEHMT=(44, 50, 'G'),    # Angriffe eines Gegners: minus sein Gift, höchstens n % weniger
     KETTE_SCH=(40, 2, 'K'),       # Schaden +n je Karte, die in dieser Runde schon gespielt wurde
-    HALB_ENE=(20, 1, 'L'),        # Leben bei Rundenbeginn höchstens halb: n Energie mehr
-    LEBEN_PLUS=(24, 20, 'A'),     # Höchstleben +n, sofort n heilen
+    HALB_ENE=(20, 2, 'L'),        # Leben bei Rundenbeginn höchstens halb: n Energie mehr
+    LEBEN_PLUS=(24, 30, 'A'),     # Höchstleben +n, sofort n heilen
     PLATZ=(28, 1, 'A'),           # n Karten mehr behalten
-    DUENN=(28, 9, 'A'),           # Deck höchstens n Karten: 1 Energie mehr je Runde
-    WAHL=(20, 1, 'A'),            # n Angebote mehr nach jedem Kampf
+    DUENN=(28, 10, 'A'),           # Deck höchstens n Karten: 1 Energie mehr je Runde
+    WAHL=(20, 1, 'A'),            # n Angebote mehr nach jedem Kampf, schon verbessert
 )
 
 # ------------------------------------------------ Gegner: Leben, Muster (reihum), Eigenheiten
@@ -202,8 +204,9 @@ BOTS = dict(
     NURHEIL=B(3, 'heilt immer', test=1, basis=1), NURSTRESS=B(3, 'baut immer Stress ab', test=1, basis=2), NURREGEL=B(3, 'kauft immer Regeln', test=1, basis=3), NIEHEIM=B(3, 'kehrt nie um', test=1, umkehr=-1, tiefe=99), KURZ=B(3, 'immer nur zwei Schritte', test=1, tiefe=2), EINZELN=B(3, 'nimmt nie etwas dazu', test=1, dazu=0), DAZU15=B(3, 'nimmt selten dazu', test=1, dazu=15), DAZU25=B(3, 'nimmt manchmal dazu', test=1, dazu=25), VOLL=B(3, 'nimmt dazu, was geht', test=1, dazu=300),
 )
 
-# Versuche ohne Dateiänderung: GRUND='{"STRESS_PRO":4}' python3 bots/bericht.py …
+# Versuche ohne Dateiänderung: GRUND='{"STRESS_PRO":4}', REGEL='{"DUENN":10}' python3 bots/bericht.py …
 import json as _j, os as _o
 if _o.environ.get('ZIEL'):
     for _b in BOTS.values(): _b['ziel'] = int(_o.environ['ZIEL'])
+for _r, _n in _j.loads(_o.environ.get('REGEL') or '{}').items(): REGELN[_r] = (REGELN[_r][0], _n, REGELN[_r][2])
 if _o.environ.get('GRUND'): GRUND.update(_j.loads(_o.environ['GRUND']))

@@ -42,7 +42,7 @@ static i32 wert(void) {
     v += MIN(X16(20), (26L * V(staerke) + 16L * V(fester) + 48L * V(jede)) * rd / 16);   /* nie so viel wie ein Sieg (30), sonst lässt er den letzten Gegner stehen */
     if (V(dopp) > 1) v += MIN(128, dpt * 5);
     if (HAT(R_RUE_BLEIBT)) v += MIN(X16(V(ruestung)), druck * 3) * 6 / 10;
-    if (V(energie) > 3) v += 32L * (V(energie) - 3);
+    if (V(energie) > 3) v += (HAT(R_ENERGIE_BLEIBT) ? 6L : 32L) * (V(energie) - 3);   /* Gespartes ist weniger wert als Getanes, sonst hortet er */
     return v;
 }
 static u32 schluessel(void) {
