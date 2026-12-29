@@ -1,0 +1,31 @@
+Blickwinkel, Welt Rot, Hochformat: Held im Fackellicht, sein Schatten und drei Böden
+
+Hochkant sieht man den Helden im Verlies von schräg hinten, die Gegner stehen vor der Rückwand. Zwei Dinge stören: Der Held trägt die einzige Lichtquelle in der linken Hand, ist aber überall gleich hell. Und der Boden stammt aus dem Querformat, ist stark gestreckt und wirkt wie eine zweite Wand. Ziel ist ein Raum mit Tiefe, in dem alles Licht sichtbar von dieser Fackel kommt.
+
+1. Held neu beleuchtet
+Vorlage: alle 30 Bilder held0_*, held1_*, held2_* in skins/rot/bilder/figuren_hoch.
+- Figur, Haltung, Umriss, Lage im Bild und Tuschestil bleiben gleich, nur das Licht ändert sich. Die Bilder müssen sich deckungsgleich austauschen lassen.
+- Licht kommt von der Fackel: links neben ihm, etwa in Kopfhöhe, ein Stück vor ihm. Warm beleuchtet sind nur Flächen, die zu ihr zeigen: linker Arm, linke Seite von Kopf und Schulter, linke Kanten von Umhang, Rüstung und Bein.
+- Rücken und rechte Seite liegen im Schatten: tiefes, dunkles Rot und kühles Dunkelgrau, nicht reines Schwarz. Falten, Rüstung und Waffe bleiben auf dem Handy erkennbar. Ein feiner Lichtrand rechts darf ihn vom Hintergrund lösen.
+- Bei Angriff, Abwehr, Treffer und Schwäche ist keine Fackel zu sehen. Das Licht kommt trotzdem von derselben Stelle.
+- Die Fackel bleibt ohne Flamme, die zeichnet das Spiel.
+
+2. Sein Schatten, je Haltung eine eigene Datei
+- Stell dir den Helden als Körper im Raum vor, von der Fackel aus gesehen: Sie sieht ihn von seiner linken Seite. Dieser Umriss mit Kopf, Umhang und Waffe liegt auf dem Boden. Als Hilfe zeigt skins/rot/bilder/figuren dieselben Haltungen von der Seite.
+- Er beginnt genau an den Füßen, fällt nach rechts und leicht nach vorn, wird mit der Entfernung größer, weicher und blasser. Man soll den Helden darin erkennen, kein Oval und keine Kopie der Rückenansicht. Fackel und Flamme werfen keinen Schatten.
+- Format: 1440 × 960, durchsichtig, nur Schwarz mit Deckkraft. Das Figurenbild (720 × 720) liegt darin bei x 240 bis 960, y 0 bis 720. Zeichne die Figur nicht mit. Name: wie die Figur mit _schatten.
+
+3. Drei Böden
+- gewoelbe_boden: große, abgetretene Steinplatten, warm rotbraun
+- krypta_boden: kühler, ältere Grabplatten, Risse, etwas Staub
+- abgrund_boden: grober, dunkler Fels, vereinzelt schwache Glut in den Spalten
+Sie schließen an die Wände gewoelbe_hinten, krypta_hinten und abgrund_hinten in skins/rot/bilder/orte an, als wäre alles ein Bild.
+- Blick von schräg oben wie auf den Helden. Oberkante = Fuß der Wand, dort sind die Platten klein und flach; nach unten werden sie größer.
+- Nur Boden, ohne Gegenstände und Blickfang, feine Fugen. Kein gemaltes Licht, keine Schatten.
+- Waagerecht nahtlos wiederholbar, Fluchtlinien nur sanft.
+- Format: 2048 × 1536, ohne Transparenz, randvoll.
+
+Ablauf
+Stufe 1 ist eine Probe: gewoelbe_boden, dazu held0_stehen und held0_angriff samt Schatten. Setz alles mit der Wand und zwei Gegnern aus figuren_hoch zusammen und sieh es dir bei 360 × 480 Punkten an: Kommt das Licht klar von der Fackel? Passen Figur und Schatten an den Füßen zusammen? Stehen alle auf dem Boden? Bessere nach, bis es stimmt, und zeig mir das Bild. Nach meinem Ja machst du den Rest in einem Zug fertig.
+
+Ablage: Ordner rot-licht in deiner Werkstatt mit fertig/ (alle PNG), probe/ und stand.md für den Fortschritt. Am Spiel selbst änderst du nichts, eingebaut wird es von Claude.
