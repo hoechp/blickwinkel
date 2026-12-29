@@ -30,7 +30,7 @@ const GRUFT = (() => {
     return suche(n, pose, false) || { i: R.eigen('rot-' + n, a.held != null ? held(a.held) : feind(a.id, a.boss)), echt: false, n: 'rot-' + n };
   };
   /* Alle Bilder schauen nach links. Von der Seite dreht sich nur, wer für einen kämpft; hochkant, wer links vom Helden steht: Er schaut nach rechts zu ihm. Schatten und Lichtkante rechnen das mit */
-  const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE|UHR|B_UHR)$/;
+  const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE)$/;
   const fallbild = a => { const n = BILD[a.id] || a.id; return S.steil && R.bild('rot/effekte_hoch/' + n) || R.bild('rot/effekte/' + n); };
   /* Fackel in der Hand: Anteil an Breite und Höhe des Bilds, je Haltung; wird beim Einbau der Bilder nachgeführt */
   const FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
@@ -79,10 +79,32 @@ const GRUFT = (() => {
     if (wand && H0 < kopf) { const g = zw / zf; stueck(H0, kopf, [g, 0, 0, g, lx + g * (px - lx), S.linie - lh + g * lh]); }
     x.globalAlpha = 1;
   }
+  /* Der Held hält die Fackel selbst, neben sich und in Kopfhöhe. Sein Schatten hat deshalb nichts mit dem Umriss zu tun, den man von hinten sieht. Aus dem Bild der Haltung wird ein einfacher Körper: je Höhe Scheiben mit Lage, Breite und Tiefe; ein Fuß, der im Bild höher steht, steht weiter vorn. Von der Flamme aus wird jede Scheibe auf den Boden geworfen: an den Füßen schmal, nach oben hin immer weiter weg und breiter (PK, 30.12.2026) */
+  const leiber = new Map(), leib = g => {
+    if (leiber.has(g.n)) return leiber.get(g.n); const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const m = c.getContext('2d', { willReadFrequently: true }); m.drawImage(g.i, 0, 0, N, N); const d = m.getImageData(0, 0, N, N).data, l = []; let unten = [];
+    for (let y = Math.round(FUSS * N) + 1; y > .2 * N; --y) {
+      const zeile = []; for (let q = 0, von = -1; q <= N; ++q) { const da = q < N && d[(y * N + q) * 4 + 3] > 90; if (da && von < 0) von = q; if (!da && von >= 0) { if (q - von > 1) zeile.push({ a: von, b: q }); von = -1; } }
+      for (const s of zeile) { const u = unten.filter(v => v.a < s.b && v.b > s.a), fuss = Math.max(0, FUSS - y / N), mitte = (s.a + s.b) / 2 / N; s.z = u.length ? u.reduce((n, v) => n + v.z, 0) / u.length : mitte < .71 && fuss < .17 ? -fuss / TIEFE : 0; l.push([mitte - .5, s.z, Math.max(0, fuss + s.z * TIEFE), (s.b - s.a) / 2 / N]); }
+      unten = zeile;
+    }
+    const vorn = Math.min(0, ...l.filter(q => q[2] < .02).map(q => q[1])), mitte = vorn / 2;   /* der Rumpf steht über der Mitte zwischen beiden Füßen */
+    for (const q of l) { const k = Math.min(1, q[2] / .3), z = q[1] + (mitte - q[1]) * k; q[2] += (z - q[1]) * TIEFE; q[1] = z; } l.mitte = mitte;
+    leiber.set(g.n, l); return l;
+  };
+  function eigenschatten(x, a, g, px, py, t) {
+    const L = S.lampe, s = a.S, K = leib(g), um = a.sx < 0 ? -1 : 1, vor = .02 - K.mitte, lx = (L.x - px) / s + R.flacker(t, 3) * .006, lh = (py - L.flamme) / s - vor * TIEFE + .03 + R.flacker(t, 7) * .006;
+    const weit = x.createRadialGradient(px + lx * s, py - vor * TIEFE * s, s * .2, px + lx * s, py - vor * TIEFE * s, s * 1.75); weit.addColorStop(0, '#000'); weit.addColorStop(.35, 'rgba(0,0,0,.85)'); weit.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = weit;
+    for (const [k, dick] of [[.45, 1.16], [.75, .92]]) {   /* erst der weiche Saum, dann der Kern */
+      x.globalAlpha = a.a * k; x.beginPath();
+      for (const [X, z, H, r] of K) { if (H > lh * .8) continue; const q = lh / (lh - H), ex = px + (lx + q * (X * um - lx)) * s, ey = py + (-vor + q * (z + vor)) * TIEFE * s, rx = r * q * dick * s, rz = Math.min(r, .075) * q * dick * TIEFE * s; x.moveTo(ex + rx, ey); x.ellipse(ex, ey, rx, rz, 0, 0, 7); }
+      x.fill();
+    }
+    x.globalAlpha = 1;
+  }
   /* Schlagschatten, von der Fackel weg; er liegt am Boden und wird mit ihm dunkel. Im Fallen gehört er zur neuen Haltung */
   function schatten(x, a, t) {
     const g = gestalt(a, a.pose), s = a.S, px = a.x + a.dx, b = a.sinkt && a.phase && a.bogen; if (a.a <= 0 || !b && !g.i) return; let i; if (b) { const h = b.naturalHeight, n = 'fall' + b.src.slice(-15) + a.phase; if (!farbig.has(n + '#000')) { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(b, (a.phase - 1) * h, 0, h, h, 0, 0, 256, 256); i = schablone({ i: c, n }, '#000'); } else i = farbig.get(n + '#000'); } else i = schablone(g, '#000');
-    if (!i) return; if (S.steil && S.lampe) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
+    if (!i) return; if (a == S.ich && !b && S.steil && S.lampe && S.lampe.hand) return eigenschatten(x, a, g, px, a.y + a.dy, t); if (S.steil && S.lampe) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
     x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (gewendet(a, g)) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
   }
   const farbe = document.createElement('canvas').getContext('2d');
@@ -134,21 +156,21 @@ const GRUFT = (() => {
     const opfer = S.art == 'schrein'; let altar = null, herd = null, kalt = null; if (lag || opfer || S.art == 'ende') { const i = R.bild(`rot/orte/${S.art}`) || (lag ? R.eigen('rot-lager', lager) : ort(z, 'hinten')); if (i) { const W = ortbreite(b, h), Hh = W * i.naturalHeight / i.naturalWidth; x.drawImage(i, 0, h - Hh, W, Hh); if (lag && R.hat('rot/orte/lager')) herd = [.171 * W, h - Hh + .822 * Hh, Hh * .15]; if (S.art == 'ende') kalt = [.13 * W, h - Hh + .70 * Hh, .213 * W, h - Hh + .735 * Hh, Hh]; if (opfer) altar = [[.153, .60, 1], [.209, .726, .62], [.2485, .796, .5]].map(q => [q[0] * W, h - Hh + q[1] * Hh, q[2] * Hh * .085]); } } else if (S.tiefer) { const y = kampf ? h * bo : h - H * (1 - LINIE); x.save(); x.translate(b / 2, y); x.scale(S.tiefer, S.tiefer); x.translate(-b / 2, -y); ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); x.restore(); } else { ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); }
     /* Lichtquelle */
     const ich = S.ich;
-    let lx = b * .13, ly = h * .5, fs = 0;
+    let lx = b * .13, ly = h * .5, fs = 0, hand = false;
     if (altar) { [lx, ly] = altar[0]; ly -= h * .06; }
     else if (lag) { lx = herd ? herd[0] : S.feuer_x || b * .17; ly = herd ? herd[1] : h * .86; }
     else if (ich && ich.a && !kalt) {
       // Nur eine gezeichnete Fackel trägt eine Flamme. Bei freien Händen
       // bleibt die Lichtquelle am Standplatz, auch während des Ausfalls.
       const g = gestalt(ich, ich.pose);
-      const stab = /_(stehen|gehen[1-4]|dreh)$/.test(g.n);
+      const stab = /_(stehen|gehen[1-4]|dreh)$/.test(g.n); hand = true;
       const stand = FACKEL[(g.steil ? 'hoch ' : '')+'held'+ich.held+'_stehen'] || [.815,.185];
       const o = stab && FACKEL[g.n] || stand;
       lx = ich.x + (stab ? ich.dx : 0) + (o[0]-.5)*ich.S*(ich.sx < 0 ? -1 : 1);
       ly = ich.y + (stab ? ich.dy : 0) + (o[1]-FUSS)*ich.S;
       if (stab) { fs = ich.S*.10; const at = atem(ich, t); if (g.i && at) { const [u, v, w] = zug(ich, ich.S, at, Math.max(0, Math.min(1, (FUSS-o[1])/(FUSS-oben(g))))); lx += (u + (o[0]-.5)*ich.S*w)*(ich.sx < 0 ? -1 : 1); ly += v; } }
     }
-    S.licht_x = lx; S.linie = kampf ? h * bo : h - H * (1 - LINIE); S.lampe = ich ? { x: lx, y: ich.y + (S.linie - ich.y) * .42, h: ich.S * .62 } : null;
+    S.licht_x = lx; S.linie = kampf ? h * bo : h - H * (1 - LINIE); S.lampe = ich ? { x: lx, y: ich.y + (S.linie - ich.y) * .42, h: ich.S * .62, hand, flamme: ly } : null;
 
     const alle = S.art == 'ende' ? [] : [...S.weg, ...S.l, ...S.h, ...(ich ? [ich] : [])];
     if (S.steil && S.lampe) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); for (const a of alle) schatten(dx2, a, t); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; } else for (const a of alle) schatten(x, a, t);
@@ -156,6 +178,7 @@ const GRUFT = (() => {
     const q = 5, kb = Math.ceil(b / q), kh = Math.ceil(h / q); if (karte.width != kb || karte.height != kh) { karte.width = kb; karte.height = kh; } const irr = S.irr, fl = 1 + R.flacker(t) * (.035 + irr * .06), an = (S.art == 'ende' ? .25 : 1) * S.licht; kx.globalCompositeOperation = 'source-over'; const gr = lag ? [62, 60, 92] : [[50, 40, 48], [40, 44, 62], [48, 32, 58]][z].map((v, i) => v - irr * [28, 26, 22][i]); kx.fillStyle = `rgb(${gr.map(v => Math.max(6, v + S.blitz * 120) | 0)})`; kx.fillRect(0, 0, kb, kh); kx.globalCompositeOperation = 'lighter';
     if (kalt) { schein(kx, kalt[0] / q, kalt[1] / q, kalt[4] * .62 / q, 'rgba(142,150,186,1)', 1); schein(kx, kalt[2] / q, kalt[3] / q, kalt[4] * .3 / q, 'rgba(255,120,50,1)', .75 + R.flacker(t) * .2); } const r = (lag ? h * 1.15 : Math.max(b * .62, h) * (1.12 - irr * .52)) * fl * (.55 + .45 * an); schein(kx, lx / q, ly / q, r / q, `rgba(255,${176 - irr * 22 | 0},${104 - irr * 30 | 0},1)`, an); schein(kx, lx / q, ly / q, r * .5 / q, 'rgba(255,190,120,.8)', an);
     if (!lag && !opfer && S.art != 'ende') schein(kx, b * (steil ? .5 : .62) / q, h * (steil ? .36 : .55) / q, (steil ? h * .5 : b * .5) / q, 'rgba(190,136,116,.95)', 1 - irr * .5); for (const a of S.l) { schein(kx, (a.x + a.dx) / q, (a.y - a.S * .4) / q, a.S * .62 / q, 'rgba(150,116,104,1)', a.a * (.12 + irr * .6)); if (a.gift) schein(kx, (a.x + a.dx) / q, (a.y - a.S * .25) / q, a.S * .55 / q, 'rgba(255,120,40,.7)', Math.min(1, .3 + a.gift / 14) * (1 + R.flacker(t, a.takt) * .15)); if (a.boss) schein(kx, a.x / q, (a.y - a.S * .5) / q, a.S * .7 / q, 'rgba(150,40,30,.55)'); }
+    if (S.lampe && S.lampe.hand && S.steil) schein(kx, (lx + ich.S * .3) / q, (ich.y - ich.S * .05) / q, ich.S * .95 * fl / q, 'rgba(255,170,96,.8)', an * (1 - irr * .4));   /* und beleuchtet den Boden um ihn, darin liegt sein Schatten */
     if (S.steil && kampf) schein(kx, (lx + (b * .5 - lx) * .7) / q, (S.linie - h * .06) / q, b * .8 * fl / q, 'rgba(255,180,112,.62)', an * (1 - irr * .55));   /* die Fackel reicht bis an die Wand, davor stehen die Schatten */
     for (const p of staub.l) if (p.hell) schein(kx, p.x / q, p.y / q, p.hell / q, 'rgba(255,170,90,.8)', 1 - p.alter / p.ms);
     x.globalCompositeOperation = 'multiply'; x.imageSmoothingEnabled = true; x.drawImage(karte, -wx - 12, -wy - 12, b + 24, h + 24); x.globalCompositeOperation = 'source-over';
@@ -229,6 +252,17 @@ const GRUFT = (() => {
   const HILFT = /^(SOELDNER|QUELLE)$/, hinten = (l, i) => {
     const w = l.length > 4 ? 3 : l.length, r = i - i % w, z = l.slice(r, r + w).map(g => HILFT.test(g.id)), n = z.length, j = i % w; if (n < 3) return z[j] ? .5 : 0; if (!j || j == n - 1) return 0;
     return n == 3 || (j == 1) == !(z[2] && !z[1]) ? 1 : .5;
+  };
+  /* Hochkant wird nach Köpfen gestellt (PK, 30.12.2026): Kopf, linker und rechter Rand der Figur als Anteil der Bildbreite. In einer Reihe haben alle denselben Abstand, gemessen am optischen Schwerpunkt: vor allem der Kopf, zu drei Zehnteln die Körpermitte. So rückt ein gespiegeltes Tier, dessen Körper außen liegt, von selbst nach innen, und die Lücke in der Mitte schließt sich; beim Oger, der auch vor dem Kopf viel Körper hat, ändert sich nichts */
+  const MASS = { ANGREIFER: [.455, .25, .73], BRECHER: [.63, .2, .8], DIEB: [.405, .2, .8], GHUL: [.385, .2, .8], GIFTER: [.435, .24, .76], HELFER: [.465, .28, .72], KLEIN_GIFT: [.44, .31, .69], KLEIN: [.43, .35, .69], PANZER: [.405, .26, .74], RAECHER: [.32, .23, .77], SOELDNER: [.47, .21, .79], STACHEL: [.305, .19, .81], STRESSER: [.535, .23, .77], STURM: [.43, .12, .88], TEILER: [.48, .17, .83], TEIL: [.45, .27, .73], UHR: [.565, .11, .89], WACHSER: [.405, .11, .89], WAECHTER: [.457, .19, .81], ZAEHER: [.53, .1, .9], ZAEHLER: [.5, .24, .75], B_RUFER: [.43, .23, .77], B_SPIEGEL: [.445, .2, .8], B_STRESS: [.5, .24, .76], B_UHR: [.455, .22, .78], B_WACHS: [.47, .19, .82] }, mass = id => MASS[BILD[id] || id] || [.5, .2, .8];
+  const nachKoepfen = (l, mitte, gr, links, b) => {
+    const w = l.length > 4 ? 3 : l.length, k = [], schwer = i => { const [o, a, z] = mass(l[i].id); return ((a + z) / 2 - o) * .3 * gr[i] * (links[i] ? -1 : 1); }, rand = (i, seite) => { const [o, a, z] = mass(l[i].id); return (seite < 0 != links[i] ? o - a : z - o) * gr[i]; };   /* wie weit der Körper vom Kopf aus reicht */
+    for (let r = 0; r < l.length; r += w) {
+      const n = Math.min(w, l.length - r), e = r + n - 1, zu = n == 2 ? b * .03 : 0, im = (i, x) => Math.max(rand(i, -1) - b * .02, Math.min(b * 1.02 - rand(i, 1), x - schwer(i))) + schwer(i), ab = () => [im(r, mitte(r) + zu), im(e, mitte(e) - zu)]; let [x0, x1] = ab();
+      for (let v = 0; v < 6 && n > 1 && x1 - x0 < (mitte(e) - mitte(r)) * .76; ++v) { for (let i = r; i <= e; ++i) gr[i] *= .96; [x0, x1] = ab(); }   /* breite Körper: lieber etwas kleiner als Kopf an Kopf */
+      for (let i = 0; i < n; ++i) { (k.schwer ||= [])[r + i] = n > 1 ? x0 + (x1 - x0) * i / (n - 1) : x0; k[r + i] = k.schwer[r + i] - schwer(r + i); }
+    }
+    return k;
   };
   let REIHE = [], GUTES = [];
   function spiele(e, C) {
@@ -310,9 +344,13 @@ const GRUFT = (() => {
     S.b = R0.width; S.hoch = !!el.closest('.w-hoch'); S.art = m.art; S.zone = zone(m.tiefe); S.irr = Math.min(1, m.stress / 45); const platz = q => { const r = q.getBoundingClientRect(); return { x: r.x - R0.x + r.width / 2, y: r.bottom - R0.y, h: r.height, b: r.width }; };
     const hin = (a, x, y, s, sofort) => { const nr = a.weg = (a.weg || 0) + 1; if (sofort || gedreht || a.S == null || R.ruhig()) { a.x = x; a.y = y; a.S = s; return; } if (Math.abs(a.x - x) + Math.abs(a.y - y) + Math.abs(a.S - s) < 1) return; const v = [a.x, a.y, a.S]; z.neben(260, k => { if (a.weg != nr) return; const p = R.weich(k); a.x = v[0] + (x - v[0]) * p; a.y = v[1] + (y - v[1]) * p; a.S = v[2] + (s - v[2]) * p; }); };
     if (S.sicht !== S.hoch) { const war = S.sicht, nr = S.wnr = (S.wnr || 0) + 1; S.sicht = S.hoch; if (war == null || R.ruhig()) { S.steil = S.hoch; S.wendet = false; } else z.neben(460, (k, aus) => { if (S.wnr != nr) return; S.steil = aus || k >= .5 ? S.sicht : war; S.wendet = !aus && k > .25 && k < .75; }); }
-    const h = el.querySelector('.heldort'); if (h) { const p = platz(h), n = !S.ich; if (n) S.ich = figur({}); const i = S.ich; if (m.art == 'lager' && R.hat('rot/orte/lager')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .082 * W; p.y = R0.height - Hh + .818 * Hh; p.h = Hh * .34; } if (m.art == 'ende' && R.hat('rot/orte/ende')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .135 * W; p.y = R0.height - Hh + .75 * Hh; p.h = Hh * .47; } i.held = m.held; i.teil = m.teil; i.max = m.max; i.gift = m.gift; hin(i, p.x, p.y - 3, p.h / .87, n || alt != m.art);   /* neuer Schauplatz: gleich am Boden stehen, nicht hinübergleiten */  if (!z.voll || n || i.pose == 'rast' || i.pose == 'gefallen') i.pose = ruhe(i); if (m.art == 'lager') { i.pose = 'rast'; S.feuer_x = p.x + p.b * .5 + 12; } if (m.art == 'ende') i.pose = 'gefallen'; i.a = 1; } else S.ich = null; if (alt == 'kampf' && m.art == 'gang' && !R.ruhig()) z.neben(420, (k, aus) => { S.licht = aus ? 1 : .25 + .75 * R.weich(k); }); if (m.art == 'schrein' && alt != m.art && !R.ruhig()) z.neben(900, (k, aus) => { S.licht = aus ? 1 : R.weich(k); });
-    const hp0 = el.querySelector('.heldort'), kopfx = hp0 ? platz(hp0).x + platz(hp0).h * .045 : 0, orte = [...el.querySelectorAll('.horde .fig')].map(platz), hebt = (p, i) => S.hoch ? hinten(m.gegner, i) * Math.min(p.h * .1, 26) : i % 2 ? 3 : 0, neu = (m.gegner || []).map((g, i) => { const tief = S.hoch ? hinten(m.gegner, i) : 0, da = basis[i], p = orte[i] || { x: S.b * .7, y: R0.height, h: 100, b: 100 }, a = da && da.id == g.id && !da.geht ? da : figur({ id: g.id, boss: g.boss }), kl = g.id.startsWith('KLEIN') ? 1.3 : 1, v = S.hoch && VORN[g.id] ? 1 + (VORN[g.id] - 1) * (m.gegner.length == 4 ? .2 : 1) : 1, s = S.hoch && NIEDRIG.test(g.id) ? Math.min(p.h / .40, p.b * 1.9 * v, R0.height * .62) * (1 - tief * .07) : Math.min(p.h * (g.boss ? 1.12 : 1.16) * kl, p.b * (g.boss ? 1.6 : 1.9)) * v * (1 - tief * .07); a.links = S.hoch && S.ich && !OHNESEITE.test(g.id) && p.x < kopfx - S.b * .04; /* von seinem Kopf aus; wer links steht, rückt etwas ab, ohne aus dem Bild zu ragen */ hin(a, p.x - (a.links ? Math.max(-S.b * .03, Math.min(S.b * .03, p.x - s * (m.gegner.length == 4 ? .32 : .4))) : S.hoch && m.gegner.length == 4 && i == 1 ? -S.b * .025 : 0), p.y - 3 - hebt(p, i), s, a != da); a.teil = g.teil; a.max = g.max; a.gift = g.gift; a.wut = g.wut; return a; });
-    if (m.art == 'kampf' && neu.length) { const nr = S.bodennr = (S.bodennr || 0) + 1, soll = Math.max(.2, (Math.min(...orte.map((p, i) => p.y - (S.hoch && m.gegner[i] ? hebt(p, i) * .5 : 0))) - Math.max(14, R0.height * .09)) / R0.height), von = S.boden; if (!von || alt != 'kampf' || gedreht || R.ruhig()) S.boden = soll; else if (Math.abs(von - soll) > .005) z.neben(260, k => { if (S.bodennr == nr) S.boden = von + (soll - von) * R.weich(k); }); }
+    const h = el.querySelector('.heldort'); if (h) { const p = platz(h), n = !S.ich; if (n) S.ich = figur({}); const i = S.ich; if (m.art == 'lager' && R.hat('rot/orte/lager')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .082 * W; p.y = R0.height - Hh + .818 * Hh; p.h = Hh * .34; } if (m.art == 'ende' && R.hat('rot/orte/ende')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .135 * W; p.y = R0.height - Hh + .75 * Hh; p.h = Hh * .47; } i.held = m.held; i.teil = m.teil; i.max = m.max; i.gift = m.gift; hin(i, p.x, p.y - 3 - (S.hoch && !['lager', 'ende', 'schrein'].includes(m.art) ? R0.height * .035 : 0), p.h / .87, n || alt != m.art);   /* neuer Schauplatz: gleich am Boden stehen, nicht hinübergleiten */  if (!z.voll || n || i.pose == 'rast' || i.pose == 'gefallen') i.pose = ruhe(i); if (m.art == 'lager') { i.pose = 'rast'; S.feuer_x = p.x + p.b * .5 + 12; } if (m.art == 'ende') i.pose = 'gefallen'; i.a = 1; } else S.ich = null; if (alt == 'kampf' && m.art == 'gang' && !R.ruhig()) z.neben(420, (k, aus) => { S.licht = aus ? 1 : .25 + .75 * R.weich(k); }); if (m.art == 'schrein' && alt != m.art && !R.ruhig()) z.neben(900, (k, aus) => { S.licht = aus ? 1 : R.weich(k); });
+    const hp0 = el.querySelector('.heldort'), kopfx = hp0 ? platz(hp0).x + platz(hp0).h * .045 : 0, orte = [...el.querySelectorAll('.horde .fig')].map(platz), L = m.gegner || [], ort = i => orte[i] || { x: S.b * .7, y: R0.height, h: 100, b: 100 };
+    const gr = L.map((g, i) => { const p = ort(i), kl = g.id.startsWith('KLEIN') ? 1.3 : 1, v = S.hoch && VORN[g.id] ? 1 + (VORN[g.id] - 1) * (L.length == 4 ? .2 : 1) : 1, k = S.hoch ? 1 - hinten(L, i) * .07 : 1; return (S.hoch && NIEDRIG.test(g.id) ? Math.min(p.h / .40, p.b * 1.9 * v, R0.height * .62) : Math.min(p.h * (g.boss ? 1.12 : 1.16) * kl, p.b * (g.boss ? 1.6 : 1.9)) * v) * k; });
+    const links = L.map((g, i) => !!(S.hoch && S.ich && !OHNESEITE.test(g.id) && ort(i).x < kopfx - S.b * .04)), hebt = i => S.hoch ? hinten(L, i) * Math.min(ort(i).h * .1, 26) : i % 2 ? 3 : 0, koepfe = S.hoch ? nachKoepfen(L, i => ort(i).x, gr, links, S.b) : null;
+    if (koepfe) el.querySelectorAll('.horde .gegner').forEach((x, i) => { if (koepfe[i] != null) x.style.setProperty('--zu', Math.max(-30, Math.min(30, koepfe[i] - ort(i).x)).toFixed(1) + 'px'); });
+    const neu = L.map((g, i) => { const da = basis[i], p = ort(i), a = da && da.id == g.id && !da.geht ? da : figur({ id: g.id, boss: g.boss }); a.links = links[i]; a.kopf = koepfe && koepfe[i]; a.schwer = koepfe && koepfe.schwer[i]; hin(a, koepfe ? koepfe[i] - (mass(g.id)[0] - .5) * gr[i] * (links[i] ? -1 : 1) : p.x, p.y - 3 - hebt(i), gr[i], a != da); a.teil = g.teil; a.max = g.max; a.gift = g.gift; a.wut = g.wut; return a; });
+    if (m.art == 'kampf' && neu.length) { const nr = S.bodennr = (S.bodennr || 0) + 1, soll = Math.max(.2, (Math.min(...orte.map((p, i) => p.y - (S.hoch && L[i] ? hebt(i) * .5 : 0))) - Math.max(14, R0.height * .09)) / R0.height), von = S.boden; if (!von || alt != 'kampf' || gedreht || R.ruhig()) S.boden = soll; else if (Math.abs(von - soll) > .005) z.neben(260, k => { if (S.bodennr == nr) S.boden = von + (soll - von) * R.weich(k); }); }
     /* Helfer stehen neben dir; wer eben noch gegenüber stand, geht hinüber */
     const hp = [...el.querySelectorAll('.hfig')].map(platz), hda = S.h.slice(); S.h = (m.helfer || []).map((h, i) => { const j = hda.findIndex(q => q.id == h.id), a = j < 0 ? figur({ id: h.id }) : hda.splice(j, 1)[0], p = hp[i] || { x: S.b * .3, y: R0.height, h: 90, b: 90 }; a.hilft = 1; a.dreh = h.id == 'SOELDNER'; a.pose = h.id == 'QUELLE' ? 'hilft' : 'stehen'; a.gift = a.wut = 0; hin(a, p.x, p.y - 2, Math.min(p.h * 1.12, p.b * 1.7), j < 0); return a; }); for (const a of hda) if (!S.weg.includes(a)) S.weg.push(a), z.neben(600, (k, aus) => { a.a = 1 - k; if (aus) S.weg = S.weg.filter(q => q != a); });
     // Vor dem ersten Schlag asynchron laden. Kein Warten in der Spielschleife.

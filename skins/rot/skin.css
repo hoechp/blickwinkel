@@ -114,3 +114,4 @@
 
 /* Volle Wegwahl im Hochformat: erst gibt der Gang nach, dann wird gerollt */
 .skin-rot .w-hoch .gruft[data-ort=gang]:has(+.v-weg){flex-shrink:999;min-height:92px}.skin-rot .w-hoch .gruft+.v-weg{flex:1 1 auto}
+.skin-rot .w-hoch .horde .vorhat::after{left:clamp(8px,calc(50% + var(--zu,0px)),calc(100% - 8px))}   /* die Spitze zeigt auf den Kopf */
