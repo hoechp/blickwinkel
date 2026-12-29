@@ -18,4 +18,5 @@ def wasm_ld():
 def cc(): return finde('cc', *(sorted(glob.glob(MINGW + 'gcc.exe'))[-1:] if MINGW else ()), 'gcc', 'cc')
 def cxx(): return finde('cxx', *(sorted(glob.glob(MINGW + 'g++.exe'))[-1:] if MINGW else ()), 'g++', 'c++')
 def browser(): return finde('browser', 'chromium', 'chromium-browser', 'google-chrome', '/opt/pw-browsers/chromium', *(p + o for p in P if p for o in ('/Google/Chrome/Application/chrome.exe', '/Microsoft/Edge/Application/msedge.exe')))
+def ssh(n='ssh'): return finde(n, P[0] + f'/Git/usr/bin/{n}.exe', n)   # das ssh von Windows hängt, wenn seine Ausgabe umgeleitet ist
 def dateien(muster): return sorted(p.replace(os.sep, '/') for p in glob.glob(muster, recursive=True))

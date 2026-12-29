@@ -5,8 +5,8 @@ W = os.path.dirname(os.path.abspath(__file__)); os.chdir(W); import werkzeug
 if subprocess.run([sys.executable, 'test/alles.py', *sys.argv[1:]], env=werkzeug.umgebung).returncode: sys.exit('nicht veröffentlicht')
 Z = werkzeug.L.get('ziel', os.path.expanduser('~/apps/blickwinkel')); RECHNER, _, ORT = Z.partition(':') if not os.path.isabs(Z) else ('', '', Z)
 def dort(befehl):
-    """führt ein Shell-Skript am Ziel aus; ohne Eingabe, denn das ssh von Windows hängt an umgeleiteten Eingaben"""
-    r = subprocess.run(['ssh', '-o', 'ConnectTimeout=15', RECHNER, befehl] if RECHNER else ['sh', '-c', befehl], stdin=subprocess.DEVNULL, capture_output=True)
+    """führt ein Shell-Skript am Ziel aus; ohne Eingabe"""
+    r = subprocess.run([werkzeug.ssh(), '-o', 'ConnectTimeout=15', RECHNER, befehl] if RECHNER else ['sh', '-c', befehl], stdin=subprocess.DEVNULL, capture_output=True)
     if r.returncode: sys.exit('nicht veröffentlicht: ' + r.stderr.decode(errors='replace')[-400:])
     return r.stdout.decode()
 neu = json.load(open('bau/web/fassung.json', encoding='utf-8')); q = "'" + ORT + "'"
@@ -19,7 +19,7 @@ with tarfile.open(fileobj=paket, mode='w') as t:
     i = tarfile.TarInfo('medien'); d = ('\n'.join(medien) + '\n').encode(); i.size = len(d); t.addfile(i, io.BytesIO(d))
 paket = paket.getvalue(); summe = hashlib.sha256(paket).hexdigest(); open('bau/paket.tar', 'wb').write(paket); print(f'{len(paket) >> 10} KB zu übertragen', flush=True)
 dort(f'cd {q} && rm -rf .neu && mkdir .neu')
-if RECHNER: subprocess.run(['scp', '-O', '-q', '-o', 'ConnectTimeout=15', 'bau/paket.tar', f'{RECHNER}:{ORT}/.neu/paket.tar'], stdin=subprocess.DEVNULL, check=True)
+if RECHNER: subprocess.run([werkzeug.ssh('scp'), '-O', '-q', '-o', 'ConnectTimeout=15', 'bau/paket.tar', f'{RECHNER}:{ORT}/.neu/paket.tar'], stdin=subprocess.DEVNULL, check=True)
 else: shutil.copy('bau/paket.tar', ORT + '/.neu/paket.tar')
 # erst prüfen, dann Bilder und Klänge, dann der Rest, fassung.json zuletzt: Erst daran bemerkt das Handy die neue Fassung. Nicht mehr Gebrauchtes verschwindet am Ende.
 print(dort(f'''set -e; cd {q}; echo "{summe}  .neu/paket.tar" | sha256sum -c --quiet
