@@ -49,14 +49,14 @@
       const ort = w.api.ort, el = ort.querySelector('.gruft'), s = w.s, C = w.C, t0 = Date.now(); if (!el) return weiter();
       GR.zeige(el, { art: 'kampf', held: f.held, teil: w.teil(), max: s.lebenmax, stress: s.stress, tiefe: s.tiefe, gift: 0, gegner: [], helfer: w.hilfen(), reihe: w.D.gegner }, e, C); w.ui.ging = null;
       ort.querySelectorAll('.vorhat,.schild,.wirkung,.unten3,.mitte3').forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }));
-      const warte = () => GR.still() || Date.now() - t0 > 2800 ? weiter() : setTimeout(warte, 40); setTimeout(warte, 40);
+      const warte = () => GR.still() || Date.now() - t0 > 2800 ? weiter() : setTimeout(warte, 20); setTimeout(warte, 40);
     },
     nachher(w, f, e, alt) {
       const el = w.api.ort.querySelector('.gruft'), s = w.s, C = w.C, p = s.phase, v = alt.phase; if (!el || el.dataset.ort == 'sieg') return; const kampf = p == C.P_KAMPF;
       GR.zeige(el, { art: kampf ? 'kampf' : el.dataset.ort, held: f.held, teil: w.teil(), max: s.lebenmax, stress: s.stress, tiefe: s.tiefe, gift: kampf ? s.gift : 0, gegner: kampf ? w.gegner().map((g, i) => ({ id: g.id, boss: g.boss, teil: g.teil, max: g.max, gift: g.gift, wut: s.g_wut[i] })) : [], helfer: kampf ? w.hilfen() : [], reihe: w.D.gegner }, alt.nach ? [] : e, C);
       if (kampf && v == p) ausspielen(w.api.ort, alt.bild, w.ui.ging); w.ui.ging = null; if (kampf) requestAnimationFrame(() => w.api.ort.querySelectorAll('.karte3[data-h]').forEach(x => { const r = x.getBoundingClientRect(); x.dataset.ort = [r.x, r.y, r.width, r.height].map(Math.round).join(); }));
       if (v == null || v == p || REGIE.ruhig()) return; const auf = (q, ms, y = 0) => el.parentNode.querySelectorAll(q).forEach(n => n.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 0, offset: ms / (ms + 260), transform: `translateY(${y}px)` }, { opacity: 1, transform: 'none' }], { duration: ms + 260, easing: 'ease-out' }));
-      if (v == C.P_WEG && [C.P_KAMPF, C.P_TAUSCH].includes(p)) { GR.gehe(s.heimweg ? -1 : 1); auf(kampf ? '.vorhat,.schild' : '.tafel3', kampf ? 850 : 450); if (kampf) auf('.unten3', 700, 40); } else if (v == C.P_KAMPF && e.some(x => x.t == C.E_SIEG)) auf('.tafel3', alt.nach ? 40 : 800, 10); else if (p != C.P_KAMPF && p != C.P_KARTE && v != C.P_KARTE) auf('.tafel3', 120, 6);
+      if (v == C.P_WEG && [C.P_KAMPF, C.P_TAUSCH].includes(p)) { GR.gehe(s.heimweg ? -1 : 1); auf(kampf ? '.vorhat,.schild' : '.tafel3', kampf ? 850 : 450); if (kampf) auf('.unten3', 700, 40); } else if (v == C.P_KAMPF && e.some(x => x.t == C.E_SIEG)) auf('.tafel3', alt.nach ? 0 : 800, 10); else if (p != C.P_KAMPF && p != C.P_KARTE && v != C.P_KARTE) auf('.tafel3', 120, 6);
     },
   });
 })();

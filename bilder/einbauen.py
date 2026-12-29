@@ -5,6 +5,15 @@ import glob, hashlib, json, os, shutil, subprocess, sys
 from PIL import Image, ImageChops
 H = os.path.dirname(os.path.abspath(__file__)); W = os.path.dirname(H); Z = os.path.expanduser('~/arbeit/blickwinkel-bilder'); sys.path.insert(0, W); import werkzeug; FERN = werkzeug.L.get('bilder_fertig'); w = sys.argv[1]; st = int(sys.argv[2]) if len(sys.argv) > 2 else 9
 Image.MAX_IMAGE_PIXELS = 60_000_000
+def hochkant(p):                                                                  # ein Bild aus der zweiten Perspektive von Rot; im Spiel so groß wie sein Gegenstück in Seitenansicht
+    o = f'{W}/skins/rot/bilder/' + '/'.join(p.replace(os.sep, '/').split('/')[-2:])[:-4] + '.webp'; i = Image.open(p).convert('RGBA'); g = 900 if os.path.basename(p).startswith(('B_', 'DIEB')) else 720
+    if 'figuren' in o and i.width > g: i = i.resize((g, g), Image.LANCZOS)
+    os.makedirs(os.path.dirname(o), exist_ok=True); i.save(o, quality=80, method=6); return os.path.getsize(o)
+if w == 'rot-hoch':   # python3 bilder/einbauen.py rot-hoch: eigener Ordner (rot_hoch in lokal.json) mit figuren_hoch, effekte_hoch und fackel.json
+    import concurrent.futures; Q = werkzeug.L.get('rot_hoch') or sys.exit('In lokal.json fehlt rot_hoch: der Ordner mit figuren_hoch und effekte_hoch'); l = sorted(glob.glob(Q + '/*_hoch/*.png'))
+    with concurrent.futures.ThreadPoolExecutor(6) as pool: m = sum(pool.map(hochkant, l))
+    f = {k: v for k, v in json.load(open(Q + '/fackel.json', encoding='utf-8')).items() if v}; open(f'{W}/skins/rot/fackel_hoch.js', 'w', encoding='utf-8', newline='\n').write('/* Rot hochkant: Kopf der Fackel als Anteil am Figurenbild, je Haltung (aus bilder/einbauen.py). Fehlt eine Haltung, ist keine Fackel im Bild */\nconst ROTFACKEL_HOCH = ' + json.dumps(f) + ';\n')
+    print(f'{len(l)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
 os.makedirs(Z + '/roh', exist_ok=True); subprocess.run([sys.executable, H + '/auftrag.py', Z], check=True, stdout=subprocess.DEVNULL); liste = {x['datei']: x for x in json.load(open(Z + '/liste.json', encoding='utf-8')) if x['datei'].startswith(w + '/') and x['stufe'] <= st}
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 HIER = w in ('gelb', 'blau'); da = {}; fremd = []
@@ -40,7 +49,7 @@ def eins(nx):                                                                   
     os.makedirs(os.path.dirname(o), exist_ok=True); i.save(o, quality=80, method=6); return lagen, os.path.getsize(o)
 import concurrent.futures
 WAHLZEIT = os.path.getmtime(Z + '/auftraege/wahl.json') if HIER else 0; lagen = {}; menge = 0; n0 = 0
-with concurrent.futures.ProcessPoolExecutor(3) as pool:
+with concurrent.futures.ThreadPoolExecutor(3) as pool:
     for r in pool.map(eins, sorted(liste.items())):
         if r: lagen.update(r[0]); menge += r[1]; n0 += 1
 if w == 'rot' and os.path.exists(f'{Z}/fertig/rot/figuren/held0_stehen.png'):                                  # einzelne Fackel für Haltungen, in denen die Hand frei ist: Kopf und Schaftende aus dem Standbild, ohne Hand

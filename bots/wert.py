@@ -7,7 +7,7 @@ KERN = dict(R='R2/1 R1/1', G='G1/1 G5/1', K='K3/1 K1/1', W='W3/1 W2/1', L='L1/1 
 def laufe(n, L):
     e = '\n'.join(f"{a};{','.join(str(K.index(x.split('/')[0])) + '/' + x.split('/')[1] for x in d.split())};{','.join(str(R.index(x)) for x in r.split())}" for a, d, r in L)
     o = {}
-    for z in subprocess.run(['bau/sandkasten.exe', str(n), *map(str, STRESS)], input=e + '\n', capture_output=True, text=True, check=True).stdout.splitlines():
+    for z in subprocess.run([os.path.abspath('bau/sandkasten.exe'), str(n), *map(str, STRESS)], input=e + '\n', capture_output=True, text=True, check=True).stdout.splitlines():
         p = re.findall(r'(\d+)%(.{5}).{4}R', z[26:]); o[z[:26].strip()] = st.mean(int(a) / 100 * (70 - int(b)) for a, b in p)      # übriges Leben, Tod = 0
     return o
 if __name__ == '__main__':

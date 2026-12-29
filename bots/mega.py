@@ -18,4 +18,4 @@ if __name__ == '__main__':
     ST = [int(x) for x in sys.argv[2:]] or [15, 30, 45, 60]
     e = '\n'.join(f"{n};{','.join(str(K.index(x.split('/')[0])) + '/' + x.split('/')[1] for x in d.split())};{','.join(str(R.index(x)) for x in r.split())}" for n, (d, r) in B.items())
     print(' ' * 26 + ' | '.join(f'Stress {s}: mittel / Boss / Spitze'.ljust(33) for s in ST))
-    print(subprocess.run(['bau/sandkasten.exe', sys.argv[1] if len(sys.argv) > 1 else '40', *map(str, ST)], input=e + '\n', capture_output=True, text=True, check=True).stdout)
+    print(subprocess.run([os.path.abspath('bau/sandkasten.exe'), sys.argv[1] if len(sys.argv) > 1 else '40', *map(str, ST)], input=e + '\n', capture_output=True, text=True, check=True).stdout)

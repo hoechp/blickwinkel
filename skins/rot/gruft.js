@@ -18,10 +18,22 @@ const GRUFT = (() => {
   const zone = t => t < 4 ? 0 : t < 8 ? 1 : 2, ZN = ['gewoelbe', 'krypta', 'abgrund'];
   const ort = (z, s) => R.bild(`rot/orte/${ZN[z]}_${s}`) || !R.hat(`rot/orte/${ZN[z]}_${s}`) && R.bild(`rot/orte/${ZN[0]}_${s}`) || (s == 'vorn' ? R.eigen('rot-vorn', vorn) : R.eigen(`rot-${s}${z}`, s == 'hinten' ? wand(z) : mitte(z)));
   const BILD = { PLAGE: 'GIFTER' }, POSEN = { angriff: 'hilft', hilft: 'stehen', gehen1: 'stehen', gehen2: 'stehen', gehen3: 'stehen', gehen4: 'stehen', rast: 'stehen', schwach: 'stehen', abwehr: 'stehen' };
-  /* Bild einer Figur; sagt auch, ob es die gewünschte Haltung schon gibt */
-  const gestalt = (a, pose) => { const n = a.held != null ? R.hat(`rot/figuren/held${a.held}_stehen`) ? 'held' + a.held : 'held0' : BILD[a.id] || a.id; if (a.id == 'BAU') pose = 1 + Math.min(2, Math.floor((a.teil || 0) * 2.99)); for (let p = pose; ; p = POSEN[p] || 'stehen') { const i = R.bild(`rot/figuren/${n}_${p}`); if (i) return { i, echt: p == pose, n: `${n}_${p}` }; if (p == 'stehen') break; } return { i: R.eigen('rot-' + n, a.held != null ? held(a.held) : feind(a.id, a.boss)), echt: false, n: 'rot-' + n }; };
+  /* Bild einer Figur; sagt auch, ob es die gewünschte Haltung schon gibt. Hochkant (S.steil) dieselben Figuren aus der zweiten Perspektive: der Held von schräg hinten, die Gegner von vorn; solange sie laden, steht dort noch niemand. Beim Drehen des Geräts (S.wendet) kurz das Zwischenbild. Rast, Gefallene und Quelle gibt es nur von der Seite */
+  const nenne = a => a.held != null ? R.hat(`rot/figuren/held${a.held}_stehen`) ? 'held' + a.held : 'held0' : BILD[a.id] || a.id, NURSEITE = ['rast', 'gefallen'];
+  const suche = (n, pose, steil) => { for (let p = pose; ; p = POSEN[p] || 'stehen') { const i = R.bild(`rot/figuren${steil ? '_hoch' : ''}/${n}_${p}`); if (i) return { i, echt: p == pose, steil, n: `${steil ? 'hoch ' : ''}${n}_${p}` }; if (p == 'stehen') return null; } };
+  const gestalt = (a, pose) => {
+    const n = nenne(a); if (a.id == 'BAU') pose = 1 + Math.min(2, Math.floor((a.teil || 0) * 2.99));
+    if (!NURSEITE.includes(pose)) {
+      if (S.wendet) { const i = R.bild(`rot/figuren_hoch/${n}_dreh`); if (i) return { i, echt: false, steil: true, n: `hoch ${n}_dreh` }; }
+      if (S.steil && R.hat(`rot/figuren_hoch/${n}_${a.id == 'BAU' ? pose : 'stehen'}`)) return suche(n, a.id == 'SOELDNER' && a.hilft && pose == 'stehen' ? 'hilft' : pose, true) || { i: null, echt: false, steil: true, n: '-' };
+    }
+    return suche(n, pose, false) || { i: R.eigen('rot-' + n, a.held != null ? held(a.held) : feind(a.id, a.boss)), echt: false, n: 'rot-' + n };
+  };
+  /* Alle Bilder schauen nach links. Von der Seite dreht sich nur, wer für einen kämpft; hochkant, wer links vom Helden steht: Er schaut nach rechts zu ihm. Schatten und Lichtkante rechnen das mit */
+  const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE|UHR|B_UHR)$/;
+  const fallbild = a => { const n = BILD[a.id] || a.id; return S.steil && R.bild('rot/effekte_hoch/' + n) || R.bild('rot/effekte/' + n); };
   /* Fackel in der Hand: Anteil an Breite und Höhe des Bilds, je Haltung; wird beim Einbau der Bilder nachgeführt */
-  const FACKEL = typeof ROTFACKEL == 'object' ? ROTFACKEL : {};
+  const FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
   /* einfarbige Schablonen für Schatten, Treffer und Gift */
   const farbig = new Map(), schablone = (g, f) => { const k = g.n + f; let c = farbig.get(k); if (!c && g.i) { if (farbig.size > 48) farbig.clear(); c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.drawImage(g.i, 0, 0, 256, 256); x.globalCompositeOperation = 'source-in'; x.fillStyle = f; x.fillRect(0, 0, 256, 256); farbig.set(k, c); } return c; };
 
@@ -53,21 +65,36 @@ const GRUFT = (() => {
   const atem = (a, t) => R.ruhig() || a.sinkt || a.pose == 'gefallen' ? 0 : Math.sin(t * (a.pose == 'schwach' ? 3.3 : /^(KLEIN|TEIL$)/.test(a.id) ? 3.1 : a.boss ? 1.6 : 1.95) + a.takt);
   /* wie weit ein Punkt in Höhe k (0 Füße, 1 Scheitel) beim Einatmen steigt, sich neigt und wie viel breiter der Brustkorb dort wird */
   const zug = (a, s, at, k) => { const klein = /^(KLEIN|TEIL$)/.test(a.id), h = Math.max(klein ? 1.1 : 1.3, s * (klein ? .0078 : .0075)) * at, b = (k - .6) / .24; return [h * .5 * k * k * (a.held != null ? -1 : 1), -h * k, at * (klein ? .012 : .011) * Math.exp(-b * b)]; };
+  /* Hochkant blickt man in die Tiefe, die Fackel steht vor den Gegnern. Jede Körperhöhe H wirft einen Strahl vom Licht (Höhe lh) durch die Figur: Trifft er den Boden, bevor die Wand kommt, liegt der Schatten dort, sonst steigt er von der Kante an ihr hinauf, größer und zur Seite gewandert. Beide Teile treffen sich an der Kante.
+     Alle Schatten kommen deckend auf eine eigene, gröbere Leinwand und dann zusammen ins Bild: weiche Ränder, keine Nähte, nichts wird doppelt dunkel. */
+  const TIEFE = .45, dunkel = document.createElement('canvas'), dx2 = dunkel.getContext('2d');
+  function wurfschatten(x, a, i, px, py, s, um, t) {
+    const L = S.lampe, nah = L.y - py, zf = (Math.abs(nah) < 26 ? nah < -13 ? -26 : 26 : nah) / TIEFE, zw = zf + (py - S.linie) / TIEFE, lx = L.x + R.flacker(t, 3) * 1.6, lh = L.h * (1 + R.flacker(t, 7) * .012), kopf = FUSS * s, tau = H => H >= lh * .84 ? 6 : lh / (lh - H), wand = zf > 0 && zw > zf, H0 = wand ? Math.min(kopf, lh * (1 - zf / zw)) : Math.min(kopf, lh * .84);
+    const stueck = (ha, hb, m) => { x.save(); x.transform(...m); if (um) x.scale(-1, 1); const q = 256 / s, v = (kopf - hb) * q, w = (hb - ha) * q; x.drawImage(i, 0, v, 256, w, -s / 2, -hb, s, hb - ha); x.restore(); };   /* Streifen des Umrisses zwischen zwei Körperhöhen */
+    x.globalAlpha = a.a; const n = Math.max(4, Math.min(18, Math.ceil(H0 / 6)));
+    for (let k = 0; k < n; ++k) {
+      const ha = k ? H0 * k / n : -.03 * s, hb = H0 * (k + 1) / n, ta = tau(Math.max(0, ha)), tb = tau(hb), ya = py - (ta - 1) * zf * TIEFE, yb = py - (tb - 1) * zf * TIEFE, d = (ya - yb) / (hb - ha), c = (tb - ta) * (px - lx) / (hb - ha);
+      if (ya < -99 || ya > 9999) break; stueck(ha, hb, [(ta + tb) / 2, 0, -c, d, lx + ta * (px - lx) - c * ha, ya + d * ha]);
+    }
+    if (wand && H0 < kopf) { const g = zw / zf; stueck(H0, kopf, [g, 0, 0, g, lx + g * (px - lx), S.linie - lh + g * lh]); }
+    x.globalAlpha = 1;
+  }
   /* Schlagschatten, von der Fackel weg; er liegt am Boden und wird mit ihm dunkel. Im Fallen gehört er zur neuen Haltung */
   function schatten(x, a, t) {
-    const g = gestalt(a, a.pose), s = a.S, px = a.x + a.dx, b = a.sinkt && a.phase && a.bogen; if (a.a <= 0 || !b && !g.i) return; let i; if (b) { const h = b.naturalHeight, n = 'fall' + a.id + a.phase; if (!farbig.has(n + '#000')) { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(b, (a.phase - 1) * h, 0, h, h, 0, 0, 256, 256); i = schablone({ i: c, n }, '#000'); } else i = farbig.get(n + '#000'); } else i = schablone(g, '#000');
-    if (!i) return; x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (a.dreh) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
+    const g = gestalt(a, a.pose), s = a.S, px = a.x + a.dx, b = a.sinkt && a.phase && a.bogen; if (a.a <= 0 || !b && !g.i) return; let i; if (b) { const h = b.naturalHeight, n = 'fall' + b.src.slice(-15) + a.phase; if (!farbig.has(n + '#000')) { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(b, (a.phase - 1) * h, 0, h, h, 0, 0, 256, 256); i = schablone({ i: c, n }, '#000'); } else i = farbig.get(n + '#000'); } else i = schablone(g, '#000');
+    if (!i) return; if (S.steil && S.lampe) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
+    x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (gewendet(a, g)) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
   }
   const farbe = document.createElement('canvas').getContext('2d');
   function male(x, a, t) {
     const g = gestalt(a, a.pose);
     if (a.a <= 0) return;
     const s = a.S, px = a.x+a.dx, py = a.y+a.dy;
-    const X = -s/2, Y = -s*FUSS;
+    const X = -s/2, Y = -s*FUSS, dreh = gewendet(a, g);
     const fall = a.sinkt && a.phase && a.bogen;
     if (!fall && !g.i) return;
     x.save(); x.translate(px,py);
-    x.rotate(a.rot); x.scale(a.dreh ? -a.sx : a.sx,a.sy);
+    x.rotate(a.rot); x.scale(dreh ? -a.sx : a.sx,a.sy);
     x.globalAlpha = a.a;
     if (fall) {
       // Eine Textur pro Typ, zwei quadratische Zellen mit gleichem Fußpunkt.
@@ -85,7 +112,7 @@ const GRUFT = (() => {
     };
     // Schmale, gerichtete Lichtkante, kein flächiger Leuchtrand.
     const rand = Math.min(1.55,Math.max(.7,s*.007));
-    const links = S.licht_x < px != !!a.dreh;
+    const links = S.licht_x < px != !!dreh;
     if (S.art !== 'ende') {
       deck('#060509', .84, links ? rand : -rand, rand);
       deck('#f6d29e', a.held != null ? .36 : .52, links ? -rand : rand,-rand*.55);
@@ -103,8 +130,8 @@ const GRUFT = (() => {
   function bild(x, b, h, t, dt) {
     if (R.ruhig()) t = 0;
     const z = S.zone; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#050203'; x.fillRect(0, 0, b, h); const wack = S.ruck * 5, wx = wack * Math.sin(t * 71), wy = wack * Math.cos(t * 83), nah = 1 + S.nah * .13; x.save(); x.translate(b * S.nx, h * .72); x.scale(nah, nah); x.translate(-b * S.nx + wx, -h * .72 + wy);
-    const steil = kampfsteil(b, h), lag = S.art == 'lager', kampf = S.art == 'kampf', bo = kampf ? boden(b, h) : 0, H = steil ? h * .5 / LINIE : Math.max(h, 270) * (kampf ? 1 - .5 * (kante(b, h) - bo) : 1), y0 = kampf ? h * bo - H * LINIE : h - H, y1v = steil ? 0 : h - H * .91, ziehe = (i, k, vorn) => { if (!i) return; const W = H * i.naturalWidth / i.naturalHeight, c = S.cam * k; for (let n = Math.floor((c - 40) / W); n * W - c < b + 40; ++n) { x.save(); x.translate(n * W - c, vorn && kampf ? y1v : y0); if (n & 1) { x.translate(W, 0); x.scale(-1, 1); } if (kampf && k != 1 && (steil || !vorn)) { const iw = i.naturalWidth, ih = i.naturalHeight, o = vorn ? .5 : LINIE, u = vorn ? .88 : LINIE, y1 = vorn ? H * .88 + h - H : H * LINIE, da = vorn ? H * .12 : h * (1 - bo), q = Math.min(1 - u, da / H); x.drawImage(i, 0, 0, iw, ih * o, 0, 0, W + .8, H * o); x.drawImage(i, 0, ih * u, iw, ih * q, 0, y1 - .5, W + .8, da + 1); } else x.drawImage(i, 0, 0, W + .8, H); x.restore(); } };
-    const opfer = S.art == 'schrein'; let altar = null, herd = null, kalt = null; if (lag || opfer || S.art == 'ende') { const i = R.bild(`rot/orte/${S.art}`) || (lag ? R.eigen('rot-lager', lager) : ort(z, 'hinten')); if (i) { const W = ortbreite(b, h), Hh = W * i.naturalHeight / i.naturalWidth; x.drawImage(i, 0, h - Hh, W, Hh); if (lag && R.hat('rot/orte/lager')) herd = [.171 * W, h - Hh + .822 * Hh, Hh * .15]; if (S.art == 'ende') kalt = [.13 * W, h - Hh + .70 * Hh, .213 * W, h - Hh + .735 * Hh, Hh]; if (opfer) altar = [[.153, .60, 1], [.209, .726, .62], [.2485, .796, .5]].map(q => [q[0] * W, h - Hh + q[1] * Hh, q[2] * Hh * .085]); } } else { ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); }
+    const steil = kampfsteil(b, h), lag = S.art == 'lager', kampf = S.art == 'kampf', bo = kampf ? boden(b, h) : 0, H = steil ? h * .5 / LINIE : Math.max(h, 270) * (kampf ? 1 - .5 * (kante(b, h) - bo) : 1), y0 = kampf ? h * bo - H * LINIE : h - H, y1v = steil ? 0 : h - H * .91, ziehe = (i, k, vorn) => { if (!i) return; const W = H * i.naturalWidth / i.naturalHeight, c = S.cam * k; const m = S.tiefer ? 40 + b * .1 : 40; for (let n = Math.floor((c - m) / W); n * W - c < b + m; ++n) { x.save(); x.translate(n * W - c, vorn && kampf ? y1v : y0); if (n & 1) { x.translate(W, 0); x.scale(-1, 1); } if (kampf && k != 1 && (steil || !vorn)) { const iw = i.naturalWidth, ih = i.naturalHeight, o = vorn ? .5 : LINIE, u = vorn ? .88 : LINIE, y1 = vorn ? H * .88 + h - H : H * LINIE, da = vorn ? H * .12 : h * (1 - bo), q = Math.min(1 - u, da / H); x.drawImage(i, 0, 0, iw, ih * o, 0, 0, W + .8, H * o); x.drawImage(i, 0, ih * u, iw, ih * q, 0, y1 - .5, W + .8, da + 1); } else x.drawImage(i, 0, 0, W + .8, H); x.restore(); } };
+    const opfer = S.art == 'schrein'; let altar = null, herd = null, kalt = null; if (lag || opfer || S.art == 'ende') { const i = R.bild(`rot/orte/${S.art}`) || (lag ? R.eigen('rot-lager', lager) : ort(z, 'hinten')); if (i) { const W = ortbreite(b, h), Hh = W * i.naturalHeight / i.naturalWidth; x.drawImage(i, 0, h - Hh, W, Hh); if (lag && R.hat('rot/orte/lager')) herd = [.171 * W, h - Hh + .822 * Hh, Hh * .15]; if (S.art == 'ende') kalt = [.13 * W, h - Hh + .70 * Hh, .213 * W, h - Hh + .735 * Hh, Hh]; if (opfer) altar = [[.153, .60, 1], [.209, .726, .62], [.2485, .796, .5]].map(q => [q[0] * W, h - Hh + q[1] * Hh, q[2] * Hh * .085]); } } else if (S.tiefer) { const y = kampf ? h * bo : h - H * (1 - LINIE); x.save(); x.translate(b / 2, y); x.scale(S.tiefer, S.tiefer); x.translate(-b / 2, -y); ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); x.restore(); } else { ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); }
     /* Lichtquelle */
     const ich = S.ich;
     let lx = b * .13, ly = h * .5, fs = 0;
@@ -114,20 +141,22 @@ const GRUFT = (() => {
       // Nur eine gezeichnete Fackel trägt eine Flamme. Bei freien Händen
       // bleibt die Lichtquelle am Standplatz, auch während des Ausfalls.
       const g = gestalt(ich, ich.pose);
-      const stab = /_(stehen|gehen[1-4])$/.test(g.n);
-      const stand = FACKEL['held'+ich.held+'_stehen'] || [.815,.185];
+      const stab = /_(stehen|gehen[1-4]|dreh)$/.test(g.n);
+      const stand = FACKEL[(g.steil ? 'hoch ' : '')+'held'+ich.held+'_stehen'] || [.815,.185];
       const o = stab && FACKEL[g.n] || stand;
       lx = ich.x + (stab ? ich.dx : 0) + (o[0]-.5)*ich.S*(ich.sx < 0 ? -1 : 1);
       ly = ich.y + (stab ? ich.dy : 0) + (o[1]-FUSS)*ich.S;
       if (stab) { fs = ich.S*.10; const at = atem(ich, t); if (g.i && at) { const [u, v, w] = zug(ich, ich.S, at, Math.max(0, Math.min(1, (FUSS-o[1])/(FUSS-oben(g))))); lx += (u + (o[0]-.5)*ich.S*w)*(ich.sx < 0 ? -1 : 1); ly += v; } }
     }
-    S.licht_x = lx;
+    S.licht_x = lx; S.linie = kampf ? h * bo : h - H * (1 - LINIE); S.lampe = ich ? { x: lx, y: ich.y + (S.linie - ich.y) * .42, h: ich.S * .62 } : null;
 
-    if (S.art != 'ende') for (const a of [...S.weg, ...S.l, ...S.h, ...(ich ? [ich] : [])]) schatten(x, a, t);
+    const alle = S.art == 'ende' ? [] : [...S.weg, ...S.l, ...S.h, ...(ich ? [ich] : [])];
+    if (S.steil && S.lampe) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); for (const a of alle) schatten(dx2, a, t); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; } else for (const a of alle) schatten(x, a, t);
     /* Dunkelheit als Lichtkarte, dann mal genommen */
     const q = 5, kb = Math.ceil(b / q), kh = Math.ceil(h / q); if (karte.width != kb || karte.height != kh) { karte.width = kb; karte.height = kh; } const irr = S.irr, fl = 1 + R.flacker(t) * (.035 + irr * .06), an = (S.art == 'ende' ? .25 : 1) * S.licht; kx.globalCompositeOperation = 'source-over'; const gr = lag ? [62, 60, 92] : [[50, 40, 48], [40, 44, 62], [48, 32, 58]][z].map((v, i) => v - irr * [28, 26, 22][i]); kx.fillStyle = `rgb(${gr.map(v => Math.max(6, v + S.blitz * 120) | 0)})`; kx.fillRect(0, 0, kb, kh); kx.globalCompositeOperation = 'lighter';
     if (kalt) { schein(kx, kalt[0] / q, kalt[1] / q, kalt[4] * .62 / q, 'rgba(142,150,186,1)', 1); schein(kx, kalt[2] / q, kalt[3] / q, kalt[4] * .3 / q, 'rgba(255,120,50,1)', .75 + R.flacker(t) * .2); } const r = (lag ? h * 1.15 : Math.max(b * .62, h) * (1.12 - irr * .52)) * fl * (.55 + .45 * an); schein(kx, lx / q, ly / q, r / q, `rgba(255,${176 - irr * 22 | 0},${104 - irr * 30 | 0},1)`, an); schein(kx, lx / q, ly / q, r * .5 / q, 'rgba(255,190,120,.8)', an);
     if (!lag && !opfer && S.art != 'ende') schein(kx, b * (steil ? .5 : .62) / q, h * (steil ? .36 : .55) / q, (steil ? h * .5 : b * .5) / q, 'rgba(190,136,116,.95)', 1 - irr * .5); for (const a of S.l) { schein(kx, (a.x + a.dx) / q, (a.y - a.S * .4) / q, a.S * .62 / q, 'rgba(150,116,104,1)', a.a * (.12 + irr * .6)); if (a.gift) schein(kx, (a.x + a.dx) / q, (a.y - a.S * .25) / q, a.S * .55 / q, 'rgba(255,120,40,.7)', Math.min(1, .3 + a.gift / 14) * (1 + R.flacker(t, a.takt) * .15)); if (a.boss) schein(kx, a.x / q, (a.y - a.S * .5) / q, a.S * .7 / q, 'rgba(150,40,30,.55)'); }
+    if (S.steil && kampf) schein(kx, (lx + (b * .5 - lx) * .7) / q, (S.linie - h * .06) / q, b * .8 * fl / q, 'rgba(255,180,112,.62)', an * (1 - irr * .55));   /* die Fackel reicht bis an die Wand, davor stehen die Schatten */
     for (const p of staub.l) if (p.hell) schein(kx, p.x / q, p.y / q, p.hell / q, 'rgba(255,170,90,.8)', 1 - p.alter / p.ms);
     x.globalCompositeOperation = 'multiply'; x.imageSmoothingEnabled = true; x.drawImage(karte, -wx - 12, -wy - 12, b + 24, h + 24); x.globalCompositeOperation = 'source-over';
     // Lichtkarte betrifft Wand, Pfeiler und Boden. Spielfiguren bleiben lesbar.
@@ -160,22 +189,22 @@ const GRUFT = (() => {
     if (flucht) {
       a.flieht = true;
       z.neben(430, (k,aus) => {
-        if (a.id == 'DIEB') a.pose = 'voll'; else a.sx = -1; a.dx = k*k*a.S*2; a.a = 1-k*k;
+        if (a.id == 'DIEB') a.pose = 'voll'; else if (!S.steil) a.sx = -1; a.dx = k*k*a.S*2; a.a = 1-k*k;
         if (aus) S.weg = S.weg.filter(q => q !== a);
       });
       return;
     }
     a.sinkt = true; a.phase = 0; a.pose = 'getroffen';
     a.sx = a.sy = 1; a.rot = a.dy = 0;
-    a.bogen = R.bild('rot/effekte/'+(BILD[a.id] || a.id));
-    const dauer = a.id === 'WAECHTER' ? 1150 : a.boss ? 755 : /^(KLEIN|TEIL$)/.test(a.id) ? 435 : 565;
+    a.bogen = fallbild(a);
+    const dauer = a.id === 'WAECHTER' ? 900 : a.boss ? 640 : /^(KLEIN|TEIL$)/.test(a.id) ? 380 : 470;
     const weg = a.id === 'WAECHTER' ? 0 : Math.min(a.S*.047,Math.max(0,S.b-a.x-a.S*.49));
     z.neben(dauer,(k,aus) => {
       // Der Aufprall steht am Anfang der Sequenz, nicht am Ende des Ausfalls.
       a.blitz = .46*Math.max(0,1-k/.095);
-      a.dx = weg*R.raus(Math.min(1,k/.22));
+      const w = weg*R.raus(Math.min(1,k/.22)); a.dx = S.steil ? w*.35 : w; a.dy = S.steil ? -w*.5 : 0;   /* hochkant fällt man nach hinten in den Gang */
       a.phase = k < .21 ? 0 : k < .48 ? 1 : 2;
-      if (!a.phase && !a.bogen) a.bogen = R.bild('rot/effekte/'+(BILD[a.id] || a.id));
+      if (!a.phase && !a.bogen) a.bogen = fallbild(a);
       // Fehlt der Bogen, bleibt die Trefferpose unverzerrt.
       a.a = 1-R.weich(Math.max(0,(k-(a.bogen ? .70 : .28))/(a.bogen ? .30 : .72)));
       if (aus) { a.a = 0; a.bogen = null; S.weg = S.weg.filter(q => q !== a); }
@@ -184,14 +213,18 @@ const GRUFT = (() => {
   const treffer = (a, von, n, o = {}) => {                  /* a wird getroffen, Wucht nach Anteil am Höchstleben */
     if (a.sinkt || a.flieht) return;
     const w = Math.min(1, n / Math.max(12, a.max || 40)), d = a.held != null ? -1 : 1, z = Z(), dauer = 230 + w * 190; if (o.funken) spritzer(a, d, 9, '#ffd9a0'); else spritzer(a, d, 5 + w * 10 | 0, o.brand ? '#ff8a34' : '#d8402f', 110 + w * 120); if (o.hieb) staub.dazu({ x: a.x + a.dx, y: a.y - a.S * .45, ms: 240, glut: 1, hell: a.S * .5, art: hieb(o.brand ? '#ff9a4a' : '#fff2dc', o.hieb, a.S) });
-    if (!o.brand) { S.blitz = Math.max(S.blitz, .25 + w * .6); } a.bf = o.brand ? '#ff9a4a' : '#fff'; if (o.final) abgang(a,false); else z.neben(dauer, (k, aus) => { if (a.sinkt || a.flieht) return; a.blitz = aus ? 0 : Math.max(0, .85 - k * 3); if (o.block) a.pose = aus ? ruhe(a) : 'abwehr'; else a.pose = aus ? ruhe(a) : 'getroffen'; a.dx = aus ? 0 : d * R.zurueck(Math.sqrt(k)) * a.S * (.04 + w * .10) * (o.block ? .4 : 1); });
+    if (!o.brand) { S.blitz = Math.max(S.blitz, .25 + w * .6); } a.bf = o.brand ? '#ff9a4a' : '#fff'; if (o.final) abgang(a,false); else z.neben(dauer, (k, aus) => { if (a.sinkt || a.flieht) return; a.blitz = aus ? 0 : Math.max(0, .85 - k * 3); if (o.block) a.pose = aus ? ruhe(a) : 'abwehr'; else a.pose = aus ? ruhe(a) : 'getroffen'; const r = aus ? 0 : d * R.zurueck(Math.sqrt(k)) * a.S * (.04 + w * .10) * (o.block ? .4 : 1); a.dx = S.steil ? r * .4 : r; if (S.steil || a.dy) a.dy = -r * .5; });
     z.neben(220 + w * 160, (k, aus) => { S.ruck = aus ? 0 : (1 - k) * (.25 + w) * (o.block ? .4 : 1); });
   };
   const ruhe = a => a.held != null && S.art == 'ende' ? 'gefallen' : a.held != null && a.teil < .3 ? 'schwach' : 'stehen';
-  const ausfall = (a, ziel, f) => {                         /* vorspringen, kurz stehen, zurück; f beim Aufprall */
-    const z = Z(), d = a.held != null || a.hilft ? 1 : -1, weit = Math.min(Math.abs((ziel ? ziel.x : a.x + d * 200) - a.x) * .42, a.S * .62), tief = ziel ? (ziel.y - a.y) * .34 : 0; z.dann(70, k => { a.dx = -d * a.S * .05 * k; a.sx = 1 - .03 * k; }); z.dann(75, k => { a.pose = 'angriff'; a.sx = 1; a.dx = d * weit * R.raus(k); a.dy = tief * R.raus(k); S.nah = Math.max(S.nah, k * .8); S.nx = ziel ? Math.min(.8, Math.max(.15, (ziel.x + a.x) / 2 / (S.b || 750))) : .5; });
-    z.dann(0, f); z.dann(110, () => { }); z.dann(190, (k, aus) => { if (k > .35) a.pose = ruhe(a); a.dx = d * weit * (1 - R.weich(k)); a.dy = tief * (1 - R.weich(k)); S.nah = .8 * (1 - k); if (aus) { a.dx = a.dy = 0; S.nah = 0; } });
+  const ausfall = (a, ziel, f) => {                         /* vorspringen, kurz stehen, zurück; f beim Aufprall. Quer zur Seite, hochkant geradewegs auf den anderen zu */
+    const z = Z(), d = a.held != null || a.hilft ? 1 : -1, X = ziel ? ziel.x - a.x : d * 200, Y = ziel ? ziel.y - a.y : S.steil ? -d * 120 : 0; let vx, vy, ux = d, uy = 0;
+    if (S.steil) { const l = Math.hypot(X, Y) || 1, w = Math.min(l * .42, a.S * .5); ux = X / l; uy = Y / l; vx = ux * w; vy = uy * w; } else { vx = d * Math.min(Math.abs(X) * .42, a.S * .62); vy = Y * .34; }
+    z.dann(70, k => { a.dx = -ux * a.S * .05 * k; a.dy = -uy * a.S * .05 * k; a.sx = 1 - .03 * k; }); z.dann(75, k => { a.pose = 'angriff'; a.sx = 1; a.dx = vx * R.raus(k); a.dy = vy * R.raus(k); S.nah = Math.max(S.nah, k * .8); S.nx = ziel ? Math.min(.8, Math.max(.15, (ziel.x + a.x) / 2 / (S.b || 750))) : .5; });
+    z.dann(0, f); z.dann(110, () => { }); z.dann(190, (k, aus) => { if (k > .35) a.pose = ruhe(a); a.dx = vx * (1 - R.weich(k)); a.dy = vy * (1 - R.weich(k)); S.nah = .8 * (1 - k); if (aus) { a.dx = a.dy = 0; S.nah = 0; } });
   };
+  /* Lange Tiere sind von vorn viel schmaler als von der Seite; damit sie hochkant nicht schrumpfen, werden sie größer gezeichnet. Niedrige füllen nur ein gutes Drittel ihres Bilds: Bei ihnen zählt der Platz für den Körper, nicht für das Bild */
+  const VORN = { KLEIN: 1.25, KLEIN_GIFT: 1.2, TEIL: 1.1, RAECHER: 1.25, GIFTER: 1.18, PLAGE: 1.18, STACHEL: 1.15, GHUL: 1.06, TEILER: 1.06 }, NIEDRIG = /^(KLEIN|TEIL$)/;
   let REIHE = [], GUTES = [];
   function spiele(e, C) {
     const z = Z(), l = S.l.slice(), ich = S.ich; if (!ich || !e.length || R.ruhig()) return null; z.fertig(); l.splice(0, l.length, ...S.l); const letzter = new Map(); let brand = false, schlag = null, i = 0, bei = null; const nimm = f => z.dann(0, f);
@@ -248,8 +281,16 @@ const GRUFT = (() => {
     return l;
   }
   /* durch den Gang zum nächsten Ort; r = -1 auf dem Rückweg */
+  /* hochkant geht es in die Tiefe: Der Gang kommt näher, wird in der Mitte dunkel, dahinter liegt das nächste Stück. Der Held bleibt am Boden stehen, wo er steht, und schreitet aus; auf dem Rückweg wendet er sich zur anderen Seite */
   function gehe(r, ms = 1250) {
-    const ich = S.ich, z = Z(); if (!ich || R.ruhig()) return; z.fertig(); const von = S.cam, weit = 620 * r; ich.geht = 1; for (const a of S.l) a.a = 0; z.neben(ms, (k, aus) => { const p = R.weich(k); S.cam = von + weit * p; ich.schritt = k * ms / 230; ich.pose = aus ? ruhe(ich) : 'gehen' + (1 + Math.floor(ich.schritt) % 4); ich.sx = r; for (const a of S.l) { a.a = Math.min(1, Math.max(0, k * 2 - .9)); a.dx = (1 - p) * weit * .9; } if (aus) { ich.geht = 0; ich.sx = 1; for (const a of S.l) { a.a = 1; a.dx = 0; } } });
+    const ich = S.ich, z = Z(); if (!ich || R.ruhig()) return; z.fertig(); const von = S.cam, weit = 620 * r;
+    if (S.steil) {
+      ich.geht = 1; for (const a of S.l) a.a = 0;
+      z.neben(ms, (k, aus) => {
+        const zwei = k >= .5, q = zwei ? k * 2 - 1 : k * 2; S.tiefer = aus ? 0 : zwei ? .88 + .12 * R.raus(q) : 1 + .5 * q * q; S.cam = zwei ? von + weit : von; S.licht = aus ? 1 : zwei ? .2 + .8 * R.weich(q) : 1 - .8 * R.weich(q);
+        ich.schritt = k * ms / 230; ich.pose = aus ? ruhe(ich) : 'gehen' + (1 + Math.floor(ich.schritt) % 4); ich.sx = aus ? 1 : r; for (const a of S.l) a.a = aus ? 1 : Math.max(0, q * 1.6 - .6) * zwei; if (aus) ich.geht = 0;
+      }); return;
+    } ich.geht = 1; for (const a of S.l) a.a = 0; z.neben(ms, (k, aus) => { const p = R.weich(k); S.cam = von + weit * p; ich.schritt = k * ms / 230; ich.pose = aus ? ruhe(ich) : 'gehen' + (1 + Math.floor(ich.schritt) % 4); ich.sx = r; for (const a of S.l) { a.a = Math.min(1, Math.max(0, k * 2 - .9)); a.dx = (1 - p) * weit * .9; } if (aus) { ich.geht = 0; ich.sx = 1; for (const a of S.l) { a.a = 1; a.dx = 0; } } });
   }
   /* m: { art: 'kampf'|'gang'|'lager'|'schrein'|'ende', held, teil, stress, tiefe, gift, max, gegner: [{ id, boss, teil, max, gift, wut }] }; el = Abschnitt, in dem .heldort und .fig die Plätze zeigen */
   function zeige(el, m, e, C) {
@@ -260,18 +301,19 @@ const GRUFT = (() => {
     /* Wer gerade fällt, bleibt auf dem Boden stehen, auch wenn die Bühne durch andere Züge oder Hinweise höher oder flacher wird */
     if (alt === 'kampf' && m.art === 'kampf' && S.hh && S.hh != R0.height && S.b == R0.width) for (const a of S.weg) a.y = S.hoch && R0.height > R0.width * .8 ? a.y * R0.height / S.hh : a.y + R0.height - S.hh;
     S.hh = R0.height;
+    const gedreht = S.b && S.hoch !== !!el.closest('.w-hoch'); if (gedreht) { S.weg.length = 0; staub.l.length = 0; }   /* anderer Zuschnitt: alle stehen sofort an ihrem Platz auf dem Boden, nur die Ansicht dreht sich */
     S.b = R0.width; S.hoch = !!el.closest('.w-hoch'); S.art = m.art; S.zone = zone(m.tiefe); S.irr = Math.min(1, m.stress / 45); const platz = q => { const r = q.getBoundingClientRect(); return { x: r.x - R0.x + r.width / 2, y: r.bottom - R0.y, h: r.height, b: r.width }; };
-    const hin = (a, x, y, s, sofort) => { const nr = a.weg = (a.weg || 0) + 1; if (sofort || a.S == null || R.ruhig()) { a.x = x; a.y = y; a.S = s; return; } if (Math.abs(a.x - x) + Math.abs(a.y - y) + Math.abs(a.S - s) < 1) return; const v = [a.x, a.y, a.S]; z.neben(260, k => { if (a.weg != nr) return; const p = R.weich(k); a.x = v[0] + (x - v[0]) * p; a.y = v[1] + (y - v[1]) * p; a.S = v[2] + (s - v[2]) * p; }); };
+    const hin = (a, x, y, s, sofort) => { const nr = a.weg = (a.weg || 0) + 1; if (sofort || gedreht || a.S == null || R.ruhig()) { a.x = x; a.y = y; a.S = s; return; } if (Math.abs(a.x - x) + Math.abs(a.y - y) + Math.abs(a.S - s) < 1) return; const v = [a.x, a.y, a.S]; z.neben(260, k => { if (a.weg != nr) return; const p = R.weich(k); a.x = v[0] + (x - v[0]) * p; a.y = v[1] + (y - v[1]) * p; a.S = v[2] + (s - v[2]) * p; }); };
+    if (S.sicht !== S.hoch) { const war = S.sicht, nr = S.wnr = (S.wnr || 0) + 1; S.sicht = S.hoch; if (war == null || R.ruhig()) { S.steil = S.hoch; S.wendet = false; } else z.neben(460, (k, aus) => { if (S.wnr != nr) return; S.steil = aus || k >= .5 ? S.sicht : war; S.wendet = !aus && k > .25 && k < .75; }); }
     const h = el.querySelector('.heldort'); if (h) { const p = platz(h), n = !S.ich; if (n) S.ich = figur({}); const i = S.ich; if (m.art == 'lager' && R.hat('rot/orte/lager')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .082 * W; p.y = R0.height - Hh + .818 * Hh; p.h = Hh * .34; } if (m.art == 'ende' && R.hat('rot/orte/ende')) { const W = ortbreite(R0.width, R0.height), Hh = W * 1229 / 2560; p.x = .135 * W; p.y = R0.height - Hh + .75 * Hh; p.h = Hh * .47; } i.held = m.held; i.teil = m.teil; i.max = m.max; i.gift = m.gift; hin(i, p.x, p.y - 3, p.h / .87, n || alt != m.art);   /* neuer Schauplatz: gleich am Boden stehen, nicht hinübergleiten */  if (!z.voll || n || i.pose == 'rast' || i.pose == 'gefallen') i.pose = ruhe(i); if (m.art == 'lager') { i.pose = 'rast'; S.feuer_x = p.x + p.b * .5 + 12; } if (m.art == 'ende') i.pose = 'gefallen'; i.a = 1; } else S.ich = null; if (alt == 'kampf' && m.art == 'gang' && !R.ruhig()) z.neben(420, (k, aus) => { S.licht = aus ? 1 : .25 + .75 * R.weich(k); }); if (m.art == 'schrein' && alt != m.art && !R.ruhig()) z.neben(900, (k, aus) => { S.licht = aus ? 1 : R.weich(k); });
-    const orte = [...el.querySelectorAll('.horde .fig')].map(platz), neu = (m.gegner || []).map((g, i) => { const da = basis[i], p = orte[i] || { x: S.b * .7, y: R0.height, h: 100, b: 100 }, a = da && da.id == g.id && !da.geht ? da : figur({ id: g.id, boss: g.boss }), kl = g.id.startsWith('KLEIN') ? 1.3 : 1, s = Math.min(p.h * (g.boss ? 1.12 : 1.16) * kl, p.b * (g.boss ? 1.6 : 1.9)); hin(a, p.x, p.y - 3 - (i % 2 ? 3 : 0), s, a != da); a.teil = g.teil; a.max = g.max; a.gift = g.gift; a.wut = g.wut; return a; });
-    if (m.art == 'kampf' && neu.length) { const nr = S.bodennr = (S.bodennr || 0) + 1, soll = Math.max(.2, (Math.min(...orte.map(p => p.y)) - Math.max(14, R0.height * .09)) / R0.height), von = S.boden; if (!von || alt != 'kampf' || R.ruhig()) S.boden = soll; else if (Math.abs(von - soll) > .005) z.neben(260, k => { if (S.bodennr == nr) S.boden = von + (soll - von) * R.weich(k); }); }
+    const hp0 = el.querySelector('.heldort'), heldx = hp0 ? platz(hp0).x : 0, orte = [...el.querySelectorAll('.horde .fig')].map(platz), neu = (m.gegner || []).map((g, i) => { const da = basis[i], p = orte[i] || { x: S.b * .7, y: R0.height, h: 100, b: 100 }, a = da && da.id == g.id && !da.geht ? da : figur({ id: g.id, boss: g.boss }), kl = g.id.startsWith('KLEIN') ? 1.3 : 1, v = S.hoch && VORN[g.id] || 1, s = S.hoch && NIEDRIG.test(g.id) ? Math.min(p.h / .40, p.b * 1.9 * v, R0.height * .62) : Math.min(p.h * (g.boss ? 1.12 : 1.16) * kl, p.b * (g.boss ? 1.6 : 1.9)) * v; hin(a, p.x, p.y - 3 - (i % 2 ? 3 : 0), s, a != da); a.links = S.hoch && S.ich && !OHNESEITE.test(g.id) && p.x < heldx + 6; a.teil = g.teil; a.max = g.max; a.gift = g.gift; a.wut = g.wut; return a; });
+    if (m.art == 'kampf' && neu.length) { const nr = S.bodennr = (S.bodennr || 0) + 1, soll = Math.max(.2, (Math.min(...orte.map(p => p.y)) - Math.max(14, R0.height * .09)) / R0.height), von = S.boden; if (!von || alt != 'kampf' || gedreht || R.ruhig()) S.boden = soll; else if (Math.abs(von - soll) > .005) z.neben(260, k => { if (S.bodennr == nr) S.boden = von + (soll - von) * R.weich(k); }); }
     /* Helfer stehen neben dir; wer eben noch gegenüber stand, geht hinüber */
     const hp = [...el.querySelectorAll('.hfig')].map(platz), hda = S.h.slice(); S.h = (m.helfer || []).map((h, i) => { const j = hda.findIndex(q => q.id == h.id), a = j < 0 ? figur({ id: h.id }) : hda.splice(j, 1)[0], p = hp[i] || { x: S.b * .3, y: R0.height, h: 90, b: 90 }; a.hilft = 1; a.dreh = h.id == 'SOELDNER'; a.pose = h.id == 'QUELLE' ? 'hilft' : 'stehen'; a.gift = a.wut = 0; hin(a, p.x, p.y - 2, Math.min(p.h * 1.12, p.b * 1.7), j < 0); return a; }); for (const a of hda) if (!S.weg.includes(a)) S.weg.push(a), z.neben(600, (k, aus) => { a.a = 1 - k; if (aus) S.weg = S.weg.filter(q => q != a); });
     // Vor dem ersten Schlag asynchron laden. Kein Warten in der Spielschleife.
-    for (const a of neu) {
-      R.bild('rot/effekte/'+(BILD[a.id] || a.id));
-      R.bild('rot/figuren/'+(BILD[a.id] || a.id)+'_getroffen');
-    }
+    const o = S.hoch ? '_hoch' : ''; for (const a of neu) { R.bild(`rot/effekte${o}/${nenne(a)}`); for (const p of ['getroffen', 'angriff']) R.bild(`rot/figuren${o}/${nenne(a)}_${p}`); }
+    for (const a of S.ich ? [S.ich, ...neu] : neu) { R.bild(`rot/figuren_hoch/${nenne(a)}_dreh`); R.bild(`rot/figuren${S.hoch ? '' : '_hoch'}/${nenne(a)}_stehen`); }   /* damit das Drehen des Geräts nicht erst laden muss */
+    if (S.ich && S.hoch) for (const p of ['stehen', 'angriff', 'abwehr', 'getroffen', 'gehen1', 'gehen2', 'gehen3', 'gehen4']) R.bild(`rot/figuren_hoch/${nenne(S.ich)}_${p}`);
     if (S.ich) R.bild('rot/effekte/'+(m.art === 'lager' ? 'lager' : 'fackel'));
     if (R.ruhig()) { S.weg.length = 0; staub.l.length = 0; }
     else for (const a of S.l) if (!neu.includes(a) && !S.weg.includes(a)) { S.weg.push(a); z.neben(500, (k, aus) => { a.a = Math.min(a.a, 1 - k); if (aus) S.weg = S.weg.filter(q => q != a); }, 350); } S.l = neu;
@@ -279,5 +321,5 @@ const GRUFT = (() => {
   }
   /* Vorschau ohne Bühne: Bild oder Umriss für Tore, Listen */
   const schild = (id, boss) => { const q = R.quelle(`rot/figuren/${BILD[id] || id}_${id == 'BAU' ? 3 : 'stehen'}`); return `<img class="klein" alt="" src="${q || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(feind(id, boss))}">`; };
-  return { zeige, gehe, schild, S, still: () => !S.weg.length && !Z().voll, boden: () => boden(S.b, S.hh) * S.hh };
+  return { zeige, gehe, schild, S, gestalt, still: () => S.weg.every(a => a.a <= .03), boden: () => boden(S.b, S.hh) * S.hh };
 })();

@@ -21,6 +21,7 @@ blick.py
 bau.py transparent rot gruen
 bau.py gelb blau
 fallen.py
+figuren.py
 klappen.py transparent gelb
 klappen.py rot blau
 klappen.py gruen

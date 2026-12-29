@@ -8,7 +8,7 @@ def baue(ziel='bau/balance.exe', quelle='bots/balance.cpp'):
     f = ['-O3', '-march=native', '-DSTUMM', '-Ikern', '-Ibau/gen', '-w']
     subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/kern.c', '-o', 'bau/kern.o'], check=True); subprocess.run([werkzeug.cc(), '-std=gnu11', *f, '-c', 'kern/bot.c', '-o', 'bau/bot.o'], check=True); subprocess.run([werkzeug.cxx(), '-std=c++17', *f, quelle, 'bau/kern.o', 'bau/bot.o', '-o', ziel, '-lpthread'], check=True)
 def spiele(n, bots, saat=1000):
-    baue(); L = list(w.BOTS); P = [json.loads(z) for z in subprocess.run(['bau/balance.exe', str(n), str(saat), *(str(L.index(b.upper())) for b in bots)], capture_output=True, text=True, check=True).stdout.splitlines()]
+    baue(); L = list(w.BOTS); P = [json.loads(z) for z in subprocess.run([os.path.abspath('bau/balance.exe'), str(n), str(saat), *(str(L.index(b.upper())) for b in bots)], capture_output=True, text=True, check=True).stdout.splitlines()]
     for x in P: x['bot'] = L[x['bot']]
     return P
 q = lambda l, p: sorted(l)[min(len(l) - 1, int(len(l) * p))]
