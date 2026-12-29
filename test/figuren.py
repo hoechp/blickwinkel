@@ -21,6 +21,7 @@ with browser.Seite(ordner=W + '/bau/web', breite=360, hoehe=780, handy=True) as 
             s.js(f"neu('rot');{lage};0"); s.warte(1.6); s.js(f"{tat};auf(2300);0"); s.warte(2.5); m = s.js('mit'); x = boden(m) or ([] if len(m) > 20 else ['zu wenig gesehen']); soll(f'{b}×{h}, {name}: alle Füße auf dem Boden', not x, x)
     for b, h in ((360, 780), (780, 360)):
         s.groesse(b, h); s.warte(.3); s.js("neu('rot');rein(nr('KLEIN','KLEIN','KLEIN'));0"); s.warte(1); x = s.js('GRUFT.S.l.map(a=>!!a.links)'); soll(f'{b}×{h}: ' + ('wer links vom Helden steht, schaut nach rechts zu ihm' if b < h else 'alle schauen nach links zum Helden'), x == [b < h, False, False], x)
+    s.groesse(360, 780); s.warte(.3); s.js(LAGE['vier'].join(["neu('rot');", ';0'])); s.warte(1.2); y = s.js('GRUFT.S.l.map(a=>a.y)'); soll('360×780, vier Gegner: außen vorn, innen hinten, der Söldner am weitesten', y[1] < y[2] < min(y[0], y[3]), y)
     for b, h in ((360, 780), (780, 360)):
         s.groesse(h, b); s.warte(.3); s.js("neu('rot');rein(nr('GHUL','SOELDNER'));0"); s.warte(1.8); s.js("auf(1500);0"); s.groesse(b, h); s.warte(1.8); m = [q for q in s.js('mit') if q['hoch'] == (b < h)]; n = [{z for *_, z in q['l']} for q in m]
         x = boden(m) + ([] if any(any(z.endswith('_dreh') for z in q) for q in n) else ['kein Zwischenbild']) + ([] if n and all(z.startswith('hoch ') == (b < h) and not z.endswith('_dreh') for z in n[-1]) else ['endet falsch: ' + str(n[-1:])]); soll(f'auf {b}×{h} gedreht: Zwischenbild, dann richtige Ansicht, Füße auf dem Boden', not x, x)

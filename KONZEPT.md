@@ -226,6 +226,7 @@ Quer blicken die eigenen Leute nach rechts und die Gesandten nach links. Hochkan
 ## Rot hochkant aus der Tiefe (30.12.2026)
 - **Eigene Bilder:** Hochkant sieht man den Helden von schräg hinten und die Gegner von vorn (Bilder von Codex, `figuren_hoch`, `effekte_hoch`). Quer bleibt die Seitenansicht. Beim Drehen des Geräts wendet sich jede Figur über ein Zwischenbild.
 - **Platz (Wunsch PK):** Der Kopf des Helden sitzt im Goldenen Schnitt (38 % von links). Wer links davon steht, schaut nach rechts zu ihm und rückt etwas ab; alle anderen schauen nach links. Alle Füße stehen auf dem Boden, nie an der Wand.
+- **Staffelung (Wunsch PK):** Wie in Gelb stehen die Äußeren vorn und die Mitte hinten, etwas kleiner. Zu viert steht von den beiden Inneren der linke hinten, weil dort schon Fackel und Kopf des Helden sind; wer später hilft, wartet immer hinter den anderen. Wer zuschlägt, kommt nach vorn.
 - **Schatten (Wunsch PK):** Er fällt von der Fackel weg nach hinten. Jede Körperhöhe wirft einen Strahl: Trifft er den Boden vor der Wand, liegt der Schatten dort, sonst steigt er ab der Kante die Wand hinauf, größer und zur Seite gewandert. Beide Teile schließen an der Kante ohne Sprung an. Quer bleibt der bisherige Schlagschatten.
 - **Größe:** Lange Tiere sind von vorn schmaler; Ratten, Skorpione, Wölfe und Spinnen werden deshalb größer gezeichnet.
 - **Nach dem letzten Treffer** geht es rund 0,2 bis 0,4 s früher weiter.
