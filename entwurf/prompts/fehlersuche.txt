@@ -1,0 +1,12 @@
+Im Ordner <Werkstatt> liegt ein Kartenspiel fürs Handy, „Blickwinkel“: ein Regelkern, fünf Welten. Lies zuerst dort LIES-MICH.md. Eine frische Kopie des Projekts liegt in pruefung\spiel, das spielbare Spiel ist pruefung\spiel\bau\deckbau.html.
+
+Dein Ziel: Finde heraus, was an diesem Spiel nicht stimmt, bevor es ein Spieler merkt. Du bist frei in den Mitteln: spiele selbst, lass Programme Tausende Partien spielen, rechne nach, lies den Code, bau dir Werkzeuge.
+
+Drei Fragen interessieren mich:
+1. Geht etwas kaputt? Abstürze, falsche Zahlen, Anzeigen, die etwas anderes versprechen als dann passiert, Zustände ohne Ausweg.
+2. Gibt es eine Spielweise, die alles schlägt oder das Spiel langweilig macht? Suche die stärkste Kombination, die ein kluger Mensch finden könnte, und die Karten und Dauerregeln, die nie jemand nehmen sollte.
+3. Ist es fair und spannend? Wo entscheidet nur Glück, wo ist eine Entscheidung keine echte Wahl?
+
+Melde nur, was du selbst nachgeprüft hast, mit Startzahl und Zügen zum Nachspielen. Lieber zehn sichere Funde als fünfzig Vermutungen. Ändere nichts am Spiel, mach stattdessen Vorschläge.
+
+Ergebnis: pruefung\bericht.md, das Wichtigste zuerst, in einfachem Deutsch. Halte unterwegs in pruefung\stand.md fest, wo du bist, damit du nach einer Pause weitermachen kannst. Deine Werkzeuge kommen in pruefung\werkzeug.

@@ -1,0 +1,66 @@
+# Blickwinkel · gelb
+~stube|-13.8|immer
+~docht|-26.8|heim anfang weg kampf boss
+~fenster|-18.8|stress*!ende
+♪hausmusik|-2.3|!ende|0
+~holz|-9.8|kampf heim
+~rat|-6.8|boss kampf*stress
+karte|wachs_1 wachs_2 wachs_3 wachs_4 wachs_5|-7.8|0|3|4|1
+karte:angriff|wachs_1 wachs_2 wachs_3 wachs_4 wachs_5|-7.8|0|3|4|1
+ziehen|vorlage_1 vorlage_2 vorlage_3|-9.8|0|3|4|1
+ziehen:nach|zettel_1 zettel_2 zettel_3|-12.8|0|3|4|1
+behalten|zettel_1 zettel_2 zettel_3|-12.8|0|3|4|1
+treffer|muenze_1 muenze_2 muenze_3 muenze_4|-7.8|0|3|4|1
+treffer:schwer|haufen_1 haufen_2 haufen_3|-6.8|0|3|4|1
+prallt|vorbehalt_1 vorbehalt_2 vorbehalt_3|-9.8|0|3|4|1
+gegner:schutz|vorbehalt_1 vorbehalt_2 vorbehalt_3|-9.8|0|3|4|1
+schutz|deckung_1 deckung_2 deckung_3|-8.8|0|3|4|1
+abwehr|bleibt_1 bleibt_2 bleibt_3|-9.8|0|3|4|1
+wunde|soll_1 soll_2 soll_3 soll_4|-7.8|0|3|4|1
+wunde:schwer|verlust_1 verlust_2 verlust_3|-6.8|0|3|4|1
+gift|zins_1 zins_2 zins_3|-9.8|0|3|4|1
+zehrt|faellig_1 faellig_2 faellig_3|-12.8|0|3|4|1
+gift:du|abgabe_1 abgabe_2 abgabe_3|-9.8|0|3|4|1
+klau|abgabe_1 abgabe_2 abgabe_3|-9.8|0|3|4|1
+heil|kredit_1 kredit_2 kredit_3|-8.8|0|3|4|1
+besiegt|signatur_1 signatur_2 signatur_3|-9.8|0|3|4|1
+besiegt:boss|urkunde_1 urkunde_2|-7.8|0|3|4|1
+sieg|vertrag_1 vertrag_2 vertrag_3|-7.8|225|2|3|1
+flucht|ziehenweg_1 ziehenweg_2 ziehenweg_3|-10.8|0|3|4|1
+entsorgen|ziehenweg_1 ziehenweg_2 ziehenweg_3|-10.8|0|3|4|1
+ruf|klopfen_1 klopfen_2 klopfen_3|-10.8|0|3|4|1
+wut|einwand_1 einwand_2 einwand_3|-9.8|0|3|4|1
+bricht|einwand_1 einwand_2 einwand_3|-9.8|0|3|4|1
+stress|neid_1 neid_2 neid_3|-11.8|0|3|4|1
+weg|auf_1 auf_2 auf_3|-8.8|0|3|4|1
+weg:kampf|auf_1 auf_2 auf_3|-8.8|0|3|4|1
+weg:tausch|audienz_1 audienz_2 audienz_3|-8.8|0|3|4|1
+weg:boss|fuerst_1 fuerst_2|-8.8|0|3|4|1
+umkehr|einpacken_1 einpacken_2 einpacken_3|-8.8|0|3|4|1
+heim|bilanz_1 bilanz_2 bilanz_3|-7.8|0|3|4|1
+lohn|bezahlung_1 bezahlung_2 bezahlung_3|-8.8|0|3|4|1
+tausch|bezahlung_1 bezahlung_2 bezahlung_3|-8.8|0|3|4|1
+lohn:karte|brief_1 brief_2 brief_3|-8.8|0|3|4|1
+regel|brief_1 brief_2 brief_3|-8.8|0|3|4|1
+lohn:nichts|beiseite_1 beiseite_2 beiseite_3|-13.8|0|3|4|1
+verbessern|rang_1 rang_2 rang_3|-8.8|0|3|4|1
+kopie|durchschrift_1 durchschrift_2 durchschrift_3|-10.8|0|3|4|1
+rast|ordnung_1 ordnung_2 ordnung_3|-8.8|0|3|4|1
+abbau|ordnung_1 ordnung_2 ordnung_3|-8.8|0|3|4|1
+aufbruch|beginn_1 beginn_2 beginn_3|-8.8|0|3|4|1
+ende|verschluss|-6.8|0|0|0|1
+@knarren_1 knarren_2|-16.8|gefahr|12500-34000
+@gasse_1 gasse_2|-12.8|weg heim anfang|53500-137000
+dazu|ziel_dazu_1 ziel_dazu_2 ziel_dazu_3|-9.8|0|2|2|1
+helfer|ziel_helfer_1 ziel_helfer_2|-9.8|0|0|2|1
+hilft|ziel_hilft_1 ziel_hilft_2 ziel_hilft_3 ziel_hilft_4|-15.8|0|2|2|1
+bau|ziel_bau_1 ziel_bau_2 ziel_bau_3 ziel_bau_4|-9.8|0|2|2|1
+sturm|ziel_sturm|-2.6|0|0|0|1
+wert|wert_1|-10.8|0|0|0|1
+wert:1|wert_1|-10.8|0|0|0|1
+wert:2|wert_2|-10.32|0|0|0|1
+wert:3|wert_3|-9.84|0|0|0|1
+wert:4|wert_4|-9.36|0|0|0|1
+kippt|ziel_kippt|-10.8|0|2|2|1
+vorhaben|ziel_vorhaben_1 ziel_vorhaben_2|-8.8|0|2|2|1
+gewonnen|ziel_gewonnen|-1.6|0|0|0|1

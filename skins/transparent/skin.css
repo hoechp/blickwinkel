@@ -1,0 +1,162 @@
+.skin-transparent{min-height:calc(100vh/var(--gross,1));padding:10px;font:14px/1.4 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#14191d;background:repeating-conic-gradient(#e4e8ea 0 25%,#fbfcfc 0 50%) 0 0/24px 24px;font-variant-numeric:tabular-nums}
+.skin-transparent>*,.skin-transparent .feld>*{max-width:1100px;margin:0 auto 10px}
+.skin-transparent .feld{max-width:none;margin:0}
+.skin-transparent section.kopf,.skin-transparent .eigen,.skin-transparent .du,.skin-transparent .ende,.skin-transparent .zuletzt,.skin-transparent .mit,.skin-transparent .start,.skin-transparent figure,.skin-transparent .feld>p{padding:7px 10px}
+.skin-transparent .kopf,.skin-transparent .du,.skin-transparent .ende{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.skin-transparent .kn{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.skin-transparent h1{font-size:18px;margin:0 0 8px}.skin-transparent h2{font-size:16px;margin:0 0 8px}.skin-transparent h3{font-size:14px;margin:0 0 6px}
+.skin-transparent .feld>h2,.skin-transparent .feld>h3{padding:5px 10px}
+.skin-transparent button{font:inherit;color:inherit;text-align:left;padding:7px 10px;cursor:pointer;touch-action:manipulation}
+.skin-transparent button:focus-visible{outline:3px solid #06c;outline-offset:1px}
+@media(hover:hover){.skin-transparent button:hover:not([aria-disabled=true]){filter:brightness(.96)}}
+.skin-transparent .knopf{min-height:36px}
+.skin-transparent .ende .knopf{font-weight:bold;min-height:42px}
+.skin-transparent [aria-disabled=true]{color:#666;cursor:default;border-style:dashed}
+.skin-transparent .kk{font-weight:bold;border-bottom:1px solid #9aa7af;padding-bottom:3px;margin-bottom:3px}
+.skin-transparent .karte,.skin-transparent .gegner,.skin-transparent .weg{display:flex;flex-direction:column;gap:3px;justify-content:flex-start;align-items:stretch}
+.skin-transparent .karte{padding:7px 9px;min-height:132px}
+.skin-transparent .karte.gew{outline:3px solid #000}
+.skin-transparent .karte .fuss{margin-top:auto;color:#555;font-size:12px}
+.skin-transparent .karte .jetzt{font-weight:bold}
+.skin-transparent .karte s{color:#666}
+.skin-transparent .hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.skin-transparent .hand.klein .karte{min-height:104px;font-size:13px}
+.skin-transparent .gegnerreihe,.skin-transparent .wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.skin-transparent .gegner{cursor:default}.skin-transparent .gegner.ziel{cursor:pointer;outline:3px solid #000}
+.skin-transparent .balken{position:relative;display:block;height:22px;border:1px solid #5b6b75;border-radius:11px;overflow:hidden;background:#ffffffb0;box-shadow:inset 0 2px 3px #33424c33}
+.skin-transparent .balken i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#eef2f4,#aebbc3 45%,#c9d3d9);border-right:1px solid #5b6b75}.skin-transparent .balken em{position:relative;font-style:normal;padding-left:6px;line-height:20px;font-weight:bold}
+.skin-transparent .absicht{font-size:15px}.skin-transparent .spaeter{color:#555;font-size:12px}
+.skin-transparent .eig{border-left:3px solid #000;padding-left:6px;font-size:13px}
+.skin-transparent .wirkt{min-height:20px;font-weight:bold}
+.skin-transparent ul{margin:4px 0 0;padding-left:16px;font-size:13px}.skin-transparent ol{padding-left:22px;margin:0 0 10px}.skin-transparent li{margin:3px 0}
+.skin-transparent .vz{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.3}.skin-transparent .vz span:first-child{width:18px;text-align:right}.skin-transparent .vz i{height:9px;background:#000;min-width:1px}
+.skin-transparent .paar{display:flex;flex-direction:column;gap:4px}.skin-transparent .paar .weg{flex:1}
+.skin-transparent .hinweis{font-weight:bold}
+.skin-transparent table{border-collapse:collapse;width:100%}.skin-transparent td,.skin-transparent th{border:1px solid #999;padding:3px 7px;text-align:left;vertical-align:top}.skin-transparent caption{text-align:left;padding-bottom:4px}
+.skin-transparent .ich{font-weight:bold;background:#eee}
+.skin-transparent .liste{font-size:13px;margin-bottom:12px}
+.skin-transparent .mit{overflow-x:auto}
+.skin-transparent fieldset{border:1px solid #999;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 18px}.skin-transparent label{padding:4px 0}
+.skin-transparent input{font:inherit}
+.skin-transparent .ueber{position:fixed;inset:0;max-width:none;margin:0;z-index:10;background:repeating-conic-gradient(#e4e8ea 0 25%,#fbfcfc 0 50%) 0 0/24px 24px;overflow:auto;padding:10px}
+.skin-transparent .ueber>div{max-width:1100px;margin:0 auto;padding:12px}
+.skin-transparent .ueber [data-zu]{position:sticky;top:0;float:right;font-weight:bold}
+.skin-transparent figure{padding:7px 10px}.skin-transparent svg{width:100%;height:auto;display:block}.skin-transparent svg text{font:11px ui-monospace,monospace;fill:#000}
+kbd{font:inherit}@media(hover:none){.skin-transparent kbd{display:none}}
+@media(max-width:560px){.skin-transparent>*,.skin-transparent .feld>*{margin-bottom:6px}.skin-transparent .wirkt:empty{min-height:0}.skin-transparent .knopf{padding:5px 8px;min-height:34px}.skin-transparent .ende{padding:5px 7px}.skin-transparent .balken{height:19px}.skin-transparent .balken em{line-height:17px}.skin-transparent .karte .fuss{font-size:11px}.skin-transparent{padding:6px;font-size:13px}.skin-transparent .hand{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.skin-transparent .karte{min-height:86px;padding:5px 7px;gap:1px}.skin-transparent .kn{margin-left:0}.skin-transparent section.kopf,.skin-transparent .du{gap:2px 12px;padding:5px 7px}.skin-transparent .gegnerreihe{grid-template-columns:1fr;gap:6px}.skin-transparent .gegner{padding:5px 8px;gap:1px}.skin-transparent .liste{font-size:11px}.skin-transparent .liste td{padding:2px 4px;overflow-wrap:anywhere}}
+
+.skin-transparent .laeuft{background:linear-gradient(#aebbc3,#aebbc3) no-repeat 0 0/0 100% #fff!important;animation:laeuft 1.2s linear forwards}@keyframes laeuft{to{background-size:100% 100%}}
+.skin-transparent .selbst{font-weight:bold}
+.skin-transparent .vz .pz{width:36px;text-align:right;flex:none}.skin-transparent .vz i{flex:none}
+
+/* ---- Hochformat am Handy (360 × 780). Oben Werte, unten Knopf, nur [data-r] rollt. */
+body.fest{display:flex;flex-direction:column;height:calc(100vh/var(--gross,1));height:calc(100dvh/var(--gross,1));min-height:0;overflow:hidden;overscroll-behavior:none}
+body.fest #rahmen{flex:none;z-index:20}body.ohnerahmen #rahmen{display:none}
+.skin-transparent.hoch{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:4px;overflow:hidden;font:13px/1.28 system-ui,Roboto,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hoch>*,.hoch .feld>*{margin:0!important;max-width:none!important;width:100%;flex:none}
+.hoch .feld{flex:1!important;min-height:0;display:flex;flex-direction:column;gap:4px}
+.hoch [data-r]{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px}
+.hoch .mehr::after{content:'▼ hier geht es weiter';position:sticky;bottom:-2px;grid-column:1/-1;display:block;text-align:center;background:#000;color:#fff;font-size:11px;line-height:16px;pointer-events:none}
+.hoch .z{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;white-space:nowrap;min-width:0}.hoch .z small{font-size:9.5px;color:#444}.hoch .z b{font-size:14px}.hoch .z b i{font-style:normal;font-weight:normal;font-size:11px}
+.skin-transparent.hoch .hk{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:2px;padding:0 0 0 4px;height:42px;align-items:stretch}
+.hoch .hk .z{flex:none}.hoch .hk button.z{min-width:36px;padding:0 3px;border-width:0 0 0 1px;text-align:center}.hoch .hk .menue{font-size:24px;line-height:1}.neuda .hoch .hk .menue{background:#ff0}
+.hoch .zeile{display:block;padding:3px 7px;min-height:26px;font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hoch h2{font-size:15px;padding:4px 8px!important}.hoch h3{font-size:13px;padding:3px 8px!important}.hoch .feld>p{padding:4px 8px;font-size:12px}
+.skin-transparent.hoch .unten{order:9;margin-top:auto!important}.hoch .unten{display:flex;gap:5px}.hoch .unten .knopf{flex:1;min-height:46px;font-weight:bold;text-align:center}
+.hoch .p2 .unten .knopf{min-height:40px;font-weight:normal;font-size:12px}
+/* Kampf */
+.hoch .gegnerreihe{flex:0 1 auto;display:flex;flex-direction:column;gap:4px}.hoch .gegnerreihe>*{flex:none}.hoch .gegnerreihe.eng{display:grid;grid-template-columns:1fr 1fr}
+.hoch .gegner{min-height:68px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 8px;padding:5px 7px;position:relative;align-items:center;align-content:start}
+.hoch .gegner .kk{border:0;margin:0;padding:0}.hoch .gegner>*{grid-column:1/-1}.hoch .gegner .kk{grid-column:1}.hoch .gegner .balken{grid-column:2;height:20px}.hoch .gegner .balken em{line-height:18px}.hoch .eng .kk,.hoch .eng .balken{grid-column:1/-1!important}
+.hoch .gegner .absicht{order:1;font-size:15px}.hoch .gegner .werte{order:2}.hoch .gegner .spaeter{order:3;font-size:11.5px;line-height:1.2}.hoch .eng .werte,.hoch .eng .spaeter{grid-column:1/-1!important;white-space:normal}.hoch .gegner .eig{order:4;font-size:12px}
+.hoch .wirkt{position:absolute;right:4px;bottom:4px;background:#000;color:#fff;padding:2px 7px;min-height:0;font-size:14px}.hoch .wirkt:empty{display:none}
+.skin-transparent.hoch .p3 .du:not(.fakten){margin-top:auto!important}
+.hoch .du:not(.fakten){display:flex;flex-wrap:nowrap;justify-content:space-between;gap:4px;padding:3px 9px}.hoch .gross b{font-size:20px}
+.hoch .boni{padding:3px 8px;font-size:12px;font-weight:bold}
+.hoch .info{padding:2px 8px;height:38px;font-size:12px;display:flex;align-items:center;overflow:hidden}.hoch .info p{margin:0}.hoch .info .hinweis{line-height:1.25}
+.hoch .hand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;font-size:13px;align-content:start;grid-auto-rows:max-content}.hoch .hand[data-r]{flex:0 1 auto}.hoch .p3 .hand[data-r]{min-height:86px}
+.skin-transparent.hoch .hand .karte{min-height:58px;padding:4px 7px;gap:0;font-size:13px}.hoch .karte .kk{font-size:12px;padding-bottom:1px;margin-bottom:2px}.hoch .karte .fuss{font-size:10.5px}
+.hoch .p3 .hand .karte{position:relative}.hoch .p3 .hand .kk{padding-right:44px}.hoch .p3 .hand .fuss{position:absolute;right:6px;top:4px}
+.hoch .ende{gap:8px;padding:4px;flex-wrap:nowrap}.hoch .p3 .ende .knopf{flex:0 0 46%}.hoch .p3 .ende{height:56px}.hoch .p3 .ende>span{flex:1;font-size:12px;line-height:1.18}
+/* Listen */
+.hoch .feld>.klein,.hoch .rolle{flex:1 1 0!important}.hoch .rolle{display:flex;flex-direction:column;gap:4px}.hoch .rolle>*{flex:none;margin:0}.hoch .rolle [data-r]{overflow:visible}
+.hoch .wege{display:flex;flex-direction:column;gap:5px}.hoch .wege>*{flex:none}.hoch .wege[data-r]{flex:0 1 auto}.hoch .wege.zwei{flex-direction:row}.hoch .wege.zwei>*{flex:1 1 0}
+.hoch .weg{padding:6px 8px;gap:2px;width:100%}.hoch .weg ul{margin:0;padding-left:14px;font-size:12.5px}.hoch .weg li{margin:1px 0}.hoch .weg .kk{margin-bottom:1px}.hoch .wege>p{margin:0;padding:3px 8px;font-size:12px}
+.hoch .paar{flex-direction:row;gap:0}.hoch .paar .weg{flex:1;width:auto}.hoch .paar .knopf{flex:0 0 76px;font-size:11px;padding:3px;text-align:center}
+.hoch .start,.hoch .fakten{overflow-y:auto}.skin-transparent.hoch>.start{flex:0 1 auto;min-height:0}
+.skin-transparent.hoch .ueber{padding:4px;display:flex;flex-direction:column;gap:4px;overflow:hidden}.hoch .ueber>div{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;width:100%}.hoch .ueber [data-zu]{position:static;float:none;flex:none;min-height:46px;text-align:center}.hoch .ueber [data-r]{overflow:visible;padding:0}
+body.fest:not(.ohnerahmen) .hoch .ueber{top:37px}.hoch .menueliste{display:flex;flex-direction:column;gap:6px}.hoch .menueliste .knopf{min-height:46px}
+.hoch .mit{padding:6px!important}.hoch .mit table{font-size:11.5px}.hoch .mit td,.hoch .mit th{padding:2px 4px}.hoch .mit caption{white-space:normal}
+.hoch .z b i{font-size:11px}.hoch .hk .z:not(button) b{font-size:13px}
+
+/* ---- Glas: jede Platte ist klares Glas auf dem Karo. Es verzieht, was dahinter liegt; je mehr Schwere, desto dicker der Rand und desto stärker verzogen (--karo, --dick aus glas.js). Schrift bleibt scharf. */
+.skin-transparent :is(section.kopf,.eigen,.du,.ende,.zuletzt,.mit,.start,figure,.feld>p,.wege>p,.feld>h2,.feld>h3,.rolle>h3,button,.karte,.boni,.info,.buchseite,.neu,.heim,.steinfeld),.skin-transparent>.ueber>div{background:linear-gradient(128deg,#fffffff0 0,#ffffff78 32%,#ffffffb0 58%,#ffffffe0),var(--karo),#f3f5f6;border:1px solid #5b6b75;border-radius:8px;box-shadow:inset var(--dick) var(--dick) 0 #fff,inset calc(-1*var(--dick)) calc(-1*var(--dick)) 0 #aab8c088,0 1px 3px #33424c40;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.skin-transparent .hk button.z{background:none;border-radius:0;box-shadow:none;border-color:#9aa7af}.skin-transparent :is(.karte.gew,.gegner.ziel){outline-color:#14191d}.skin-transparent [aria-disabled=true]{opacity:.8}
+.skin-transparent .buchseite{padding:7px 10px}.skin-transparent .buchseite p{margin:2px 0 6px}.skin-transparent .zul{margin:0 0 10px}
+/* Gegenüber: Glasfigur links, Zahlen rechts */
+.skin-transparent .gestalt{overflow:visible;filter:drop-shadow(0 1.500px 1.500px #33424c55)}.skin-transparent .gegner{position:relative;padding-left:96px;min-height:96px}.skin-transparent .gegner>.gestalt{position:absolute;left:7px;top:8px;width:82px;height:82px}
+.gestalt .kante{fill:none;stroke:#33424c;stroke-width:1.5;stroke-linejoin:round}.gestalt .kante.weg{stroke-dasharray:4 3}.gestalt .ring{fill:none;stroke:#33424c;stroke-opacity:.55;stroke-width:1.1}.gestalt .ring.dick{stroke-width:3;stroke-opacity:.4}.gestalt .spalt{fill:none;stroke:#14191d;stroke-width:1.5}.gestalt .splitter{fill:#fff;fill-opacity:.6;stroke:#33424c}.gestalt .huelle{fill:none;stroke:#7d8d97;stroke-opacity:.75;stroke-linejoin:round}.gestalt .riss{fill:none;stroke:#14191d;stroke-width:.9;stroke-linejoin:round;filter:drop-shadow(.7px .7px 0 #fff)}.gestalt .blase{fill:#fff;fill-opacity:.85;stroke:#33424c;stroke-width:.7}
+.skin-transparent .schar{display:flex;gap:4px}.skin-transparent .schar .gestalt{width:46px;height:46px}
+.hoch .gegner{padding-left:66px}.hoch .gegner>.gestalt{grid-area:auto;left:5px;top:7px;width:56px;height:56px}.hoch .eng .gegner{padding-left:7px}.hoch .eng .gegner>.gestalt{width:32px;height:32px;top:4px;left:auto;right:4px}.hoch .eng .gegner .kk{padding-right:32px;min-height:30px}.hoch .weg{position:relative}.hoch .schar{position:absolute;right:7px;top:4px}.hoch .schar .gestalt{width:32px;height:32px}.quer .schar{top:3px}.quer .schar .gestalt{width:25px;height:25px}
+/* du: Substanz als Glaskörper, Puffer als zweite Schicht darum */
+.skin-transparent .leib{display:flex;align-items:center;gap:8px;min-width:230px;border-radius:16px;padding:var(--schicht);border:1px solid transparent}.skin-transparent .umhuellt{border-color:#5b6b75;background:repeating-linear-gradient(115deg,#ffffffd0 0 5px,#c6d1d7c0 5px 10px);box-shadow:inset 0 1px 0 #fff,0 1px 3px #33424c40}
+.skin-transparent .kern{position:relative;flex:1;height:26px;border:1px solid #33424c;border-radius:12px;overflow:hidden;background:#ffffffd9;box-shadow:inset 0 2px 4px #33424c33}.skin-transparent .kern i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ffffff 0,#b3c0c8 40%,#93a3ad 75%,#c3ced4);border-right:1.5px solid #33424c;transition:width .25s}.skin-transparent .kern em{position:relative;font-style:normal;display:block;text-align:center;line-height:25px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}.skin-transparent .kern b{font-size:16px}.skin-transparent .kern small{font-weight:normal;font-size:12px}.skin-transparent .leib>span{padding:0 9px 0 0;white-space:nowrap}.skin-transparent .leib>span b{font-size:17px}
+.skin-transparent.hoch .du:not(.fakten){flex-direction:column;gap:2px;padding:4px 7px 3px}.hoch .reihe1{display:flex;gap:8px;align-items:center;width:100%;min-height:36px}.hoch .leib{flex:1;min-width:0}.hoch .reihe2{display:flex;justify-content:space-between;width:100%;font-size:11.5px;white-space:nowrap;gap:5px}
+/* Stein */
+.skin-transparent canvas{display:block;flex:none}.skin-transparent .steinchen{position:relative;padding:0!important;display:flex;align-items:center;justify-content:center;border:0!important}.skin-transparent .steinchen canvas{width:40px;height:40px}.skin-transparent .steinchen b{position:absolute;inset:auto 0 0;text-align:center;font-size:13px;line-height:15px;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 0 2px #fff}.skin-transparent .kopf:not(.hk) .steinchen{width:46px;height:44px;background:none;box-shadow:none}
+.skin-transparent .steinfeld{padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}.skin-transparent .steinfeld canvas{width:min(100%,300px,42vh);aspect-ratio:1;cursor:grab}.skin-transparent .farben{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:center;font-size:12px}.skin-transparent .ecke{display:inline-block;width:11px;height:11px;border:1px solid #33424c;border-radius:2px;margin-right:4px;vertical-align:-1px}.skin-transparent .sk{width:100%;min-height:58px;font-size:13.5px;line-height:1.35;user-select:text}.skin-transparent .sk p{margin:3px 0}.skin-transparent .schritte summary{padding:6px 0;text-decoration:underline dotted;cursor:pointer}.skin-transparent .schritte ol{list-style:none;padding:0;font-size:12.5px}.skin-transparent .schritte .rd{font-weight:bold;margin-top:6px}.skin-transparent .schritte .kt{font-style:italic;margin-top:4px}
+.skin-transparent .sammlung{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.skin-transparent .sammlung button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 3px;text-align:center}.skin-transparent .sammlung canvas{width:72px;height:72px}.skin-transparent .sammlung small{font-size:11px;line-height:1.2}
+.skin-transparent :is(.neu,.heim){display:flex;gap:10px;align-items:center;padding:5px 10px 5px 6px}.skin-transparent .neu canvas{width:76px;height:76px}.skin-transparent .neu p{margin:0;font-size:13px;line-height:1.3}.skin-transparent .heim canvas{width:128px;height:128px}.skin-transparent .heim div{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.25}.skin-transparent .start canvas{width:150px;height:150px;margin:0 auto}.skin-transparent .los{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.skin-transparent .los .knopf{font-weight:bold;min-height:46px;padding:7px 18px}
+@media(max-height:680px){.hoch .heim canvas{width:104px;height:104px}.hoch .heim div{font-size:12px;gap:2px}.hoch .neu canvas{width:60px;height:60px}}
+.hoch .pruefung .kk,.hoch .pruefung .balken{grid-column:1/-1!important}.skin-transparent:not(.hoch) .leib{min-width:min(100%,420px)}
+.hoch .hk .z small{font-size:9px;letter-spacing:-.25px}.skin-transparent.hoch .hk{padding-left:2px;gap:1px}.hoch .hk .steinchen canvas{width:36px;height:36px}.hoch .hk button.z{min-width:34px;padding:0 2px}.hoch .hk .menue{min-width:30px}
+
+/* Neigen (skin.js, licht): weiches Licht weichzeichnend aufgelegt, dunkle Schrift bleibt dabei unverändert dunkel; das Karo liegt als eigener Teppich dahinter und verschiebt sich höchstens 7 Punkte */
+.glaslicht{position:fixed;inset:0;z-index:15;overflow:hidden;pointer-events:none;mix-blend-mode:soft-light}.glaslicht i{position:absolute;inset:-20% -60%;background:linear-gradient(104deg,#fff0 30%,#fff9 46%,#fffc 50%,#fff9 54%,#fff0 70%);will-change:transform}
+.glaskaro{position:fixed;inset:-24px;z-index:-1;pointer-events:none;background:repeating-conic-gradient(#e4e8ea 0 25%,#fbfcfc 0 50%) 0 0/24px 24px;will-change:transform}body:has(>.glaskaro) .skin-transparent:not(.ueber){background-image:none}
+.splitter{position:fixed;z-index:16;pointer-events:none}.splitter i{position:absolute;left:50%;top:50%;width:13px;height:13px;background:linear-gradient(135deg,#fff,#b9c6cd 55%,#5b6b75)}
+.skin-transparent .gegner svg{transform-origin:50% 60%}
+
+/* Gleiche Züge liegen als eine Scheibe da, daneben wie oft */
+.skin-transparent .kk .mal{display:inline-block;margin-left:5px;padding:0 6px;border:1px solid #5b6b75;border-radius:9px;background:#ffffffc8;font-size:.92em;line-height:1.25}
+/* Letztes Geschehen auf hohen Bildschirmen zweizeilig mit fester Höhe, damit nichts springt */
+@media(min-height:700px){.hoch .zeile[data-o=zuletzt]{height:40px;white-space:normal;line-height:16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
+.skin-transparent .wirkt,.skin-transparent .wirkt *{text-shadow:none!important}
+/* Der Widerstand steht immer ganz da; eher bricht der Name um */
+.skin-transparent .balken em{white-space:nowrap}.hoch .gegnerreihe:not(.eng) .gegner:not(.pruefung){grid-template-columns:fit-content(calc(100% - 164px)) minmax(0,1fr)}
+/* Vier und mehr Gegenüber: jede Karte so hoch wie ihr Text */
+.hoch .gegnerreihe.eng{grid-auto-rows:max-content}.hoch .eng .gegner{min-height:0;gap:1px 6px;align-content:start}.hoch .eng .gegner .werte{font-size:11.5px;letter-spacing:-.1px}.hoch .eng .gegner .absicht{font-size:14px;line-height:1.2}.hoch .eng .gegner .kk{min-height:15px;line-height:1.1}.hoch .eng .gegner>.gestalt{width:26px;height:26px;top:2px}.hoch .eng .gegner .spaeter{font-size:11px}
+/* Dauerregeln dürfen zwei Zeilen haben */
+.hoch .zeile[data-o=regeln]{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.25}
+.hoch .rolle .hand[data-r]{flex:none}.hoch .rolle [data-r].mehr::after{display:none}
+/* Der Hinweis zum Umkehren lässt sich antippen: Das soll man ihm ansehen */
+.hoch .p2 .unten .knopf[data-o=weg]::before{content:"?";display:inline-block;width:17px;height:17px;margin-right:7px;border:1px solid currentColor;border-radius:50%;font:bold 12px/16px system-ui,sans-serif;text-align:center}
+
+/* ---------- Handy quer: dieselbe Ansicht in zwei Spalten, links die Gegenüber, rechts du ---------- */
+.skin-transparent.hoch.quer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:42px minmax(0,1fr);gap:4px;padding:3px 4px}
+.quer>*{width:auto}.quer .hk{grid-area:1/1}.quer .zeilen{grid-area:1/2;display:flex;flex-direction:column;gap:2px;min-width:0;height:42px}.quer .zeilen:empty{display:none}.quer .hk:has(+.zeilen:empty){grid-column:1/-1}
+.quer .zeilen .zeile{flex:1 1 0;min-height:0!important;height:auto!important;width:100%;margin:0;padding:1px 8px;font-size:11.5px;line-height:1.3!important;-webkit-line-clamp:1!important;text-align:left}.quer .zeilen .zeile:only-child{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2!important}
+.quer>.feld{grid-area:2/1/3/3;overflow-y:auto}.quer>.start{grid-area:1/1/3/3;overflow-y:auto}.quer>.ueber{grid-area:1/1/3/3}
+.quer .feld.p3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:4px;overflow:hidden}
+.quer .p3 .gegnerreihe{grid-area:1/1/6/2;max-height:100%;align-self:start}.quer .p3 .du:not(.fakten){grid-area:1/2;margin:0!important}.quer .p3 .boni{grid-area:2/2}.quer .p3 .info{grid-area:3/2;height:34px}.quer .p3 .hand[data-r]{grid-area:4/2;min-height:0;max-height:100%}.quer .p3 .ende{grid-area:5/2;height:46px}.quer .p3 .ende .knopf{min-height:36px}
+.quer .gegner{min-height:0;padding-top:3px;padding-bottom:3px}.quer .gegner .absicht{line-height:1.2}
+.quer .feld:not(.p3)>[data-r]{overflow:visible;flex:none}.quer .feld:not(.p3)>.mehr::after{display:none}
+.quer .wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.quer .hand:not(.p3 .hand){grid-template-columns:repeat(4,minmax(0,1fr))}
+.skin-transparent.quer .feld:not(.p3)>.unten{position:sticky;bottom:0;z-index:3;margin-top:auto!important}
+.quer .start{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-content:start}.quer .start>*{grid-column:2}.quer .start>canvas{grid-column:1;grid-row:1/5;width:150px;height:150px;margin:0}
+.quer .zeilen .zeile:only-child{line-height:17px!important;padding:3px 8px}.quer .menueliste{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quer .wirkt{font-size:12.5px;bottom:2px;padding:1px 7px}
+@media(max-width:700px){.quer .p3 .reihe2{font-size:10.5px;letter-spacing:-.2px}.quer .p3 .du:not(.fakten){padding-left:6px;padding-right:6px}}
+
+/* Dazunehmen, Umkehren, Vorhaben, Entstehendes */
+.skin-transparent .neben{display:flex;gap:6px}.skin-transparent .neben .knopf{flex:1;margin:0}.skin-transparent .neben small{opacity:.75;font-weight:400}
+.skin-transparent .knopf[aria-disabled=true]{opacity:.5}
+.skin-transparent .vorhaben{position:relative;display:flex;height:26px;border:1.5px solid #000;border-radius:6px;overflow:hidden;background:#fffb;margin:6px 0}
+.skin-transparent .vorhaben i{height:100%;background:#0003}.skin-transparent .vorhaben i.plus{background:repeating-linear-gradient(135deg,#0002 0 4px,#0000 4px 8px)}.skin-transparent .vorhaben em{position:absolute;inset:0;text-align:center;line-height:23px;white-space:nowrap;font-style:normal;font-size:.85rem}
+.skin-transparent .leib.ziel{outline:3px solid #000;outline-offset:2px}
+.skin-transparent .weg.aus{opacity:.6}
+.skin-transparent.hoch .unten.doppelt{flex-direction:column;gap:4px}.hoch .unten.doppelt .neben .knopf{min-height:40px;padding:2px 6px;font-size:13px;line-height:1.15}.hoch .unten.doppelt .neben small{display:block;font-size:11px}
+.hoch .unten.doppelt .ende{margin:0;width:100%}
+
+/* Quer: Dazunehmen und Umkehren stehen links unter den Gegenübern, damit rechts Platz für die Züge bleibt */
+.quer .p3>.unten.doppelt{display:contents}.quer .p3 .gegnerreihe{grid-area:1/1/5/2}.quer .p3 .neben{grid-area:5/1;height:46px;margin:0;align-self:end}.quer .p3 .ende{grid-area:5/2}.quer .p3 .boni{font-size:11.5px;line-height:1.2;padding-top:2px;padding-bottom:2px}
+@media(max-height:345px){.quer .p3 .neben{height:30px}.quer .p3 .neben .knopf{min-height:30px!important}.quer .p3 .neben small{display:none!important}}

@@ -1,0 +1,57 @@
+# Gegenvorschläge nach dem ersten Lesen: Schlüssel|Welt|Satz (ersetzt den Satz aus saetze.txt)
+treffer_teil|Rot|{ges} Schaden, aber die Abwehr fängt {r} ab. {G} verliert {n} Leben ({alt} → {neu}).
+treffer_null|Rot|{ges} Schaden, aber die Abwehr von {d} fängt alles ab.
+trotz|Rot|, die Abwehr hilft nicht
+f_rue|Rot|{G} geht in Abwehr: +{n}, jetzt {neu}.
+w_WUNDE|Rot|alte Narben dich zornig machen (+{x})
+wut_KARTEN|Rot|{G} hört jeden Handgriff: Schaden +{n}.
+limit|Rot|Dicke Rinde: Von {x} dringen höchstens noch {n} ein.
+f_stress|Rot|{G} schlägt nach deiner Fackel: Dunkelheit +{n}, alle schlagen sofort härter zu.
+SCH_STR|Grün|Im Gedränge schießen alle zum Licht: {x} Unkraut geben {n} Wachstum.
+w_STRESS_SCH|Grün|im Gedränge alle zum Licht drängen (+{x})
+RUE_STR|Grün|Das Unkraut bedeckt den Boden und schont ihn: {x} Unkraut geben {n} Dünger.
+RUE_STRESS|Grün|Bodendecker: Das Unkraut schont den Boden.
+SCH_RUE|Grün|Der Dünger treibt das Wachstum und bleibt dabei liegen: {x} Dünger geben {n} Wachstum.
+SCH_FEHL|Grün|Notblüte: Der Boden ist um {x} erschöpft, das gibt {n} Wachstum.
+f_stress|Grün|{G} streut Samen: Unkraut +{n}, alle zehren sofort mehr.
+brech|Grün|Ein Regenguss spült {n} Dünger weg. Genau darauf hat {g} gewartet.
+HEIL|Grün|{G} schlingt sich um alles.
+f_heil|Grün|{G} wird um {n} zurückgeworfen, jetzt {fehlt}.
+dornen|Grün|{G} ist hungrig, jeder Schub zehrt sofort.
+sieg_flucht|Grün|Hier reift nichts mehr. Ertrag +{n}.
+f_gift|Gelb|{G} verlangt eine laufende Abgabe: +{n}, jetzt {neu} je Sitzung.
+giftdu|Gelb|Die Abgabe kostet {n} Kredit ({alt} → {neu}), keine Deckung hilft.
+dornen|Gelb|{G} lässt sich jeden Auftritt bezahlen.
+f_stress|Gelb|{G} streut Gerüchte: Neid +{n}, alle fordern sofort mehr.
+gift|Blau|Du hast einen Plan gegen {a}: +{n}, jetzt {neu}.
+GIFT_MAL|Blau|Dein Plan gegen {a} wird besser: {alt} → {neu}.
+GIFT_JETZT|Blau|Der Plan geht sofort auf:
+giftwirkt|Blau|Der Plan läuft: Bei {d} sind {n} geschafft (Rest {alt} → {neu}){trotz}.
+erbe|Blau|Der Plan hilft auch gegen {a}: +{n}.
+laehmt|Blau|Mit Plan zieht {g} {x} weniger.
+GIFT_START|Blau|Fester Tagesablauf: überall schon {n} Plan.
+RUE_GIFT|Blau|Ein Plan schafft Abstand: {x} Plan bei {d} geben {n} Abstand.
+rue|Blau|Du gehst auf Abstand: +{n}, jetzt {neu}.
+RUE_ENE|Blau|Volle Konzentration: {x} Fokus geben {n} Abstand.
+RUE_STR|Blau|Es wird dir zu viel, du ziehst dich zurück: {x} Stress geben {n} Abstand.
+RUE_MAL|Blau|Du gehst noch weiter auf Abstand: {alt} → {neu}.
+SCH_RUE|Blau|Mit Abstand siehst du klarer: {x} Abstand geben {n} Tatkraft.
+angriff_teil|Blau|{G} will {ges} ziehen. Dein Abstand hält {r} ab, nur {n} gehen vom Akku ({alt} → {neu}).
+angriff_null|Blau|{G} will {ges} ziehen, dein Abstand hält alles ab (noch {rest} Abstand).
+verfall|Blau|Alles rückt wieder näher: {n} übriger Abstand ist weg.
+RUE_BLEIBT|Blau|Innere Ruhe: {n} Abstand bleiben.
+RUE_TRIFFT|Blau|Aus der Ferne wird alles kleiner: Die übrigen {n} Abstand helfen überall:
+RUE_STRESS|Blau|„Erst mal raus hier“: Je mehr Stress, desto mehr Abstand.
+BLUT|Blau|Danach brauchst du bewusst Abstand.
+FESTER|Blau|Gelassenheit: jeder Abstand +{n}.
+brech|Blau|{G} rückt dir auf die Pelle: {n} Abstand sind weg.
+f_gift|Blau|{G} verführt dich zu einem Laster: +{n}, jetzt {neu}.
+giftdu|Blau|Das Laster zieht {n} vom Akku ({alt} → {neu}), trotz Abstand.
+f_stress|Blau|{G} lenkt dich ab: Stress +{n}, alles zieht sofort stärker.
+tot|Blau|{G} ist für heute geschafft.
+sieg|Blau|Alles für heute geschafft. Freizeit +{n}.
+absicht|Grün|{G}, über Nacht: {t}.
+s_weniger|Rot|Kein Gegner hat dich verletzt, die Fackel brennt ruhig: Dunkelheit {n}.
+s_weniger|Grün|Keine Pflanze musste an den Boden, sauberes Beet: Unkraut {n}.
+s_weniger|Gelb|Sauberer Abschluss, keiner hat dir etwas abgerungen: Neid {n}.
+s_weniger|Blau|Kein Problem hat Akku gezogen, Erleichterung: Stress {n}.

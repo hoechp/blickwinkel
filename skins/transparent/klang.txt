@@ -1,0 +1,48 @@
+# Blickwinkel · transparent
+♪klar|-2.3|!ende|0
+~dicke|-7.3|boss kampf*stress gefahr
+~flaeche|-37.3|immer
+karte|kontakt_1 kontakt_2 kontakt_3 kontakt_4|-10.3|0|0|4|1
+treffer|riss_1 riss_2 riss_3 riss_4|-7.3|0|0|4|1
+treffer:schwer|stern_1 stern_2 stern_3|-6.3|0|0|4|1
+schutz|huelle_1 huelle_2 huelle_3 huelle_4|-7.3|0|0|4|1
+abwehr|rand_1 rand_2 rand_3|-8.3|0|0|4|1
+prallt|rand_1 rand_2 rand_3|-8.3|0|0|4|1
+wunde|minus_1 minus_2 minus_3|-7.3|0|3|4|1
+wunde:schwer|verlust_1 verlust_2 verlust_3|-6.3|0|3|4|1
+gift|blasen_1 blasen_2 blasen_3|-9.3|0|3|4|1
+gift:du|innen_1 innen_2 innen_3|-9.3|0|3|4|1
+zehrt|rest_1 rest_2 rest_3|-12.3|0|3|4|1
+heil|glanz_1 glanz_2 glanz_3|-7.3|0|0|4|1
+rast|glanz_1 glanz_2 glanz_3|-7.3|0|0|4|1
+abbau|glanz_1 glanz_2 glanz_3|-7.3|0|0|4|1
+besiegt|zerfallen_1 zerfallen_2 zerfallen_3|-8.3|0|3|4|1
+besiegt:boss|aufloesen_1 aufloesen_2|-6.3|0|0|4|1
+sieg|facette_1 facette_2 facette_3|-7.3|132|0|0|1
+bricht|splitter_1 splitter_2 splitter_3|-9.3|0|3|4|1
+weg:kampf|wahl_1 wahl_2 wahl_3|-9.3|0|0|4|1
+weg:tausch|wahl_1 wahl_2 wahl_3|-9.3|0|0|4|1
+weg:boss|pruefung_1 pruefung_2|-7.3|0|1|4|1
+umkehr|wende_1 wende_2 wende_3|-8.3|0|0|4|1
+heim|basis_1 basis_2|-7.3|0|0|4|1
+lohn:karte|schliff_1 schliff_2 schliff_3|-8.3|0|0|4|1
+verbessern|schliff_1 schliff_2 schliff_3|-8.3|0|0|4|1
+kopie|schliff_1 schliff_2 schliff_3|-8.3|0|0|4|1
+regel|schliff_1 schliff_2 schliff_3|-8.3|0|0|4|1
+tausch|schliff_1 schliff_2 schliff_3|-8.3|0|0|4|1
+entsorgen|staub_1 staub_2 staub_3|-11.3|0|3|4|1
+aufbruch|licht_1 licht_2 licht_3|-8.3|0|0|4|1
+ende|still|-7.3|0|0|0|1
+dazu|ziel_dazu_1 ziel_dazu_2 ziel_dazu_3|-10.3|0|0|1|1
+helfer|ziel_helfer_1 ziel_helfer_2|-10.3|0|0|1|1
+hilft|ziel_hilft_1 ziel_hilft_2 ziel_hilft_3 ziel_hilft_4|-15.3|0|0|0|1
+bau|ziel_bau_1 ziel_bau_2 ziel_bau_3 ziel_bau_4|-10.3|0|0|1|1
+sturm|ziel_sturm|-3|0|0|0|1
+wert|wert_1|-11.3|0|0|0|1
+wert:1|wert_1|-11.3|0|0|0|1
+wert:2|wert_2|-10.9|0|0|0|1
+wert:3|wert_3|-10.5|0|0|0|1
+wert:4|wert_4|-10.1|0|0|0|1
+kippt|ziel_kippt|-11.3|0|0|0|1
+vorhaben|ziel_vorhaben_1 ziel_vorhaben_2|-9.3|0|0|0|1
+gewonnen|ziel_gewonnen|-1.6|0|0|0|1

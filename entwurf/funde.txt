@@ -1,0 +1,37 @@
+## 1. Das Wort selbst ändern ~ Hier trägt das Schlagwort nicht. Das sind die Entscheidungen, die ich von dir brauche.
+Blau: Routine (Gift auf dem Problem)|Bei der Faulheit wird es zur Routine: +3.|Sagt das Gegenteil: als würde die Faulheit zur Routine. Genauso bei Grübeln und alter Gewohnheit. Bei der Zigarette wäre es am schlimmsten, das kam in den Läufen nur nicht vor.|**Plan.** Du hast einen Plan gegen die Faulheit: +3.
+Blau: Ruhe (deine Rüstung)|„Jetzt erst recht langsam“: 12 Stress geben 6 Ruhe.|Ruhe und Stress sind Gegensätze. Trotzdem hast du beides zugleich, und eins erzeugt das andere.|**Abstand.** Es wird dir zu viel, du ziehst dich zurück: 12 Stress geben 6 Abstand.
+Rot: Panzer (Rüstung des Gegners)|Die Ratte zieht den Panzer hoch: +5.|Ratten, Schleim und Wölfe haben keinen Panzer.|**Abwehr.** Die Ratte geht in Abwehr: +5.
+Gelb: Wucher (Gift auf dir)|Der Geldverleiher hängt dir Wucher an: +1.|Klingt neben „Zins“ fast gleich. Wer schuldet hier wem?|**Abgabe.** Der Zöllner verlangt eine laufende Abgabe: +1. Zins bekommst du, Abgaben zahlst du.
+## 2. Einzelne Gegner umbenennen ~ Das Verhalten stimmt, aber der Name widerspricht ihm. Die Namen sind Vorschläge.
+Gelb: Gläubiger|Der Gläubiger legt auf den Tisch: fordert 7.|Das passt noch. Legst du aber Zins auf ihn, heißt es „Der Gläubiger schuldet dir Zins“, und das ist verdreht. Kam in den Läufen nicht vor, kann aber jederzeit passieren. Gleiches Problem bei Geldverleiher und Pfandleiher.|Steuereintreiber, Zöllner, Torwächter
+Blau: Sätze als Namen|„ständig am Handy“ lenkt dich ab: Stress +1. „Schulden“ kündigt sich an: zieht 9.|Halbe Sätze und Mehrzahl funktionieren als Überschrift, aber nicht als Handelnde.|Handysucht, Kaffee, Zigarette, voller Terminkalender, Schuldenberg, Altlast, Überlastung, Selbstzweifel (Einzahl)
+Blau: Ausreden|6 Tatkraft, aber sie geht ganz für die Ausrede bei „Ausreden“ drauf.|Gegner und Rüstung heißen gleich.|Innerer Schweinehund
+Grün: Boss Minze|Die wuchernde Minze treibt Ausläufer: Radieschen und Radieschen.|Aus Minze wachsen keine Radieschen.|Die gerufenen Kleinen heißen dort „kleine Minze“.
+Rot und Gelb: Boss, der ruft|Der Totenbeschwörer ruft Verstärkung: Ratte und Ratte. Der Reichstag lässt jemanden kommen: Krämer und Krämer.|Derselbe Fehler in den anderen Welten.|Rattenkönig; Zunftmeister. Blau: Pechsträhne, sie bringt Kleinkram.
+Grün: Sonnenblume|Die Sonnenblume wirft Schatten auf alle. Die Sonnenblume geht um 6 zurück.|Sie wirft sich selbst in den Schatten.|Winde: Sie schlingt sich um alles, auch um sich.
+Grün: Brombeere|Die Brombeere ist gierig, schon dieser Schub zehrt am Boden.|Bei Dornen erwartet man Kratzer an der Hand, nicht am Boden.|Rhabarber, ein Starkzehrer
+Rot: Steinwesen|Das Steinwesen brennt.|Stein brennt nicht. Gerade dieser Gegner soll aber für Feuer anfällig sein.|Baumwesen mit dicker Rinde
+## 3. Nur den Satz ändern ~ Wort und Regel bleiben, die Erklärung im Spiel muss anders lauten.
+Alle: ohne Verlust gesiegt|Unverletzt, die Fackel brennt ruhig: Dunkelheit −1.|Kommt auch, wenn du selbst mit Leben bezahlt hast. Es zählt nur, was Gegner dir nehmen.|Kein Gegner hat dich verletzt.
+Alle: Gegner flieht|Alle haben unterschrieben. Gulden +0.|Der Hochstapler ist gerade geflohen.|Eigener Schluss: Niemand sitzt mehr am Tisch.
+Alle: Stress mitten im Kampf|Unkraut +1, alle Pflanzen brauchen und zehren mehr.|Im laufenden Kampf steigen nur die Angriffe. Mehr Leben haben erst die nächsten Gegner.|Unkraut +1, alle zehren sofort mehr.
+Grün: Absicht|Die Tomate braucht morgen: zehrt 7.|Sie zehrt schon am selben Abend, vor dem nächsten Tag.|Die Tomate, über Nacht: zehrt 7.
+Grün: Dünger als Waffe|Aus 21 Dünger werden 27 Wachstum.|Klingt, als wäre der Dünger weg. Er schützt den Boden danach aber noch voll.|Der Dünger treibt das Wachstum und bleibt dabei liegen.
+Grün: Unkraut als Nutzen|Du machst Jauche: 20 Unkraut geben 9 Wachstum.|Dann müsste das Unkraut weg sein. Es bleibt aber stehen.|Im Gedränge schießen alle zum Licht. Beim Dünger: Das Unkraut bedeckt den Boden und schont ihn.
+Grün: Königin der Nacht|Bei der Königin der Nacht trocknet die Erde aus: Trockenheit +10. Die Königin der Nacht braucht so viel Wasser, dass 5 Dünger weggespült werden.|Trocken und überflutet widerspricht sich.|Ein Regenguss spült den Dünger weg. Genau darauf hat sie gewartet.
+Grün: fehlender Boden|Wachstum = 50 % fehlender Boden|Boden fehlt nicht, er ist müde.|50 % erschöpfter Boden
+Gelb: Kaiser|Der Kaiser feilscht sofort zurück.|Ein Kaiser feilscht nicht.|Der Kaiser lässt sich jeden Auftritt bezahlen.
+Blau: erledigt|„Selbstzweifel“ ist erledigt.|Zu endgültig, sie kommen ja wieder.|Für heute geschafft.
+Blau: Überlastung|„völlig überarbeitet“ wird zum Laster.|Überlastung ist kein Laster, sie führt zu einem.|Die Überlastung verführt dich zu einem Laster.
+Blau: Uhrzeit als Tiefe|7 Uhr. Du kümmerst dich zuerst um: Endloses Scrollen.|Jede Tiefe ist eine Stunde. Ab Tiefe 18 reicht der Tag nicht mehr, so tief kamen die Läufe nicht.|Tagesabschnitte statt Uhrzeit, der letzte heißt „spät in der Nacht“.
+## 4. Bleibt, braucht aber einmal eine Erklärung ~ Ein Satz beim ersten Auftreten genügt.
+Grün: Dünger|Die Tomate will 7 zehren. 5 davon kommen aus dem Dünger, nur 2 aus dem Boden.|Bei Dünger denkt jeder zuerst an Wachstum, hier schützt er. Mit genau diesem Satz wird es klar.|Den Satz beim ersten Mal groß zeigen.
+Rot: Brand|Der Berserker brennt: Brand +5.|Man könnte erwarten, dass Feuer Licht macht. Die Dunkelheit bleibt aber, wie sie ist.|„Feuer verletzt, aber es ersetzt keine Fackel.“
+Gelb: Spielraum|Der Kriegsherr verliert 6 Spielraum (17 → 11).|Ungewohnt, nach einem Kampf aber klar.|„Ohne Spielraum muss er unterschreiben.“
+Gelb: Neid nach Verlust|Wer nachgibt, von dem wollen alle etwas: Neid +3.|Eher Begehrlichkeit als Neid. Mit dem Satz davor geht es auf.|Satz behalten.
+## 5. Hat sich bewährt ~ Diese Verbindungen lesen sich ohne Nachhilfe.
+Rot|Du schlägst aus dem Schatten zu: 20 Dunkelheit geben 9 Schaden.|Auch Rauch, Funkenflug und Blutzoll stimmen.|bleibt
+Grün|Wurzelgeflecht: 14 Wurzeln gehen auf die Erdbeere über. Tiefe Wurzeln versorgen die Erdbeere mit: Sie zehrt 4 weniger.|Wurzeln sind das stärkste Bild von allen, sie tragen jede Gift-Karte. Auch Ableger und Spargel passen genau.|bleibt
+Gelb|Der treue Vetter 1 übernimmt die offene Forderung: Fordert 4 mehr.|Personal, Zinseszins, Pfändungsrecht, Erbengemeinschaft und Rücksprache lesen sich wie erfunden dafür.|bleibt
+Blau|„Jetzt reicht's“: Dir fehlen 51 Akku, das gibt 25 Tatkraft.|Tatkraft, Akku, Laster, Ausrede und Freizeit tragen. Auch die Leitplanke hält: nirgends ein Ende des Lebens.|bleibt

@@ -1,0 +1,17 @@
+Zeichne die gesamte Pixelgrafik der Farm in unserem Spiel „Blickwinkel“ noch einmal neu, in deiner eigenen Handschrift. Stimmung: Stardew Valley und verwandte Hofspiele. Zwei KIs bekommen denselben Auftrag, dazu gibt es die heutige Fassung. Philipp spielt am Ende alle drei auf dem Handy und vergleicht.
+
+Ordner: <Werkstatt>\gruen-neu
+- WO-IST-WAS.md zuerst lesen: was es gibt, wie groß es ist, wo es im Spiel auftaucht, welche Schnittstelle bleibt.
+- codex\ gehört Codex, gemini\ gehört Antigravity. Arbeite nur in deinem Ordner und sieh nicht in den anderen.
+- In deinem Ordner liegt die heutige Farm als Ausgangspunkt (gruen\) und bauen.py. „python bauen.py“ erzeugt farm.html, das ganze spielbare Spiel mit deiner Grafik. farm.html#schau zeigt alle Zeichnungen auf einem Blatt, farm.html#lage=vier springt in eine Spiellage.
+- bisher\farm.html ist die heutige Fassung zum Danebenhalten, spielcode\ der ganze Quelltext zum Nachlesen.
+
+Die wichtigste Regel: echte Pixelkunst, Punkt für Punkt per Code gesetzt. Keine Bildgenerierung, keine Bilddateien, nichts Hochaufgelöstes, das nur nach Pixeln aussieht, kein Verkleinern von Bildern, keine weichen Kanten und keine Zwischengrößen. Ob du die Punkte als Buchstabenraster, als Liste, mit eigenen Zeichenfunktionen oder gemischt setzt, entscheidest du. Übernimm keine Grafik aus anderen Spielen.
+
+Umfang: alle Pflanzen in vier Stufen, die Riesenpflanzen, die besonderen Gäste (Marder, Hühner, Mäuse, Kompost, Baumstumpf, Kürbis mit Hagelwolke, Kirschbaum), 43 Werkzeuge in Eisen, Kupfer und Gold, Dinge auf dem Hof, Haus, Boden, Tiere, die zwölf Zielbilder und die lebende Szene mit Wiese, Jahreszeiten, Wetter, Nacht und Ernte. Auch Rahmen, Schilder und Schrift der Oberfläche dürfen deinen Stil bekommen. Es soll am Ende wie aus einem Guss wirken, nicht wie ausgetauschte Einzelbilder.
+
+Frei bist du bei Farben, Licht, Umrissen, Formen, Bewegung und allem Beiwerk, das den Hof lebendiger macht. Fest bleiben die Schnittstelle, die Größen, die Texte und die Regeln. Jede Pflanze muss man am Handy auf einen Blick erkennen und sehen, wie reif sie ist. Bei „weniger Bewegung“ steht alles still.
+
+Vorgehen: Leg zuerst mit Boden, Haus, drei Pflanzen und drei Werkzeugen deinen Stil fest und sieh ihn dir im Spiel an. Dann zeichne alles. Mach regelmäßig Bildschirmfotos von farm.html in 360 × 780 und 780 × 360 und vom Übersichtsblatt, sieh sie dir wirklich an und bessere nach, was matschig, verwechselbar oder langweilig ist. Spiel zum Schluss mindestens eine Partie und geh alle Lagen durch; in der Konsole darf kein Fehler stehen.
+
+Halte den Fortschritt in stand.md fest, damit du nach einer Unterbrechung weitermachen kannst. Fertig ist es, wenn in deinem Ordner ein geprüftes farm.html liegt, in dem keine Zeichnung der alten Fassung mehr steckt, dazu ein Bild des Übersichtsblatts und in stand.md ein paar Sätze zu deinem Stil.

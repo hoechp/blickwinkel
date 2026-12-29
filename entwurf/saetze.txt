@@ -1,0 +1,110 @@
+# Schlüssel | Rot | Grün | Gelb | Blau.  {G}/{g} Gegner im Nominativ, {a} Akkusativ, {d} Dativ, {er}; {n} wirksam, {r} von Rüstung geschluckt, {ges} zusammen, {alt}→{neu}
+kampf|Vor dir: {liste}.|Im Beet: {liste}.|Am Tisch: {liste}.|Auf dem Bildschirm: {liste}.
+listeneintrag|{x} (Leben {n})|{x} (fehlt {n} bis zur Reife)|{x} (Spielraum {n})|{x} (Rest {n})
+runde|Schlagabtausch {k}: Du hast {n} Kraft, {h} Karten auf der Hand.|Tag {k}: Du hast {n} Sonne, {h} Werkzeuge am Gürtel.|Sitzung {k}: Du hast {n} Siegel, {h} Leute im Raum.|Moment {k}: Du hast {n} Fokus, dir fallen {h} Antworten ein.
+absicht|{G} holt aus: {t}.|{G} braucht morgen: {t}.|{G} legt auf den Tisch: {t}.|{G} kündigt sich an: {t}.
+karte|Du spielst eine Karte: {t}. Kostet {e} Kraft.|Du benutzt ein Werkzeug: {t}. Braucht {e} Sonne.|Du beauftragst jemanden: {t}. Braucht {e} Siegel.|Du antwortest: {t}. Braucht {e} Fokus.
+k_leben|Blutzoll: Das kostet dich {n} Leben ({alt} → {neu}).|Das laugt den Boden um {n} aus ({alt} → {neu}).|Das geht auf deinen guten Namen: Kredit −{n} ({alt} → {neu}).|Das geht an die Reserve: Akku −{n} ({alt} → {neu}).
+k_stress|Dunkle Kunst frisst Licht: Dunkelheit +{n} ({alt} → {neu}).|Auch das Unkraut freut sich: Unkraut +{n} ({alt} → {neu}).|Das weckt Neid: Neid +{n} ({alt} → {neu}).|Das geht nur unter Hochdruck: Stress +{n} ({alt} → {neu}).
+warum|Statt {n0} sind es {n}, weil {t}.|Statt {n0} sind es {n}, weil {t}.|Statt {n0} sind es {n}, weil {t}.|Statt {n0} sind es {n}, weil {t}.
+w_staerke|du im Kampfrausch bist (+{x})|gutes Wetter ist (+{x})|du Rückenwind hast (+{x})|du in Fahrt bist (+{x})
+w_WUNDE|alte Narben dich hart gemacht haben (+{x})|anspruchslose Sorten auf magerem Boden besser wachsen (+{x})|du nichts zu verlieren hast (+{x})|du es jetzt erst recht willst (+{x})
+w_STRESS_SCH|du im Dunkeln siehst (+{x})|du aus dem Unkraut Brennnesseljauche machst (+{x})|dein Ruf gefürchtet ist (+{x})|das Lampenfieber dich antreibt (+{x})
+w_KETTE_SCH|deine Klinge schon wirbelt (+{x})|heute Hand in Hand gearbeitet wird (+{x})|deine Leute mit einer Stimme sprechen (+{x})|du den Schwung mitnimmst (+{x})
+w_dopp|du ausgeholt hast (×{x})|du den Boden gelockert hast (×{x})|du gut vorbereitet bist (×{x})|du Anlauf genommen hast (×{x})
+w_ERSTER|der erste Hieb überrascht (×2)|noch Morgentau liegt (×2)|deine Eröffnungsrede sitzt (×2)|das Wichtigste zuerst kommt (×2)
+w_fester|du sicher stehst (+{x})|du guten Kompost hast (+{x})|du starke Bürgen hast (+{x})|du gelassen bist (+{x})
+SCH_RUE|Schildstoß: Aus {x} Schild werden {n} Schaden.|Der Dünger treibt das Wachstum: Aus {x} Dünger werden {n} Wachstum.|Gut gesichert verhandelst du hart: Aus {x} Deckung werden {n} Druck.|Aus der Ruhe kommt Kraft: Aus {x} Ruhe werden {n} Tatkraft.
+SCH_KART|Es ist deine {x}. Karte in diesem Schlagabtausch: {n} Schaden.|Es ist dein {x}. Werkzeug heute: {n} Wachstum.|Es ist schon der {x}. Beauftragte in dieser Sitzung: {n} Druck.|Es ist deine {x}. Antwort in diesem Moment: {n} Tatkraft.
+SCH_FEHL|Letztes Aufbäumen: Dir fehlen {x} Leben, das gibt {n} Schaden.|Notblüte: Dem Boden fehlen {x}, das gibt {n} Wachstum.|Dir fehlen {x} Kredit, keiner kann dich fallen lassen: {n} Druck.|„Jetzt reicht's“: Dir fehlen {x} Akku, das gibt {n} Tatkraft.
+SCH_STR|Du schlägst aus dem Schatten zu: {x} Dunkelheit geben {n} Schaden.|Du machst Jauche: {x} Unkraut geben {n} Wachstum.|Man fürchtet dich: {x} Neid geben {n} Druck.|Kurz vor knapp: {x} Stress geben {n} Tatkraft.
+SCH_ENE|Mit letzter Kraft: {x} Kraft geben {n} Schaden.|Den ganzen Tag lang: {x} Sonne geben {n} Wachstum.|Alle Siegel auf einmal: {x} Siegel geben {n} Druck.|Volle Konzentration: {x} Fokus geben {n} Tatkraft.
+SCH_DECK|Dein Deck hat nur {x} Karten: {n} Schaden.|Im Schuppen liegen nur {x} Werkzeuge: {n} Wachstum.|Dein Haus hat nur {x} Leute: {n} Druck.|Dein Repertoire hat nur {x} Antworten: {n} Tatkraft.
+treffer|{G} verliert {n} Leben ({alt} → {neu}).|{G} wächst um {n}, jetzt {fehlt}.|{G} verliert {n} Spielraum ({alt} → {neu}).|Bei {d} sind {n} geschafft (Rest {alt} → {neu}).
+treffer_teil|{ges} Schaden, aber der Panzer fängt {r} ab. {G} verliert {n} Leben ({alt} → {neu}).|{ges} Wachstum, aber die Trockenheit schluckt {r}. {G} wächst um {n}, jetzt {fehlt}.|{ges} Druck, aber {r} gehen für den Vorbehalt drauf. {G} verliert {n} Spielraum ({alt} → {neu}).|{ges} Tatkraft, aber {r} gehen für die Ausrede drauf. Bei {d} sind {n} geschafft (Rest {alt} → {neu}).
+treffer_null|{ges} Schaden, aber der Panzer von {d} fängt alles ab.|{ges} Wachstum, aber die Trockenheit bei {d} schluckt alles.|{ges} Druck, aber {g} hält alles mit einem Vorbehalt auf.|{ges} Tatkraft, aber sie geht ganz für die Ausrede bei {d} drauf.
+limit|Steinhaut: Von {x} dringen höchstens noch {n} ein.|{G} braucht Zeit: Von {x} wachsen heute höchstens noch {n}.|{G} muss Rücksprache halten: Von {x} zählen in dieser Sitzung nur noch {n}.|Mehr geht hier nicht auf einmal: Von {x} zählen in diesem Moment nur noch {n}.
+dornen|{G} hat Stacheln, dein Treffer tut dir selbst weh.|{G} ist gierig, schon dieser Schub zehrt am Boden.|{G} feilscht sofort zurück.|Schon der Versuch zieht am Akku.
+angriff|{G} trifft dich mit {ges}. Leben {alt} → {neu}.|{G} zehrt {ges} direkt aus dem Boden ({alt} → {neu}).|{G} fordert {ges}, das geht voll auf deinen Kredit ({alt} → {neu}).|{G} zieht {ges} vom Akku ({alt} → {neu}).
+angriff_teil|{G} schlägt mit {ges} zu. Dein Schild fängt {r} ab, {n} kommen durch. Leben {alt} → {neu}.|{G} will {ges} zehren. {r} davon kommen aus dem Dünger, nur {n} aus dem Boden ({alt} → {neu}).|{G} fordert {ges}. {r} übernimmt die Deckung, nur {n} gehen auf deinen Kredit ({alt} → {neu}).|{G} will {ges} ziehen. Deine Ruhe hält {r} ab, nur {n} gehen vom Akku ({alt} → {neu}).
+angriff_null|{G} schlägt mit {ges} zu, dein Schild fängt alles ab (noch {rest} Schild).|{G} will {ges} zehren und bekommt alles aus dem Dünger (noch {rest} Dünger). Der Boden bleibt geschont.|{G} fordert {ges}, die Deckung übernimmt alles (noch {rest} Deckung).|{G} will {ges} ziehen, deine Ruhe hält alles ab (noch {rest} Ruhe).
+laehmt|Das Feuer macht {a} scheu: {x} Schaden weniger.|Tiefe Wurzeln versorgen {a} mit: {er} zehrt {x} weniger.|{G} schuldet dir Zins und tritt leiser auf: {x} weniger.|Durch die Routine zieht es bei {d} {x} weniger.
+rue|Du hebst den Schild: +{n}, jetzt {neu}.|Du düngst: +{n}, jetzt {neu} Dünger im Beet.|Jemand bürgt für dich: +{n}, jetzt {neu} Deckung.|Du kommst zur Ruhe: +{n}, jetzt {neu}.
+RUE_ENE|Mit letzter Kraft: {x} Kraft geben {n} Schild.|Den ganzen Tag lang: {x} Sonne geben {n} Dünger.|Alle Siegel auf einmal: {x} Siegel geben {n} Deckung.|Volle Konzentration: {x} Fokus geben {n} Ruhe.
+RUE_STR|Du bist schwer zu sehen: {x} Dunkelheit geben {n} Schild.|Du kompostierst: {x} Unkraut geben {n} Dünger.|Du sicherst dich ab: {x} Neid geben {n} Deckung.|„Jetzt erst recht langsam“: {x} Stress geben {n} Ruhe.
+RUE_GIFT|Der Rauch verdeckt dich: {x} Brand bei {d} geben {n} Schild.|Die Wurzeln halten den Boden: {x} Wurzeln bei {d} geben {n} Dünger.|Forderungen sind Sicherheiten: {x} Zins bei {d} geben {n} Deckung.|Gewohnheit beruhigt: {x} Routine bei {d} geben {n} Ruhe.
+RUE_MAL|Dein Schild wird mehr: {alt} → {neu}.|Dein Dünger wird mehr: {alt} → {neu}.|Deine Deckung wird mehr: {alt} → {neu}.|Deine Ruhe wird tiefer: {alt} → {neu}.
+gift|{G} brennt: Brand +{n}, jetzt {neu}.|{G} schlägt Wurzeln: +{n}, jetzt {neu}.|{G} schuldet dir Zins: +{n}, jetzt {neu} je Sitzung.|Bei {d} wird es zur Routine: +{n}, jetzt {neu}.
+GIFT_MAL|Öl ins Feuer: Der Brand bei {d} steigt von {alt} auf {neu}.|Die Wurzeln von {d} verzweigen sich: {alt} → {neu}.|Zinseszins: Der Zins bei {d} steigt von {alt} auf {neu}.|Die Routine bei {d} festigt sich: {alt} → {neu}.
+GIFT_JETZT|Der Brand lodert sofort auf:|Die Wurzeln treiben sofort:|Der Zins wird sofort fällig:|Die Routine greift sofort:
+giftwirkt|Der Brand frisst weiter: {G} verliert {n} Leben ({alt} → {neu}){trotz}.|Die Wurzeln arbeiten von selbst: {G} wächst um {n}, jetzt {fehlt}{trotz}.|Der Zins läuft: {G} verliert {n} Spielraum ({alt} → {neu}){trotz}.|Die Routine läuft von selbst: Bei {d} sind {n} geschafft (Rest {alt} → {neu}){trotz}.
+trotz|, der Panzer hilft nicht|, trotz Trockenheit|, trotz Vorbehalt|, trotz Ausrede
+tot|{G} fällt.|{G} ist reif und bleibt bis zur Ernte stehen.|{G} unterschreibt.|{G} ist erledigt.
+teilt|{G} zerfällt in zwei, jeder mit Leben {n}.|{G} macht einen Ableger. Beiden fehlen noch {n} bis zur Reife.|Das Erbe wird geteilt: zwei Miterben mit je {n} Spielraum.|{G} wird zu zwei Baustellen mit je Rest {n}.
+erbe|Funkenflug: {n} Brand springen auf {a} über.|Wurzelgeflecht: {n} Wurzeln gehen auf {a} über.|Die Schuld geht auf {a} über: Zins +{n}.|Was hier half, hilft auch bei {d}: Routine +{n}.
+wut_RACHE|{G} will Rache: Schaden +{n}.|{G} hat jetzt mehr Platz und zehrt {n} mehr.|{G} übernimmt die offene Forderung: fordert {n} mehr.|{G} meldet sich umso lauter: zieht {n} mehr.
+wut_KARTEN|{G} hört jede weitere Karte: Schaden +{n}.|{G} mag nicht dauernd angefasst werden: zehrt {n} mehr.|{G} sieht zu viele deiner Leute und wird misstrauisch: fordert {n} mehr.|Es wird zu viel auf einmal: {G} zieht {n} mehr.
+wut_GEDULD|Es dauert zu lange, {g} gerät in Raserei: Schaden +{n}.|Es dauert zu lange, {g} schießt ins Kraut: zehrt {n} mehr.|{G} verliert die Geduld: fordert {n} mehr.|Es dauert zu lange, {g} wird dringend: zieht {n} mehr.
+wut|{G} gerät in Raserei: Schaden +{n}.|{G} wird hungriger: zehrt {n} mehr.|{G} wird dreister: fordert {n} mehr.|{G} wird dringender: zieht {n} mehr.
+jede|Der Wirbel trifft alle mit {n}:|Der Handgriff bringt allen {n} Wachstum:|Deine Leute machen allen {n} Druck:|Das bringt überall {n} voran:
+RUE_TRIFFT|Stachelschild: Die übrigen {n} Schild treffen alle:|Langzeitdünger: Die übrigen {n} Dünger wirken über Nacht:|Pfändungsrecht: Die übrigen {n} Deckung machen allen Druck:|Ruhe strahlt aus: Die übrigen {n} Ruhe helfen überall:
+BLUT|Blutpanzer: Der Blutzoll härtet dich.|Gründüngung: Was der Boden gab, kommt als Dünger zurück.|Bürgen springen ein, weil dein Name gelitten hat.|Bewusste Pause danach.
+STRESS_ZIEH|Dunkler Pakt:|Beim Jäten findest du etwas:|Neugierige kommen dazu:|Der Kopf läuft heiß:
+KETTE|Rhythmus, die {n}. Karte:|Arbeitskette, das {n}. Werkzeug:|Eingespieltes Haus, der {n}. Auftrag:|Im Fluss, die {n}. Antwort:
+RUE_STRESS|Schattenmantel: Die Dunkelheit schützt dich.|Komposthaufen: Aus Unkraut wird Dünger.|Leibwache: Der Neid ist groß, also bist du gut geschützt.|„Erst mal durchatmen“:
+GIFT_START|Brandpfeile vorab: Alle brennen mit {n}.|Vorgekeimtes Saatgut: Alle haben schon {n} Wurzeln.|Grundzins: Alle schulden dir schon {n} Zins.|Fester Tagesablauf: Überall schon {n} Routine.
+ziehen|Du ziehst {n}.|Du holst {n} aus dem Schuppen.|Du lässt {n} rufen.|Dir fällt ein: {n}.
+misch|Die Ablage wird neu gemischt.|Du putzt das benutzte Werkzeug, alles liegt wieder im Schuppen.|Alle kehren von ihren Aufträgen zurück.|Du überlegst von vorn.
+ene|Kraft +{n}, jetzt {neu}.|Sonne +{n}, jetzt {neu}.|Siegel +{n}, jetzt {neu}.|Fokus +{n}, jetzt {neu}.
+ENE_N|Du sammelst dich: nächster Schlagabtausch Kraft +{n}.|Morgen wird es sonniger: Sonne +{n}.|Nächste Sitzung hast du {n} Siegel mehr.|Gleich hast du {n} Fokus mehr.
+heil|Leben +{n} ({alt} → {neu}).|Der Boden erholt sich um {n} ({alt} → {neu}).|Dein Kredit steigt um {n} ({alt} → {neu}).|Der Akku lädt um {n} ({alt} → {neu}).
+stress_ab|Die Fackel brennt heller: Dunkelheit {alt} → {neu}.|Du zupfst Unkraut: {alt} → {neu}.|Der Neid legt sich: {alt} → {neu}.|Du atmest durch: Stress {alt} → {neu}.
+DOPP|Du holst aus: Der nächste Schaden zählt ×{n}.|Du lockerst den Boden: Das nächste Wachstum zählt ×{n}.|Du bereitest dich vor: Der nächste Druck zählt ×{n}.|Du nimmst Anlauf: Die nächste Tatkraft zählt ×{n}.
+STAERKE|Kampfrausch: jeder Schaden +{n}.|Gutes Wetter: jedes Wachstum +{n}.|Rückenwind: jeder Druck +{n}.|In Fahrt: jede Tatkraft +{n}.
+FESTER|Sicherer Stand: jeder Schild +{n}.|Guter Kompost: jeder Dünger +{n}.|Starke Bürgen: jede Deckung +{n}.|Gelassenheit: jede Ruhe +{n}.
+JEDE|Ab jetzt trifft jede weitere Karte alle mit {n}.|Ab jetzt lässt jedes weitere Werkzeug das ganze Beet um {n} wachsen.|Ab jetzt macht jeder weitere Beauftragte allen {n} Druck.|Ab jetzt bringt jede weitere Antwort überall {n} voran.
+f_rue|{G} zieht den Panzer hoch: +{n}, jetzt {neu}.|Bei {d} trocknet die Erde aus: Trockenheit +{n}, jetzt {neu}.|{G} meldet Vorbehalte an: +{n}, jetzt {neu}.|Bei {d} kommt eine Ausrede: +{n}, jetzt {neu}.
+RUEA|{G} schützt alle:|{G} nimmt allen das Wasser:|{G} rät allen zur Vorsicht:|{G} liefert allem eine Ausrede:
+HEIL|{G} heilt alle.|{G} wirft Schatten auf alle.|{G} macht allen Mut.|{G} lässt alles wieder größer werden.
+f_heil|{G} hat wieder {n} Leben mehr ({alt} → {neu}).|{G} geht um {n} zurück, jetzt {fehlt}.|{G} gewinnt {n} Spielraum ({alt} → {neu}).|{G} wächst wieder um {n} (Rest {alt} → {neu}).
+f_gift|{G} vergiftet dich: Gift +{n}, jetzt {neu}.|{G} zieht Schädlinge an: +{n}, jetzt {neu}.|{G} hängt dir Wucher an: +{n}, jetzt {neu} je Sitzung.|{G} wird zum Laster: +{n}, jetzt {neu}.
+giftdu|Das Gift wirkt: Leben −{n} ({alt} → {neu}), am Schild vorbei.|Die Schädlinge fressen {n} vom Boden ({alt} → {neu}), der Dünger hilft nicht.|Der Wucher kostet {n} Kredit ({alt} → {neu}), keine Deckung hilft.|Das Laster zieht {n} vom Akku ({alt} → {neu}), trotz Ruhe.
+f_stress|{G} schlägt nach deiner Fackel: Dunkelheit +{n}, alle werden stärker.|{G} streut Samen: Unkraut +{n}, alle Pflanzen brauchen und zehren mehr.|{G} streut Gerüchte: Neid +{n}, alle verhandeln härter.|{G} lenkt dich ab: Stress +{n}, alles wirkt größer.
+RUF|{G} ruft Verstärkung: {t}.|{G} treibt Ausläufer: {t}.|{G} lässt jemanden kommen: {t}.|{G} zieht etwas nach: {t}.
+klau|{G} stiehlt {n} Gold.|{G} lockt Vögel an, sie holen {n} Ertrag.|{G} unterschlägt {n} Gulden.|{G} frisst {n} Freizeit.
+flucht|{G} entkommt mit {n} Gold.|{G} verblüht, {n} Ertrag sind weg.|{G} setzt sich mit {n} Gulden ab.|{G} hört von selbst auf, {n} Freizeit sind weg.
+beutezurueck|Du nimmst {n} Gold wieder an dich.|Du holst {n} Ertrag von den Vögeln zurück.|Du bekommst {n} unterschlagene Gulden zurück.|Du holst dir {n} Freizeit zurück.
+brech|{G} zerschlägt deinen Schild: {n} Schild sind weg.|{G} braucht so viel Wasser, dass {n} Dünger weggespült werden.|{G} lässt die Deckung nicht gelten: {n} Deckung sind weg.|{G} raubt dir die Ruhe: {n} Ruhe sind weg.
+WARTE|{G} lauert.|{G} ruht.|{G} schweigt.|{G} ist gerade still.
+rundenende|Du wartest ab.|Feierabend.|Du vertagst.|Weiter.
+verfall|Dein Schild sinkt: {n} übrige Schild verfallen.|Regen wäscht {n} übrigen Dünger aus.|Die Bürgschaft läuft ab: {n} übrige Deckung verfällt.|Die Ruhe lässt nach: {n} übrige Ruhe ist weg.
+RUE_BLEIBT|Turmschild: {n} Schild bleiben oben.|Beeteinfassung: {n} Dünger bleiben im Beet.|Dauerbürgschaft: {n} Deckung gelten weiter.|Innere Ruhe: {n} Ruhe bleiben.
+sieg|Gewonnen. Gold +{n}.|Das Beet ist reif. Ertrag +{n}.|Alle haben unterschrieben. Gulden +{n}.|Alles erledigt. Freizeit +{n}.
+s_mehr|Du hast {x} Leben verloren. Wer blutet, lässt die Fackel sinken: Dunkelheit +{n}.|Der Boden hat {x} verloren. Auf müdem Boden wächst Unkraut: +{n}.|Du hast {x} Kredit verloren. Wer nachgibt, von dem wollen alle etwas: Neid +{n}.|Das hat {x} Akku gekostet. Erschöpft wirkt alles schwerer: Stress +{n}.
+s_weniger|Unverletzt, die Fackel brennt ruhig: Dunkelheit {n}.|Der Boden blieb unberührt, sauberes Beet: Unkraut {n}.|Sauberer Abschluss, keiner hat dich nachgeben sehen: Neid {n}.|Ohne Akku zu verlieren, Erleichterung: Stress {n}.
+NACH_KAMPF|Verbandszeug:|Fruchtwechsel:|Pünktliche Zahlung:|Powerbank:
+start|Du wählst deine erste Ausrüstung: {t}.|Die Nachbarn schenken dir ein Werkzeug: {t}.|Der erste Bewerber tritt in deinen Dienst: {t}.|Das kannst du schon: {t}.
+weg|Ebene {k}. An der Gabelung gehst du zu: {t}.|Reihe {k}. Du wählst Saatgut: {t}.|Station {k}. Du wählst im Buch: {t}.|{k} Uhr. Du kümmerst dich zuerst um: {t}.
+w_stress|Die Halle ist tief: Dunkelheit +{n}.|Das große Beet lässt anderes verwildern: Unkraut +{n}.|Das Geschäft fällt auf: Neid +{n}.|Das liegt dir im Magen: Stress +{n}.
+w_tausch|ein Schrein|ein fahrender Händler|eine Audienz|eine Abmachung mit dir selbst
+umkehren|Du kehrst um, hinauf ans Licht. Auf dem Weg warten noch {n}.|Du gehst zurück zum Hof. Auf dem Heimweg brauchen dich noch {n}.|Du reist heim. An der Straße warten noch {n}.|Schluss für heute. Es melden sich noch {n}.
+rueckweg|Aufstieg, noch Ebene {k}. Was du umgangen hast, steht jetzt im Weg: {t}.|Heimweg, noch Reihe {k}. Was du liegen ließest, braucht dich doch noch: {t}.|Rückreise, noch Station {k}. Wen du abgewiesen hast, der wartet an der Straße: {t}.|Rest des Tages. Was du weggewischt hast, meldet sich wieder: {t}.
+heimkehr|Du erreichst das Lagerfeuer. Endlich Licht.|Du bist am Hof. Ernte!|Du bist zu Hause.|Bildschirm aus. Du siehst dich selbst.
+l_karte|Du findest eine Karte: {t}.|Die Nachbarn danken dir mit einem Werkzeug: {t}.|Jemand tritt in deinen Dienst: {t}.|Du hast etwas gelernt: {t}.
+l_upgrade|Du schärfst eine Karte: {t0} wird zu {t}.|Du rüstest ein Werkzeug auf: {t0} wird zu {t}.|Du beförderst jemanden: {t0} wird zu {t}.|Du formulierst eine Antwort besser: {t0} wird zu {t}.
+l_entsorgen|Du wirfst eine Karte ins Feuer: {t}.|Du gibst ein Werkzeug weg: {t}.|Du entlässt jemanden: {t}.|Du gewöhnst dir eine Antwort ab: {t}.
+l_kopie|Du schreibst eine Karte ab: {t}.|Du kaufst ein zweites Stück: {t}.|Du stellst einen Zweiten an: {t}.|Du kopierst eine Antwort als Vorlage: {t}.
+nichts|Du lässt es liegen.|Du lehnst dankend ab.|Du verzichtest.|Du lässt es.
+t_LEBEN|Der Schrein nimmt {n} Leben.|Der Händler nimmt {n} Boden.|Die Audienz kostet dich {n} Kredit.|Du gibst {n} Akku.
+t_STRESS|Der Schrein nimmt Licht: Dunkelheit +{n}.|Du lässt dafür Unkraut stehen: +{n}.|Alle sehen dich dort: Neid +{n}.|Du lädst dir etwas auf: Stress +{n}.
+t_BEUTE|Du opferst {n} Gold.|Du gibst {n} Ertrag.|Du zahlst {n} Gulden.|Du gibst {n} Freizeit.
+tb_BEUTE|Du findest {n} Opfergold.|Du verkaufst extra: Ertrag +{n}.|Du bekommst {n} Gulden Vorschuss.|Du nimmst dir frei: Freizeit +{n}.
+b_LEBEN|Du rastest. {b} Gold werden zu {n} Leben ({alt} → {neu}).|Du lässt den Boden ruhen. {b} Ertrag werden zu {n} Boden ({alt} → {neu}).|Du ordnest die Bücher. {b} Gulden werden zu {n} Kredit ({alt} → {neu}).|Du schläfst. {b} Freizeit werden zu {n} Akku ({alt} → {neu}).
+b_STRESS|Du machst neue Fackeln. {b} Gold senken die Dunkelheit {alt} → {neu}.|Du jätest gründlich. {b} Ertrag senken das Unkraut {alt} → {neu}.|Du gründest eine Stiftung. {b} Gulden senken den Neid {alt} → {neu}.|Du legst das Handy weg. {b} Freizeit senken den Stress {alt} → {neu}.
+b_REGEL|Du kaufst Ausrüstung für {n} Gold: {t}.|Du baust den Hof aus für {n} Ertrag: {t}.|Du kaufst ein Vorrecht für {n} Gulden: {t}.|Du fasst einen guten Vorsatz für {n} Freizeit: {t}.
+rest_beute|Das übrige Gold ist weg ({n}).|Der übrige Ertrag ist weg ({n}).|Die übrigen Gulden sind weg ({n}).|Die übrige Freizeit ist weg ({n}).
+behalten|Im Gepäck bleiben: {t}.|Auf dem Hof bleiben: {t}. Der Rest war geliehen.|Fest angestellt: {t}. Der Rest war nur für die Reise da.|Verinnerlicht: {t}. Der Rest ist morgen vergessen.
+aufbruch|Neuer Abstieg. Das Dunkel der Tiefe wächst: Dunkelheit {alt} → {neu}.|Eine neue Saison. Neue Samen im Boden: Unkraut {alt} → {neu}.|Neue Abreise. Dein Name ist größer geworden: Neid {alt} → {neu}.|Ein neuer Morgen. Der Alltag geht weiter: Stress {alt} → {neu}.
+ende|Du fällst. Die Fackel erlischt.|Der Boden ist ausgelaugt. Krankheit im ganzen Beet.|Bankrott. Niemand traut dir mehr.|Akku leer. Der Bildschirm wird dunkel.
+TOT_BEUTE|Du nimmst {n} Gold extra mit.|Eine besonders schöne Frucht: Ertrag +{n}.|Der Abschluss bringt {n} Gulden extra.|Schnell erledigt: Freizeit +{n}.
+sieg_flucht|Es ist still. Gold +{n}.|Das Beet ist leer. Ertrag +{n}.|Niemand sitzt mehr am Tisch. Gulden +{n}.|Es ist vorbei. Freizeit +{n}.

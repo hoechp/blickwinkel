@@ -1,0 +1,54 @@
+# Namen der Karten je Welt (von PK am 27.12.2026 bestätigt; Gelb ohne Wehr und Waffen, sondern aus Handel und Vertrag). Transparent zeigt keine Namen, die erste Spalte ist nur zum Nachlesen.
+# „~“ = hier darf getrennt werden, wenn es eng wird
+# Kennung|Wirkung (Rot, Stufe 0)|Rot|Grün|Gelb|Blau      Blau: drei Sätze je Stufe, getrennt durch „ / “: zögernd / klar / souverän. bau.py macht daraus KARTENNAMEN.
+# = Grundausstattung
+S1|Schaden 6|Schwert~hieb|Gießkanne|Lauf~bursche|Fang ich mal an? / Einfach anfangen. / Angefangen ist halb fertig.
+S2|Schild 5|Deckung|Mistgabel|Kassierer|Später vielleicht? / Jetzt nicht. / Nein, jetzt bin ich dran.
+# = Schild als Waffe
+R1|Schild 8|Schild heben|Schubkarre|Lager~verwalter|Hätte ich kurz Ruhe? / Ich brauch kurz Ruhe. / Ich nehm mir jetzt Ruhe.
+R2|Schaden = Schild|Schildstoß|Jauchefass|Bürgin|Ist das wirklich so schlimm? / Mit Abstand betrachtet … / Von hier aus: halb so wild.
+R3|Schild ×2, einmal|Schildwall|Komposter|Teilhaber|Handy leise? / Handy aus, Tür zu. / Heute erreicht mich keiner.
+R4|Schild 5, Schaden 5|Konter|Dünger~streuer|Vermitt~lerin|Erst das, dann … Pause? / Erst das, dann Pause. / Fertig. Und Pause.
+R5|Schild 15, wartet|Stand~halten|Stroh~ballen|Guts~verwalterin|Heute eher nicht … / Heute sag ich Nein. / Nein. Punkt.
+R6|jeder Schild +2|Gehärteter Stahl|Wurmkiste|Buch~prüferin|Muss ich immer Ja sagen? / Ich setze Grenzen. / Bis hierhin, nicht weiter.
+# = Brand
+G1|Brand 5|Fackelwurf|Pflanzholz|Geld~verleiherin|Morgen früh, vielleicht. / Morgen früh um acht. / Jeden Morgen um acht.
+G2|Brand 3 auf alle|Feuerregen|Tropf~schlauch|Geld~wechsler|Das müsste man aufschreiben. / Ich mach mir eine Liste. / Die Liste steht.
+G3|Brand ×2, einmal|Blasebalg|Bewurze~lungs~pulver|Rechen~meister|… und danach noch was? / … und danach gleich weiter. / … und dann läuft’s von allein.
+G4|Schaden 4, Brand wirkt sofort|Funken~schlag|Sichel|Mahn~schreiber|War das so geplant? / Genau wie geplant. / Alles nach Plan.
+G5|Schild 5, Brand 2|Rauch~vorhang|Hand~schaufel|Notar|Ein kleiner Schritt? / Schritt für Schritt. / Schritt für Schritt, in Ruhe.
+G6|Schild = Brand|Feuerwand|Pflanzkorb|Pfand~leiherin|Ich hatte doch einen Plan … / Ich hab ja einen Plan. / Mein Plan trägt mich.
+# = viele Karten
+K1|Schaden 4, kostet nichts|Dolchstich|Sprüh~flasche|Stall~bursche|Vielleicht nur fünf Minuten? / Nur fünf Minuten. / Fünf Minuten, los.
+K2|Schaden 3 je Karte|Klingen~tanz|Handhacke|Ausrufer|Das auch noch? / Und das auch noch. / Und das. Und das. Und das!
+K3|ziehe 2|Griff zum Gürtel|Werkzeug~kiste|Hausdiener|Wie war das noch? / Moment, ich hab’s. / Ich hab da eine Idee.
+K4|Kraft 1, ziehe 1|Kampf~rausch|Strohhut|Köchin|Musik würde helfen … / Lieblingslied an! / Lauter! Das ist mein Lied!
+K5|Schild 3, kostet nichts|Ausweichen|Eimer|Kopistin|Puh. / Kurz durchatmen. / Tief ein, lang aus.
+K6|jede Karte trifft alle|Wirbel~sturm|Rasen~sprenger|Zeremonien~meister|Läuft doch, irgendwie … / Heute läuft’s. / Heute hält mich nichts auf.
+# = ein großer Treffer
+W1|Schaden 15|Wucht~schlag|Regentonne|Advokat|Jetzt aber wirklich? / Jetzt aber richtig. / Jetzt. Und zwar ganz.
+W2|Schaden 27, wartet|Henkers~beil|Pflug|Erster Faktor|Das müsste heute mal weg. / Das kommt heute weg. / Heute Abend ist das weg.
+W3|nächster Treffer ×2|Ausholen|Glasglocke|Einflüs~terer|Gleich … gleich … / Ich nehm Anlauf. / Drei, zwei, eins …
+W4|alle Kraft: Schaden 8 je Kraft|Alles in einen Hieb|Garten~schlauch|Groß~kaufmann|Ich geb mir Mühe. / Ich geb alles. / Alles, was ich hab.
+W5|Schild 5, morgen mehr Kraft|Lauern|Regen~messer|Keller~meister|Vielleicht morgen? / Morgen ist auch ein Tag. / Morgen dann mit Schwung.
+W6|alle Kraft: Schild 7 je Kraft|Einigeln|Frühbeet~kasten|Ver~sicherer|Reicht das für heute? / Heute nur das Nötigste. / Genug ist genug.
+# = Leben als Preis
+L1|Leben −3, Schaden 12|Blutklinge|Tiefpflug|Kund~schafterin|Da muss ich wohl durch. / Da muss ich jetzt durch. / Ich geh da jetzt durch.
+L2|Schaden je verlorenem Leben|Verzweif~lungshieb|Alte Hacke|Bitt~steller|So nicht … / So nicht! / Nicht mit mir!
+L3|Leben −3, Kraft 1, ziehe 1|Aderlass|Stirnlampe|Nacht~schreiber|Nur noch ein bisschen … / Ich bleib länger wach. / Die Nacht gehört mir.
+L4|Schaden 8, bei Tod Leben 4|Seelen~ernte|Erntekorb|Nachlass~verwalter|War’s das? / Erledigt. Haken dran. / Erledigt. Das Nächste, bitte.
+L5|Leben −3, Schild 10|Blutsiegel|Plaggen~haue|Strohmann|Kann ich absagen? / Ich sag alles ab. / Abgesagt. Alles.
+L6|Schaden 8, Leben 6|Lebensraub|Säschürze|Schatz~meisterin|Danach wird’s besser, oder? / Danach geht’s mir besser. / Das tut mir richtig gut.
+# = Dunkelheit als Preis
+T1|Schaden 14, Dunkelheit 1|Schatten~hieb|Motorhacke|Auf~schneider|Schnell noch … / Schnell, schnell! / Zack, fertig!
+T2|Schaden je Dunkelheit|Aus der Finsternis|Jätekralle|Hofnarr|Langsam reicht’s … / Mir reicht’s! / Schluss jetzt!
+T3|Kraft 2, Dunkelheit 1|Ruf der Tiefe|Flutlicht|Alche~mistin|Augen zu? / Augen zu und durch. / Jetzt erst recht nicht müde.
+T4|Schaden 12 auf alle, Dunkelheit 1|Schatten~welle|Laubbläser|Herold|Alles auf einmal? / Alles auf einmal! / Alles. Sofort. Gleichzeitig!
+T5|Schild je Dunkelheit|Mantel der Nacht|Häcksler|Geheim~schreiber|Könnt ihr mal kurz …? / Lasst mich mal alle. / Heute bin nur ich dran.
+T6|Dunkelheit −1, Schild 6|Licht machen|Rechen|Beicht~vater|Kurz mal raus? / Einmal um den Block. / Raus. Luft. Himmel.
+# = für alles
+A1|Schaden 7 auf alle|Rund~umschlag|Gießbrause|Wort~führerin|Überall ein bisschen … / Einmal quer durch. / Einmal alles, bitte.
+A2|3-mal Schaden 3|Dreifach~stich|Pikierstab|Drei Brüder|Eins … zwei … / Eins, zwei, drei. / Eins, zwei, drei, weg.
+A3|jeder Schaden +3|Kriegs~schrei|Schleif~stein|Redelehrer|Ich kann das doch, oder? / Ich kann das. / Ich kann das richtig gut.
+A4|Schaden 20 minus Deck|Gezielter Stich|Taschen~messer|Einzel~gänger|Muss das alles sein? / Nur das hier. / Nur das. Sonst nichts.
+A5|Schaden 9, bei Tod Gold|Kopfgeld|Marktwaage|Maklerin|Fast fertig … / Fertig. Feierabend! / Fertig. Und jetzt frei!

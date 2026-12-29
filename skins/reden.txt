@@ -1,0 +1,107 @@
+# Was gesagt wird, während etwas läuft, und die kurze Meldung, wenn es geschafft ist. Nur Gelb, Grün und Blau: Dort ist nichts ein Kampf (PK, 29.12.2026). Rot zeigt weiter Zahlen.
+# @welt, danach je Zeile: Kennung|solange es läuft|Überschrift der Meldung|Meldung      „ ¦ “ trennt gleichwertige Fassungen, „-“ = sagt nichts, „=“ = die übliche Überschrift der Welt
+#   solange es läuft: Gelb, wenn jemand fordert; Blau, wenn sich etwas meldet; Grün, wenn eine Pflanze zehrt (Pflanzen reden nicht)
+#   HELFER-Arten (SOELDNER, QUELLE): Meldung, wenn sie frei werden. BAU: wenn es fertig gebaut ist. DIEB_WEG: zu lange gewartet
+# Leitplanken: Gelb ist Verhandlung, nie Drohung mit Gewalt. Blau: keine Schuld, kein Lob fürs Durcharbeiten, nichts mit Kindern als Opfern. Kurz: höchstens rund 60 Zeichen.
+
+@gelb
+=|-|Unterschrieben|-
+ANGREIFER|„Die Abgabe ist heute fällig.“ ¦ „Euer Name steht ganz oben auf meiner Liste.“|=|„Für dieses Jahr sind wir quitt.“
+WACHSER|„Meine Leute warten auf ihren Sold.“ ¦ „Es sind schon wieder mehr geworden.“|=|„Der Sold stimmt. Wir ziehen weiter.“
+PANZER|„Das müsste man erst noch prüfen …“ ¦ „Und wenn etwas dazwischenkommt?“|=|„Mir fällt kein Aber mehr ein.“
+GIFTER|„Ist das hier auch verzollt?“ ¦ „Macht bitte noch einen Ballen auf.“|=|„Alles verzollt. Gute Reise!“
+STRESSER|„Wisst Ihr, was man sich erzählt?“ ¦ „Von mir habt Ihr das aber nicht.“|=|„Von mir erfährt es niemand. Fast niemand.“
+KLEIN|„Nur eine Kleinigkeit, bitte.“ ¦ „Ich hätte da auch noch etwas.“|=|„Abgemacht, Handschlag!“
+KLEIN_RUF|„Der Meister schickt mich.“|=|„Dann sage ich dem Meister, es passt.“
+KLEIN_GIFT|„Ohne Torgeld bleibt das Tor zu.“ ¦ „Wer so spät kommt, zahlt doppelt.“|=|„Ihr könnt passieren.“
+TEILER|„Das steht uns zu!“ ¦ „Uns allen, versteht sich.“|=|„Wir sind uns einig. Ausnahmsweise.“
+TEIL|„Und mein Anteil?“|=|„Damit kann ich leben.“
+STACHEL|„Dafür kommt mir aber etwas entgegen.“ ¦ „Gut, dann kostet das andere mehr.“|=|„Ihr feilscht ja besser als ich!“
+UHR|„Ich höre erst einmal nur zu.“ ¦ „Sprecht ruhig weiter. Ich sammle.“|=|„Mehr war nicht herauszuholen. Respekt.“
+HELFER|„Davon würde ich abraten.“|=|„Auch ich rate jetzt dazu.“
+ZAEHER|„Ich habe meine Anweisungen.“ ¦ „Dazu bin ich nicht befugt.“|=|„Jetzt darf ich. Wo unterschreibe ich?“
+ZAEHLER|„Warum schickt Ihr so viele Leute?“ ¦ „Ich zähle mit.“|=|„Dreimal gelesen. Es stimmt alles.“
+BRECHER|„Für diesen Posten fehlt der Beleg.“ ¦ „Das lasse ich so nicht gelten.“|=|„Die Bücher stimmen, auf den Heller.“
+DIEB|-|Verkauft|Zum besten Preis, und keinen Tag zu spät.
+DIEB_WEG|-|Zu lange gewartet|Der Preis ist eingebrochen. Pfeffer hat jetzt jeder.
+RAECHER|„Wir Vettern halten zusammen.“|=|„Die Familie ist einverstanden.“
+B_WACHS|„Mein Heer wird jeden Tag größer.“ ¦ „Zelte kosten Geld.“|=|„Ihr habt mein Wort und mein Siegel.“
+B_RUFER|„Die ganze Zunft steht hinter mir.“|=|„Die Zunft trinkt heute auf Euer Wohl!“
+B_UHR|„Rom hat Zeit.“ ¦ „Wir werden sehen.“|=|„Rom gibt seinen Segen.“
+B_STRESS|„Wir haben ein besseres Angebot gemacht.“ ¦ „Man redet nur noch von uns.“|=|„Auf gute Nachbarschaft.“
+B_SPIEGEL|„Dasselbe verlangen Wir von Euch.“|=|„Wir sind Euch gewogen.“
+GHUL|„Es wäre doch schade, wenn das jemand liest.“|Ausgestanden|„Hier habt Ihr die Briefe. Alle.“
+SOELDNER|-|Auf deiner Seite|„Jetzt kann ich offen reden. Ich helfe Euch.“
+PLAGE|„Euer Haus wackelt, sagt man.“ ¦ „Ich sage ja nur, was alle sagen.“|=|„Ich nehme alles zurück.“
+QUELLE|-|Auf deiner Seite|„Auf Euer Haus lasse ich nichts kommen.“
+WAECHTER|„Da fehlt noch ein Stempel.“ ¦ „Kommt nach dem Feiertag wieder.“|Verliehen|„Mit Brief und Siegel: Es gehört Euch.“
+BAU|-|Beladen|Alle Mann an Bord, das Schiff läuft aus.
+STURM|-|Sicher im Hafen|Die Masten stehen, die Ladung ist trocken.
+
+@gruen
+=|-|Geerntet|-
+ANGREIFER|-|=|Sonnenwarm vom Stock. Die erste isst du gleich.
+WACHSER|-|=|Schon wieder so viele! Die Nachbarn freuen sich.
+PANZER|-|Aufgeblüht|Nach all den Stacheln eine rosa Blüte.
+GIFTER|-|=|Fest und schwer. Die Raupen sind längst Falter.
+STRESSER|-|Davongeflogen|Einmal gepustet, und der Himmel ist voll.
+KLEIN|-|=|Knackig und ein bisschen scharf.
+KLEIN_RUF|-|=|Der ganze Garten riecht nach Tee.
+KLEIN_GIFT|-|=|Die Blüten kommen in den Salat.
+TEILER|-|=|Eine ganze Schüssel voll. Na ja, fast.
+TEIL|-|=|Auch der Kleine trägt schon.
+STACHEL|-|=|Heute gibt es Rhabarberkuchen.
+UHR|-|=|Goldgelb bis in die letzte Reihe.
+HELFER|-|Aufgeblüht|Am Zaun darf sie jetzt klettern, so viel sie will.
+ZAEHER|-|=|Früh am Morgen gestochen, mittags auf dem Teller.
+ZAEHLER|-|Aufgeblüht|Nur geschaut, nicht angefasst. Sie dankt es dir.
+BRECHER|-|=|Die Rispen hängen schwer über dem Wasser.
+DIEB|-|=|Diesmal warst du schneller als die Vögel!
+DIEB_WEG|-|Leer gepickt|Die Vögel waren schneller. Satt sehen sie aus.
+RAECHER|-|Aufgeblüht|Bis übers Dach, und alles voller Bienen.
+B_WACHS|-|=|Vier Leute und eine Schubkarre, dann rollt er.
+B_RUFER|-|=|Endlich im Topf statt überall.
+B_UHR|-|Aufgeblüht|Eine einzige Nacht, und du warst dabei.
+B_STRESS|-|Aufgeblüht|Das halbe Dorf staunt und hält sich die Nase zu.
+B_SPIEGEL|-|Ausgewachsen|Satt und zufrieden. Weit und breit keine Mücke.
+GHUL|-|Fortgescheucht|Er ist über den Zaun. Im Stall ist wieder Ruhe.
+SOELDNER|-|Helfen mit|Die Hühner kommen heraus und scharren los.
+PLAGE|-|Umgezogen|Alle fünf wohnen jetzt hinten in der Scheune.
+QUELLE|-|Gut geworden|Dunkel, warm und krümelig. Das mag der Boden.
+WAECHTER|-|Ausgegraben|Ein letztes Knarzen, dann ist er draußen.
+BAU|-|Ausgewachsen|So groß war noch keiner. Nur der Himmel wird dunkel.
+STURM|-|Überstanden|Es klart auf, und der Kürbis hat keine Delle.
+
+@blau
+=|-|Erledigt|-
+ANGREIFER|Nur zur Erinnerung: Freitag! ¦ Noch zwei Tage.|=|Abgeschickt. War halb so wild.
+WACHSER|Zahlungserinnerung (2) ¦ Es kommen Gebühren dazu.|=|Überwiesen. Der Umschlag kann weg.
+PANZER|Morgen ist auch noch ein Tag. ¦ Es regnet doch bestimmt gleich.|Losgegangen|Die Schuhe sind an. Er kommt sogar mit.
+GIFTER|Eine Tasse geht noch, oder?|=|Ein Glas Wasser tut es auch.
+STRESSER|14 neue Beiträge ¦ Jemand hat etwas gepostet.|Bildschirm aus|Das Handy liegt im Flur, im Bett liegt ein Buch.
+KLEIN|Ach, und das hier auch noch. ¦ Nur ganz kurz!|=|Alles hat seinen Platz, und die Schublade geht zu.
+KLEIN_RUF|Ach, und das hier auch noch.|=|Alles hat seinen Platz, und die Schublade geht zu.
+KLEIN_GIFT|Nur die eine.|Diesmal nicht|Fenster auf, an der Minze gerochen. Ging auch.
+TEILER|Wo liegt eigentlich der Schlüssel?|Aufgeräumt|Nur noch ein Pulli auf dem Stuhl. Der darf da.
+TEIL|Hier liegt auch noch was.|Weggeräumt|Passt alles in einen Korb.
+STACHEL|Und wenn doch? ¦ Hätte ich bloß …|Gut für heute|Aufgeschrieben, Heft zu. Der Rest hat Zeit.
+UHR|Das liegt hier schon länger. ¦ Irgendwann muss es ja sein.|Endlich gemacht|Das Regal steht. Sogar gerade.
+HELFER|Das machen wir doch immer so.|Mal anders gemacht|Äpfel statt Chips. Der Film war genauso gut.
+ZAEHER|Erst mal hinsetzen. ¦ Gleich. Wirklich.|Aufgestanden|Das Bett ist gemacht, der Rest kam von allein.
+ZAEHLER|Termin in 15 Minuten ¦ Zwei Termine zur selben Zeit|Platz gemacht|Zwei Termine abgesagt. Niemand war böse.
+BRECHER|3:42 Uhr. Wach. ¦ 4:10 Uhr. Immer noch wach.|Durchgeschlafen|Erst der Wecker, dann die Vögel.
+DIEB|-|Schön war’s|Genau richtig aufgebrochen, morgen bist du wach.
+DIEB_WEG|-|Spät geworden|Schön war’s trotzdem. Morgen wird es etwas zäher.
+RAECHER|Du wolltest dich doch kümmern.|Wieder gut|Gegossen, und die Blätter stehen schon wieder.
+B_WACHS|Zinsen für diesen Monat|Unter Kontrolle|Abgeheftet, mit Beratung und Plan.
+B_RUFER|Jetzt reißt auch noch die Tüte.|Pech vorbei|Die Tüte hat gehalten, der Schirm blieb zu.
+B_UHR|Da war doch noch was.|Ausgeräumt|Nach Jahren ist der Raum leer. Und im Kopf ist Platz.
+B_STRESS|Kannst du das auch noch übernehmen? ¦ Alles gleichzeitig, bitte.|Hilfe geholt|Du hast gefragt. Jetzt liegt nur noch eins auf dem Tisch.
+B_SPIEGEL|Kannst du das überhaupt? ¦ Die anderen können das besser.|Für heute leise|Du hast dir geglaubt, nicht ihnen.
+GHUL|Haben Sie kurz? ¦ Bis wann schaffen Sie das?|=|„Dann eben am Montag.“ Tür zu, Ruhe.
+SOELDNER|-|Ist dabei|„Komm, den Rest machen wir zusammen.“
+PLAGE|Keine Socken mehr da.|Gefaltet|Sogar die Socken haben Partner.
+QUELLE|-|Freigeräumt|Einmal lang machen, bitte.
+WAECHTER|Irgendwo dahinter steht das Fahrrad. ¦ Da war doch noch ein Karton.|Leer geräumt|Das Fahrrad stand ganz hinten.
+BAU|-|Steht fest|Alles gebucht. Nur noch eine Woche bis dahin.
+STURM|Könnten Sie noch schnell …? ¦ Vor dem Urlaub müsste das noch raus.|Urlaub!|Die Abwesenheitsnotiz ist an. Der Koffer auch.

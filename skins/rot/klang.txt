@@ -1,0 +1,66 @@
+# Blickwinkel · rot
+~keller|-12.9|!heim
+~pech|-13.9|licht*!ende
+~glut|0.5|heim
+♪abstieg|-4.9|!ende|0
+~eisenbogen|-7.9|kampf boss
+~waechter|-8.9|boss kampf*stress weg*tief*stress
+karte|blatt_1 blatt_2 blatt_3 blatt_4|-10.9|0|3|4|1
+karte:angriff|ausfall_1 ausfall_2 ausfall_3 ausfall_4|-11.9|0|3|4|1
+ziehen|hand_1 hand_2 hand_3|-12.9|0|3|4|1
+ziehen:nach|griff_1 griff_2 griff_3|-13.9|0|3|4|1
+behalten|griff_1 griff_2 griff_3|-13.9|0|3|4|1
+treffer|hieb_kurz_1 hieb_kurz_2 hieb_kurz_3 hieb_kurz_4|-7.9|0|3|4|1
+treffer:schwer|durchbruch_1 durchbruch_2 durchbruch_3|-6.9|0|3|4|1
+prallt|kante_1 kante_2 kante_3|-11.9|0|3|4|1
+gegner:schutz|kante_1 kante_2 kante_3|-11.9|0|3|4|1
+schutz|wall_1 wall_2 wall_3|-9.9|0|3|4|1
+abwehr|schild_1 schild_2 schild_3|-8.9|0|3|4|1
+wunde|blut_1 blut_2 blut_3 blut_4|-7.9|0|3|4|1
+wunde:schwer|sturz_1 sturz_2 sturz_3|-6.9|0|3|4|1
+gift|feuerstoss_1 feuerstoss_2 feuerstoss_3|-10.9|0|3|4|1
+zehrt|lodern_1 lodern_2 lodern_3|-14.9|0|3|4|1
+gift:du|giftig_1 giftig_2 giftig_3|-10.9|0|3|4|1
+heil|trank_1 trank_2 trank_3|-10.9|0|3|4|1
+rast|trank_1 trank_2 trank_3|-10.9|0|3|4|1
+besiegt|fall_1 fall_2 fall_3|-11.9|0|3|4|1
+besiegt:boss|koloss_1 koloss_2|-7.9|0|3|4|1
+sieg|scheide_1 scheide_2 scheide_3|-11.9|0|3|4|1
+flucht|fliehen_1 fliehen_2 fliehen_3|-11.9|0|3|4|1
+wut|zorn_1 zorn_2|-11.9|0|3|4|1
+ruf|herbei_1 herbei_2|-12.9|0|3|4|1
+klau|beutel_1 beutel_2|-11.9|0|3|4|1
+bricht|splitter_1 splitter_2|-9.9|0|3|4|1
+stress|dunkel_1 dunkel_2 dunkel_3|-12.9|0|3|4|1
+weg|stufe_1 stufe_2 stufe_3 stufe_4|-8.9|0|3|4|1
+weg:kampf|stufe_1 stufe_2 stufe_3 stufe_4|-8.9|0|3|4|1
+weg:tausch|handel_1 handel_2 handel_3|-9.9|0|3|4|1
+weg:boss|pforte_1 pforte_2|-7.9|0|3|4|1
+umkehr|wenden_1 wenden_2 wenden_3|-9.9|0|3|4|1
+heim|lager_1 lager_2 lager_3|-8.9|0|3|4|1
+lohn|gold_1 gold_2 gold_3|-12.9|0|3|4|1
+tausch|gold_1 gold_2 gold_3|-12.9|0|3|4|1
+lohn:karte|fund_1 fund_2 fund_3|-11.9|0|3|4|1
+verbessern|amboss_1 amboss_2 amboss_3|-9.9|0|3|4|1
+regel|amboss_1 amboss_2 amboss_3|-9.9|0|3|4|1
+entsorgen|asche_1 asche_2 asche_3|-11.9|0|3|4|1
+kopie|paar_1 paar_2 paar_3|-11.9|0|3|4|1
+abbau|licht_1 licht_2 licht_3|-9.9|0|3|4|1
+aufbruch|licht_1 licht_2 licht_3|-9.9|0|3|4|1
+ende|finster|-7.9|0|0|0|1
+@herz_1 herz_2 herz_3|-13.9|gefahr|2250-4600
+@schacht_1 schacht_2 schacht_3|-16.9|weg kampf|23700-58000
+lohn:nichts|weiter_1 weiter_2 weiter_3|-16.9|0|3|4|1
+dazu|ziel_dazu_1 ziel_dazu_2 ziel_dazu_3|-10.9|0|2|2|1
+helfer|ziel_helfer_1 ziel_helfer_2|-9.9|0|2|2|1
+hilft|ziel_hilft_1 ziel_hilft_2 ziel_hilft_3 ziel_hilft_4|-16.9|0|1|1|1
+bau|ziel_bau_1 ziel_bau_2 ziel_bau_3 ziel_bau_4|-10.9|0|2|2|1
+sturm|ziel_sturm|-2|0|0|0|1
+wert|wert_1|-12.9|0|0|0|1
+wert:1|wert_1|-12.9|0|0|0|1
+wert:2|wert_2|-12.42|0|0|0|1
+wert:3|wert_3|-11.94|0|0|0|1
+wert:4|wert_4|-11.46|0|0|0|1
+kippt|ziel_kippt|-11.9|0|2|2|1
+vorhaben|ziel_vorhaben_1 ziel_vorhaben_2|-10.9|0|1|2|1
+gewonnen|ziel_gewonnen|-1.6|0|0|0|1

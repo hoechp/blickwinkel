@@ -1,0 +1,12 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{margin:0;min-height:calc(100vh/var(--gross,1))}
+#rahmen{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:5px 10px;background:#fff;border-bottom:1px solid #000;font:13px/1.2 ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#000}
+#rahmen .farbe{width:24px;height:24px;border:1px solid #888;padding:0;background:#fff;cursor:pointer}
+#rahmen .farbe[aria-pressed=true]{outline:2px solid #000;outline-offset:1px}
+#rahmen .farbe:disabled{cursor:default;opacity:.35}
+#rahmen .farbe:focus-visible{outline:3px solid #06c}
+#rahmen .rest{margin-left:auto}
+.karo{background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/12px 12px!important}
+#rahmen .rest{font-size:11px;text-align:right}
+#rahmen .neu{font:inherit;padding:5px 7px;border:1px solid #000;background:#ff0;color:#000;cursor:pointer}

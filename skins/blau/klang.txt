@@ -1,0 +1,79 @@
+# Blickwinkel · blau
+~innenhof|-16.7|!ende
+~nacht|-17.7|ende heim
+~verkehr|-15.7|weg*tief kampf*stress boss*stress
+♪stunden|-1.7|!ende|0
+~gedanke|-9.7|kampf heim
+~pause|-7.7|boss gefahr
+karte|antwort_1 antwort_2 antwort_3 antwort_4 antwort_5|-7.7|0|3|4|1
+karte:angriff|antwort_1 antwort_2 antwort_3 antwort_4 antwort_5|-7.7|0|3|4|1
+ziehen|blick_1 blick_2 blick_3|-14.7|0|3|4|1
+ziehen:nach|merken_1 merken_2 merken_3|-10.7|0|3|4|1
+behalten|merken_1 merken_2 merken_3|-10.7|0|3|4|1
+treffer|schritt_1 schritt_2 schritt_3 schritt_4|-7.7|0|3|4|1
+treffer:schwer|ruck_1 ruck_2 ruck_3|-6.7|0|3|4|1
+prallt|zurueck_1 zurueck_2 zurueck_3|-10.7|0|3|4|1
+gegner:schutz|zurueck_1 zurueck_2 zurueck_3|-10.7|0|3|4|1
+schutz|abstand_1 abstand_2 abstand_3|-8.7|0|3|4|1
+abwehr|liegen_1 liegen_2 liegen_3|-9.7|0|3|4|1
+wunde|verbrauch_1 verbrauch_2 verbrauch_3 verbrauch_4|-7.7|0|3|4|1
+wunde:schwer|muede_1 muede_2 muede_3|-6.7|0|3|4|1
+gift|plan_1 plan_2 plan_3|-8.7|0|3|4|1
+zehrt|liste_1 liste_2 liste_3|-10.7|0|3|4|1
+gift:du|lenkt_1 lenkt_2 lenkt_3|-10.7|0|3|4|1
+stress|lenkt_1 lenkt_2 lenkt_3|-10.7|0|3|4|1
+heil|kraft_1 kraft_2 kraft_3|-10.7|0|3|4|1
+besiegt|haken_1 haken_2 haken_3|-9.7|0|3|4|1
+besiegt:boss|ruhe_1 ruhe_2|-9.7|0|1|4|1
+sieg|fertig_1 fertig_2 fertig_3|-9.7|95|0|2|1
+flucht|weglegen_1 weglegen_2 weglegen_3|-10.7|0|3|4|1
+entsorgen|weglegen_1 weglegen_2 weglegen_3|-10.7|0|3|4|1
+wut|nochmal_1 nochmal_2 nochmal_3|-10.7|0|3|4|1
+bricht|nochmal_1 nochmal_2 nochmal_3|-10.7|0|3|4|1
+ruf|zwei_1 zwei_2 zwei_3|-10.7|0|3|4|1
+klau|zeit_1 zeit_2 zeit_3|-11.7|0|3|4|1
+weg|nah_1 nah_2 nah_3 nah_4|-8.7|0|3|4|1
+weg:kampf|nah_1 nah_2 nah_3 nah_4|-8.7|0|3|4|1
+weg:tausch|auswahl_1 auswahl_2 auswahl_3|-8.7|0|3|4|1
+tausch|auswahl_1 auswahl_2 auswahl_3|-8.7|0|3|4|1
+weg:boss|zeitnehmen_1 zeitnehmen_2|-9.7|0|3|4|1
+umkehr|schluss_1 schluss_2 schluss_3|-8.7|0|3|4|1
+heim|fenster_1 fenster_2 fenster_3|-9.7|0|0|4|1
+lohn|idee_1 idee_2 idee_3|-8.7|0|3|4|1
+lohn:karte|idee_1 idee_2 idee_3|-8.7|0|3|4|1
+lohn:nichts|weiter_1 weiter_2 weiter_3|-13.7|0|3|4|1
+verbessern|einstellen_1 einstellen_2 einstellen_3|-8.7|0|3|4|1
+regel|einstellen_1 einstellen_2 einstellen_3|-8.7|0|3|4|1
+kopie|kopie_1 kopie_2 kopie_3|-9.7|0|3|4|1
+rast|decke_1 decke_2 decke_3|-9.7|0|3|4|1
+abbau|ablegen_1 ablegen_2 ablegen_3|-8.7|0|3|4|1
+aufbruch|wecker_1 wecker_2 wecker_3|-9.7|0|1|4|1
+ende|lichtaus|-8.7|0|0|0|1
+@kissen_1 kissen_2|-19.7|heim|26700-62000
+# Orte: Schleife, solange man da ist, und ein Geräusch beim Ankommen; spät in der Nacht klappert in der Küche kein Löffel mehr
+~kueche|-16|kueche
+~schiene|-6|bahn
+~buero|-16|buero
+~laden|-14|laden
+~sofa|-16|sofa
+~bett|-21|bett
+ort:kueche|loeffel|-10
+ort:buero|schreiben|-9
+ort:laden|tuete|-10
+ort:sofa|polster|-13
+ort:sofaspaet|polster|-13
+ort:bett|bettdecke|-14
+ort:bettspaet|bettdecke|-14
+dazu|ziel_dazu_1 ziel_dazu_2 ziel_dazu_3|-9.7|0|2|2|1
+helfer|ziel_helfer_1 ziel_helfer_2|-10.7|0|0|2|1
+hilft|ziel_hilft_1 ziel_hilft_2 ziel_hilft_3 ziel_hilft_4|-14.7|0|2|1|1
+bau|ziel_bau_1 ziel_bau_2 ziel_bau_3 ziel_bau_4|-9.7|0|2|2|1
+sturm|ziel_sturm|-3|0|0|0|1
+wert|wert_1|-11.7|0|0|0|1
+wert:1|wert_1|-11.7|0|0|0|1
+wert:2|wert_2|-11.22|0|0|0|1
+wert:3|wert_3|-10.74|0|0|0|1
+wert:4|wert_4|-10.26|0|0|0|1
+kippt|ziel_kippt|-10.7|0|2|2|1
+vorhaben|ziel_vorhaben_1 ziel_vorhaben_2|-9.7|0|0|2|1
+gewonnen|ziel_gewonnen|-1.6|0|0|0|1

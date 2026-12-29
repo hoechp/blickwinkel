@@ -1,0 +1,7 @@
+Deine Klangbilder für Verlies und Farm liegen vor. Jetzt sollen die zwei anderen Welten von „Blickwinkel“ klingen: Gelb, ein Handelshaus um 1500, und Blau, ein ganz normaler Tag heute mit Handy, Müdigkeit und kleinen Erfolgen.
+
+Lies in <Werkstatt> noch einmal LIES-MICH.md und sieh dir beide Welten in quellen\bau\deckbau.html an. Gelb ist ruhig, reich an Einzelheiten und fast unbewegt, wie ein altes Gemälde, in dem man die Stube hört. Blau ist nah und ehrlich, nie bedrohlich, nie albern; ein leerer Akku heißt dort nur: Für heute ist Schluss.
+
+Du entscheidest, womit und wie. Jede Welt soll sofort erkennbar sein, wenn man die Augen schließt, und nichts mit den beiden ersten gemeinsam haben. Man soll sie stundenlang hören können, ohne dass etwas nervt. Hör dir alles selbst an und verwirf, was dir nicht gefällt.
+
+Ergebnis wie beim letzten Mal in klang2\kontor und klang2\alltag: je eine fertige Szene von etwa einer Minute, dazu die Einzelklänge und Schleifen getrennt. Stand in klang2\stand.md.

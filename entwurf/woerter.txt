@@ -1,0 +1,197 @@
+# Zeile: Schlüssel im Kern (leer = kein eigener) | Richtung | Kern | Rot | Grün | Gelb | Blau      Zusatz nach ~
+## Worum es geht ~ Das Grundbild jeder Welt. Alles Weitere muss dazu passen.
+||Wer bist du?|Abenteurer~steigt mit einer Fackel hinab|Bauer oder Bäuerin~mit kleinem Hof|Handelsherr~wie die Fugger|Du selbst~ein ganz normaler Tag, Ich-Perspektive
+||Kampf|Kampf~auf Leben und Tod|Beet~Pflanzen zur Reife bringen|Verhandlung~am Tisch|Problem angehen~am Bildschirm
+||normaler Gegner|Unhold|Pflanze~sie ist hungrig, nicht böse|Gesandter~spricht für seinen Herrn|Problem~nie ein Mensch
+||Boss|Wächter~bewacht das Tor zur nächsten Ebene, eigene Halle|Riesengewächs~nimmt das ganze Beet ein, Prachtstück der Saison|Fürst~kommt selbst statt eines Gesandten, du musst zu ihm|Lebensthema~kein Vorfall, sondern etwas, das schon lange da ist; auf allen Geräten zugleich
+||schwach, mittel, stark|Gesindel, Krieger, Bestien~nicht nach einzelnen Gegnern benannt|kleines, volles, großes Beet~mehr Platzbedarf|kleines, gutes, großes Geschäft~höherer Einsatz|Kleinigkeit, Ärgernis, Sorge~belegt mehr vom Bildschirm
+||Gegner besiegt|tot|reif~bleibt stehen bis zur Ernte|unterschreibt|geschafft~für heute
+||Dein Ende|gefallen~die Fackel erlischt|Krankheit im ganzen Beet~der Boden war ausgelaugt|bankrott~niemand traut dir mehr|Akku leer~Bildschirm aus, lange Pause; nie Tod
+## Werte: auf dich und auf den Gegner ~ Derselbe Kernbegriff darf je nach Richtung anders heißen, denn keine einzige Karte verbindet zum Beispiel Gift auf dir mit Gift auf dem Gegner.
+|du|Leben|Leben|Boden~wie viel Kraft noch in ihm steckt|Kredit~wie viel man dir zutraut|Akku
+|gegner|Leben|Leben|fehlt bis zur Reife|Spielraum~bei null muss er unterschreiben|Rest~was vom Problem übrig ist
+SCH|hin|Schaden|Schaden~Hieb|Wachstum|Druck|Tatkraft~statt „Schritt“
+ANG|her|Schaden|Schaden~Biss, Schlag|zehrt~zieht Kraft aus dem Boden|fordert~geht auf deinen Kredit|zieht~kostet Akku
+RUE|du|Rüstung|Schild~hält man nur kurz oben|Dünger~wird zuerst verbraucht, Rest wird ausgewaschen|Deckung~Bürgschaft, gilt nur für diese Runde|Abstand~hält etwas von dir weg, aber nicht ewig
+RUE_G|gegner|Rüstung|Abwehr|Trockenheit~schluckt das erste Wachstum|Vorbehalt~muss erst ausgeräumt werden|Ausrede~kommt vor dem eigentlichen Problem
+GIFT|gegner|Gift|Brand~brennt weiter, geht an der Abwehr vorbei|Wurzeln~wächst täglich von selbst, auch bei Trockenheit|Zins~läuft immer weiter, trotz Vorbehalt|Plan~jeden Tag ein bisschen, trotz Ausrede
+GIFT_D|du|Gift|Gift~Biss der Spinne, geht am Schild vorbei|Schädlinge~fressen täglich, Dünger hilft nicht|Abgabe~jemand verdient laufend an dir|Laster~zieht ständig, trotz Abstand
+LEB|du|heilen|Leben kommt zurück|Boden erholt sich|Kredit steigt|Akku lädt
+HEIL|gegner|heilen|Wunden schließen sich|umschlingt alles~wirft das Wachstum zurück|gewinnt Spielraum|wird wieder größer
+STRESS|du|Stress|Dunkelheit~im Dunkeln ist jeder Gegner stärker|Unkraut~nimmt Licht, alle Pflanzen brauchen mehr|Neid~jeder verhandelt härter|Stress~jedes Problem wirkt größer
+STRESS_AB|du|Stress sinkt|Fackel anfachen|Unkraut zupfen|Neid besänftigen|durchatmen
+|du|Grundstress~sinkt nie|Dunkel der Tiefe~keine Fackel vertreibt es|Samen im Boden~lassen sich nicht jäten|dein Name~den wirst du nicht mehr los|Alltag~geht nie ganz weg
+STAERKE|du|Schaden steigt im Kampf|Kampfrausch|gutes Wetter|Rückenwind~die Stimmung kippt für dich|in Fahrt
+WUT|gegner|Schaden steigt im Kampf|Raserei|wird hungriger|wird dreister|wird dringender
+FESTER|du|mehr Rüstung je Karte|sicherer Stand|guter Kompost|starke Bürgen|Gelassenheit
+ENE|du|Energie|Kraft~drei Hiebe, dann außer Atem|Sonne~drei Stunden Licht am Tag|Siegel~ohne dein Siegel handelt niemand|Fokus~für drei Dinge reicht der Kopf
+|du|Beute|Gold|Ertrag|Gulden|Freizeit~erledigt heißt: Zeit für dich
+BEUTE|her|nimmt Beute|stiehlt Gold|Vögel holen Ertrag|unterschlägt Gulden|frisst Freizeit
+## Karten ~ Echte Karten nur in Rot. Das Wort muss auch zu „verbessern“ und „entsorgen“ passen, daran scheiterten Urkunde und Kompost.
+|du|Karte|Karte~Hieb, Kniff, Zauber|Werkzeug~Gießkanne, Handschuh, Schere|Person in deinem Dienst~Schreiber, Bote, Notar; sichtbar als Dienstbrief mit Siegel|Antwort~kurze Sätze wie „Nicht heute.“
+|du|Karte spielen|ausspielen|benutzen|beauftragen|antworten
+|du|Deck|Deck|Schuppen|Haus~alle deine Leute|Repertoire~alles, was du drauf hast
+|du|Hand|Hand|Gürtel~was du heute dabeihast|im Raum~wer gerade da ist|Vorschläge~was dir gerade einfällt
+ZIEH|du|ziehen|ziehen|aus dem Schuppen holen|rufen lassen|fällt dir ein
+|du|Ziehstapel, Ablage|Stapel, Ablage|im Schuppen, benutzt|im Haus, unterwegs|noch offen, schon gesagt
+|du|Ablage neu mischen|mischen|Werkzeug putzen|alle kehren zurück|von vorn überlegen
+|du|Standardkarte|einfacher Hieb, alter Schild|einfaches Werkzeug~steht immer auf dem Hof|Gehilfe~wird zu jeder Reise neu angeheuert|Standardantwort~schlägt das Handy von selbst vor
+|du|neue Karte|gefunden|Werkzeug bekommen|jemand tritt in deinen Dienst|neue Antwort gelernt
+|du|Stufe 0, 1, 2|roh, scharf, meisterlich|Eisen, Kupfer, Gold|Lehrling, Geselle, Meister|zögernd, klar, souverän
+UPGRADE|du|verbessern|schärfen|aufrüsten|befördern|besser formulieren
+KOPIE|du|verdoppeln|abschreiben|zweites Stück kaufen|einen Zweiten anstellen|als Vorlage kopieren
+ENTSORGEN|du|entsorgen|ins Feuer werfen|weggeben|entlassen|abgewöhnen
+|du|bis zu 3 behalten|im Gepäck lassen|auf dem Hof behalten~der Rest war geliehen|fest anstellen~der Rest war nur für die Reise da|verinnerlichen~der Rest ist morgen vergessen
+|du|3 Karten zur Wahl am Anfang|erste Ausrüstung|Geschenk der Nachbarn|erste Bewerber|was du schon kannst
+einmal|du|1-mal je Kampf|nur ein Versuch|einmal je Beet|reist danach ab|sagt man nur einmal
+bleibt|du|bleibt auf der Hand|bereitgehalten|bleibt am Gürtel|wartet im Raum|liegt dir auf der Zunge
+|du|kostet Energie|kostet Kraft|braucht Sonne|braucht Siegel|braucht Fokus
+|du|kostet alle Energie (X)|mit letzter Kraft|den ganzen Tag lang|alle Siegel auf einmal|volle Konzentration
+|du|kostet Leben|Blutzoll|laugt den Boden aus|auf deinen guten Namen|geht an die Reserve
+|du|kostet Stress|dunkle Kunst~frisst Licht|Schnelldünger~auch das Unkraut freut sich|dreister Handel~weckt Neid|unter Hochdruck
+## Runde und Kampf ~ Was im Kampf passiert, ohne dass eine Karte daran schuld ist.
+||Runde|Runde~„Schlagabtausch“ war auf den Karten zu lang|Tag|Sitzung|Moment~statt „Stunde“
+||Runde beenden|abwarten|Feierabend|vertagen|weiter
+|gegner|Absicht|holt aus|braucht morgen|seine Forderung liegt auf dem Tisch|kündigt sich an
+|du|Rüstung verfällt|Schild sinkt|Regen wäscht Dünger aus|Bürgschaft läuft ab|Abstand lässt nach
+|hin|ein Ziel, alle|einer, alle im Raum|eine Pflanze, ganzes Beet|einer, alle am Tisch|eins, alles zugleich
+|gegner|nach 6 Runden werden alle stärker|sie geraten in Raserei|sie schießen ins Kraut|sie verlieren die Geduld|es wird dringend
+## Reise und Heimkehr ~ Der Rückweg bringt im Kern genau das, was du auf dem Hinweg nicht gewählt hast.
+||Aufbruch|Abstieg|Saison beginnt|Abreise|Morgen~Wecker
+||Reise|Expedition|Saison|Geschäftsreise|Tag
+||Tiefe|Ebene~immer weiter unten|Reihe~immer weiter vom Haus|Station~immer weiter von daheim|Tageszeit~in Listen morgens bis nachts, oben „heute 5“
+||Wahl des Weges|Gabelung|welches Saatgut?|welches Geschäft im Buch?|was zuerst?
+||Lohn nach dem Kampf|Fund|Dank der Nachbarn|Abschluss|etwas gelernt
+||Tausch|Schrein~er gibt und nimmt|fahrender Händler|Audienz~bei einem Mächtigen|Abmachung mit dir selbst
+||umkehren|hinauf ans Licht|zurück zum Hof|heimreisen|Schluss für heute
+||Rückweg|Aufstieg~was du umgangen hast, steht jetzt im Weg|Heimweg~was du liegen ließest, braucht dich doch noch|Rückreise~wen du abgewiesen hast, der wartet an der Straße|Rest des Tages~was du weggewischt hast, meldet sich wieder
+||Heimkehr|am Lagerfeuer~endlich Licht|Ernte~über die reifen Früchte wischen|zu Hause~man sieht, was dazukam|Bildschirm aus~die Kamera dreht sich zu dir
+||Basis|Lager am Eingang|Farmhaus|dein Haus|dein Zuhause~ohne Ort, nur du
+LEBEN|du|Basis: Leben heilen|rasten|Boden ruhen lassen|Bücher ordnen~stellt Vertrauen her|schlafen
+STRESS_B|du|Basis: Stress abbauen|neue Fackeln machen|gründlich jäten|Stiftung~wie die Fuggerei|Handy weglegen
+|du|Basis: Dauerregel kaufen|Ausrüstung|Hof ausbauen|Vorrecht kaufen|guter Vorsatz
+|du|Dauerregel zurücklegen|beiseitelegen|vormerken|Option sichern|„mach ich noch“
+||größter Schaden|bester Hieb|größter Wachstumsschub|bestes Geschäft~der Münzhaufen|bester Moment
+## Woher Stress kommt ~ Prüfstein für das Stress-Wort: Es muss zu jeder Quelle passen.
+|du|starke Karten|dunkle Kunst|Schnelldünger|dreister Handel|unter Hochdruck
+|her|Gegner macht Stress|schlägt nach der Fackel|streut Samen|streut Gerüchte|lenkt dich ab
+|du|schwerer Kampf|tiefe Halle|großes Beet lässt anderes verwildern|großes Geschäft fällt auf|große Sache liegt dir im Magen
+|du|viel Leben verloren|Wer blutet, lässt die Fackel sinken|Auf müdem Boden wächst Unkraut|Wer nachgibt, von dem wollen alle etwas|Erschöpft wirkt alles schwerer
+|du|ohne Verlust gesiegt: Stress −1|die Fackel brennt ruhig|sauberes Beet|sauberer Abschluss|Erleichterung
+|du|jeder neue Aufbruch|es geht tiefer|mehr Samen im Boden|dein Name wird größer|der Alltag geht weiter
+## Kartenwirkungen im Wortlaut ~ Alle Wirkungen, so wie sie auf den Karten stünden. Zahlen sind Beispiele auf Stufe 0.
+SCH|hin|Schaden 6|Schaden 6|Wachstum 6|Druck 6|Tatkraft 6
+SCH_M|hin|Schaden 3, 3-mal|Schaden 3, 3-mal|Wachstum 3, 3-mal|Druck 3, 3-mal|Tatkraft 3, 3-mal
+SCHA|hin|Schaden 7 an alle|Schaden 7 an alle|Wachstum 7 im ganzen Beet|Druck 7 auf alle|Tatkraft 7 für alles
+SCH_RUE|hin|Schaden = deine Rüstung|Schaden = dein Schild~Schildstoß|Wachstum = dein Dünger|Druck = deine Deckung~gut gesichert verhandelt man hart|Tatkraft = dein Abstand
+SCH_KART|hin|Schaden 3 je Karte dieser Runde|Schaden 3 je Karte dieser Runde|Wachstum 3 je Werkzeug heute|Druck 3 je Beauftragtem dieser Sitzung|Tatkraft 3 je Antwort in diesem Moment
+SCH_FEHL|hin|Schaden = 50 % fehlendes Leben|Schaden = 50 % fehlendes Leben~letztes Aufbäumen|Wachstum = 50 % fehlender Boden~Notblüte, die gibt es wirklich|Druck = 50 % fehlender Kredit~wer viel schuldet, den lässt keiner fallen|Tatkraft = 50 % fehlender Akku~„Jetzt reicht's“
+SCH_STR|hin|Schaden = 45 % Stress|Schaden = 45 % Dunkelheit~aus dem Schatten|Wachstum = 45 % Unkraut~Jauche|Druck = 45 % Neid~man fürchtet dich|Tatkraft = 45 % Stress~kurz vor knapp
+SCH_ENE|hin|Schaden 8 je Energie|Schaden 8 je Kraft|Wachstum 8 je Sonne|Druck 8 je Siegel|Tatkraft 8 je Fokus
+SCH_DECK|hin|Schaden 20 minus Karten im Deck|Schaden 20 minus Karten im Deck|Wachstum 20 minus Werkzeuge im Schuppen|Druck 20 minus Leute im Haus|Tatkraft 20 minus Antworten im Repertoire
+RUE|du|Rüstung +5|Schild +5|Dünger +5|Deckung +5|Abstand +5
+RUE_ENE|du|Rüstung +7 je Energie|Schild +7 je Kraft|Dünger +7 je Sonne|Deckung +7 je Siegel|Abstand +7 je Fokus
+RUE_STR|du|Rüstung + 40 % Stress|Schild + 40 % Dunkelheit~schwer zu sehen|Dünger + 40 % Unkraut~kompostiert|Deckung + 40 % Neid~du sicherst dich ab|Abstand + 40 % Stress~je schlimmer, desto größer der Bogen darum
+RUE_GIFT|du|Rüstung + Gift auf dem Ziel|Schild + Brand auf dem Ziel~der Rauch verdeckt dich|Dünger + Wurzeln der Pflanze~Wurzeln halten den Boden|Deckung + Zins des Gesandten~Forderungen sind Sicherheiten|Abstand + Plan beim Problem~wer weiß, wie es geht, bleibt gelassen
+RUE_MAL|du|deine Rüstung ×2|dein Schild ×2|dein Dünger ×2|deine Deckung ×2|dein Abstand ×2
+FESTER|du|dieser Kampf: jede Rüstungskarte +2|jeder Schild +2|jeder Dünger +2|jede Deckung +2|jeder Abstand +2
+GIFT|hin|Gift +5|Brand +5|Wurzeln +5|Zins +5|Plan +5
+GIFTA|hin|Gift +3 auf alle|Brand +3 auf alle|Wurzeln +3 im ganzen Beet|Zins +3 für alle|Plan +3 für alles
+GIFT_MAL|hin|Gift auf dem Ziel ×2|Brand ×2~Öl ins Feuer|Wurzeln ×2|Zins ×2~Zinseszins|Plan ×2
+GIFT_JETZT|hin|alles Gift wirkt 1-mal sofort|Brand lodert 1-mal auf|Wurzeln treiben 1-mal sofort|Zins wird 1-mal sofort fällig|Plan greift 1-mal sofort
+ZIEH|du|ziehe 2|ziehe 2|hole 2 Werkzeuge|lass 2 Leute rufen|dir fallen 2 Antworten ein
+ENE|du|Energie +1|Kraft +1|Sonne +1|Siegel +1|Fokus +1
+ENE_N|du|nächste Runde Energie +1|nächste Runde Kraft +1|morgen Sonne +1|nächste Sitzung Siegel +1|gleich Fokus +1
+LEB|du|Leben +6|Leben +6|Boden +6|Kredit +6|Akku +6
+STRESS_AB|du|Stress −1|Dunkelheit −1|Unkraut −1|Neid −1|Stress −1
+DOPP|du|nächster Schaden ×2|nächster Schaden ×2~ausholen|nächstes Wachstum ×2~Boden lockern|nächster Druck ×2~gut vorbereitet|nächste Tatkraft ×2~Anlauf nehmen
+STAERKE|du|dieser Kampf: jeder Schaden +3|jeder Schaden +3|jedes Wachstum +3|jeder Druck +3|jede Tatkraft +3
+JEDE|hin|dieser Kampf: jede weitere Karte macht Schaden 2 an alle|jede weitere Karte: Schaden 2 an alle|jedes weitere Werkzeug: Wachstum 2 im ganzen Beet|jeder weitere Beauftragte: Druck 2 auf alle|jede weitere Antwort: Tatkraft 2 für alles
+TOT_LEB|du|besiegt sie das Ziel: Leben +4|stirbt er: Leben +4|wird sie reif: Boden +4|unterschreibt er: Kredit +4|ist es geschafft: Akku +4
+TOT_BEUTE|du|besiegt sie das Ziel: Beute +3|stirbt er: Gold +3|wird sie reif: Ertrag +3|unterschreibt er: Gulden +3|ist es geschafft: Freizeit +3
+## Bauarten ~ Um welche Idee sich ein Deck dreht.
+B-|du|Standard|Grundausrüstung|Hofwerkzeug|Gehilfen|Standardantworten
+BR|du|Rüstung|Schildträger|Düngemeister|Absicherung|auf Abstand
+BG|du|Gift|Brandstifter|tiefe Wurzeln|Zinsgeschäft|gute Pläne
+BK|du|viele Karten|Wirbel|fleißige Hände|volles Haus|Schlag auf Schlag
+BW|du|großer Treffer|der eine Hieb|der große Schub|das eine große Geschäft|der große Ruck
+BL|du|Leben als Preis|Blutzoll|Raubbau|auf Kredit leben|auf Reserve
+BS|du|Stress als Preis|dunkle Künste|Schnelldünger|dreister Handel|unter Hochdruck
+BA|du|allgemein|Handwerk des Kämpfers|Allerlei|Vielseitige|gesunder Menschenverstand
+## Dauerregeln der Basis ~ Links die Wirkung, rechts das, was man in der Welt dafür kauft.
+RUE_BLEIBT|du|Rüstung verfällt nicht|Turmschild|Beeteinfassung~nichts wird ausgewaschen|Dauerbürgschaft|Innere Gelassenheit
+RUE_TRIFFT|hin|übrige Rüstung trifft alle|Stachelschild|Langzeitdünger~wirkt über Nacht nach|Pfändungsrecht|Distanz
+RUE_STRESS|du|Kampfbeginn: Rüstung + Stress|Schattenmantel|Bodendecker|Leibwache|„Erst mal raus hier“
+GIFT_ZWEI|hin|Gift auf Gegnern wirkt 2-mal|Heißes Öl|Regenwürmer|Halbjährlicher Zins|Morgens und abends
+GIFT_ERBE|hin|besiegter Gegner vererbt sein Gift|Funkenflug|Wurzelgeflecht|Schuldübernahme|Was hier half, hilft auch dort
+GIFT_START|hin|Kampfbeginn: Gift 3 auf alle|Brandpfeile|Vorgekeimtes Saatgut|Grundzins|Fester Tagesablauf
+GIFT_LAEHMT|gegner|Gift schwächt Angriffe|Feuerscheu|Tiefe Wurzeln|Stille Schuldner|Geübt
+KETTE|du|jede 3. Karte: Energie +1, ziehe 1|Rhythmus|Arbeitskette|Eingespieltes Haus|Im Fluss
+KETTE_SCH|hin|Schaden +2 je schon gespielter Karte|Klingenwirbel|Hand in Hand|Vereinte Stimmen|Schwung mitnehmen
+KARTE_PLUS|du|je Runde 1 Karte mehr|Köcher|Größerer Gürtel|Größerer Saal|Mehr Ideen
+ENERGIE_PLUS|du|je Runde 1 Energie mehr|Ausdauer|Gewächshaus~mehr Sonne|Zweiter Siegelring|Ruhezeiten fürs Handy
+ENERGIE_BLEIBT|du|übrige Energie bleibt|Langer Atem|Sonnenspeicher|Blankosiegel|Pausen machen
+ERSTER|hin|erster Schaden je Runde doppelt|Überraschungsschlag|Morgentau|Eröffnungsrede|Das Wichtigste zuerst
+WUNDE|hin|Schaden +1 je 5 fehlendes Leben|Narben|Anspruchslose Sorten|Nichts zu verlieren|Jetzt erst recht
+BLUT_RUE|du|Karte kostet Leben: Rüstung 3-fach|Blutpanzer|Gründüngung|Bürgen springen ein|Bewusste Pause danach
+NACH_KAMPF|du|nach jedem Kampf Leben +5|Verbandszeug|Fruchtwechsel|Pünktliche Zahlung|Powerbank
+STRESS_SCH|hin|Schaden +1 je 5 Stress|Nachtsicht|Gedränge|Gefürchteter Ruf|Lampenfieber
+STRESS_ZIEH|du|Karte kostet Stress: ziehe 1|Dunkler Pakt|Gejätet und gefunden|Neugierige kommen|Kopf läuft heiß
+HALB_ENE|du|Leben höchstens halb: Energie +1|Letzte Reserven|Notprogramm|Sparsamkeit|Energiesparmodus
+LEBEN_PLUS|du|Höchstleben +20|Dickere Haut|Mehr Mutterboden|Höherer Kreditrahmen|Größerer Akku
+PLATZ|du|1 Karte mehr behalten|Größerer Rucksack|Größerer Schuppen|Weitere feste Stelle|Notizbuch
+DUENN|du|Deck höchstens 9 Karten: Energie +1|Leichtes Gepäck|Aufgeräumter Schuppen|Kleines Haus, kurze Wege|Weniger ist mehr
+WAHL|du|nach dem Kampf 1 Angebot mehr|Spürsinn|Gute Nachbarn|Guter Ruf bei Bewerbern|Offen für Neues
+## Was Gegner tun ~ Alles, was als Absicht angesagt wird oder als Eigenheit am Gegner steht.
+ANG|her|Schaden 9|Schaden 9|zehrt 9|fordert 9|zieht 9
+ANG_M|her|Schaden 5, 3-mal|Schaden 5, 3-mal|zehrt 5, 3-mal|fordert 5, 3-mal|zieht 5, 3-mal
+RUE_G|gegner|Rüstung +14|Abwehr +14|Trockenheit +14|Vorbehalt +14|Ausrede +14
+RUEA|gegner|Rüstung +7 für alle Gegner|Abwehr +7 für alle|Trockenheit +7 im ganzen Beet|Vorbehalt +7 bei allen|Ausrede +7 für alles
+HEIL|gegner|Leben +5 für alle Gegner|Leben +5 für alle|umschlingt alles: allen fehlt 5 mehr|Spielraum +5 für alle|Rest +5 bei allem
+WUT|gegner|sein Schaden steigt um 2|Raserei: Schaden steigt um 2|zehrt täglich 2 mehr|fordert jedes Mal 2 mehr|zieht jedes Mal 2 mehr
+GIFT_D|her|Gift +1 auf dich|Gift +1 auf dich|Schädlinge +1|Abgabe +1|Laster +1
+STRESS|her|Stress +1|Dunkelheit +1|Unkraut +1|Neid +1|Stress +1
+BRECH|her|entfernt deine Rüstung|zerschlägt den Schild|spült den Dünger weg|lässt Deckung nicht gelten|rückt dir auf die Pelle: Abstand weg
+BEUTE|her|nimmt 4 Beute|stiehlt 4 Gold|Vögel holen 4 Ertrag|unterschlägt 4 Gulden|frisst 4 Freizeit
+FLUCHT|gegner|flieht mit der Beute|entkommt|verblüht, Ertrag ist weg|setzt sich ab|die Zeit ist weg
+RUF|gegner|holt 2 Gegner|ruft 2 herbei|treibt 2 Ausläufer|lässt 2 Räte kommen|zieht 2 Probleme nach
+WARTE|gegner|tut nichts|lauert|ruht|schweigt|ist gerade still
+DORNEN|her|Gegenschaden: je Treffer 2 an dir|Stacheln: Schaden 2 zurück|jeder Schub zehrt 2|feilscht: jeder Druck kostet 2 Kredit|jeder Versuch zieht 2
+LIMIT|gegner|höchstens 13 Schaden je Runde, Gift zählt extra|dicke Rinde, Brand zählt extra|wächst höchstens 13 am Tag, Wurzeln zählen extra|braucht Rücksprache: höchstens 13, Zins zählt extra|mehr als 13 geht nicht auf einmal, Plan zählt extra
+KARTEN|gegner|ab 5. Karte je Karte Schaden +1|hört jede Bewegung|mag nicht dauernd angefasst werden|zu viele Leute machen ihn misstrauisch|zu viel auf einmal
+RACHE|gegner|stirbt ein anderer: Schaden +4|will Rache|hat plötzlich mehr Platz|übernimmt dessen Forderung|meldet sich umso lauter
+TEILT|gegner|bei halbem Leben: wird zu zwei|zerfällt in zwei|macht einen Ableger|das Erbe wird geteilt|wird zu zwei Baustellen
+## Gegnerarten ~ Beispiele, damit das Verhalten von selbst einleuchtet. So heißen sie im Spiel.
+ANGREIFER||Schaden|Plünderer|Tomate~Starkzehrer|Steuereintreiber|Frist
+WACHSER||Schaden wächst|Berserker|Zucchini~wird täglich hungriger|Kriegsherr~jeder Tag kostet mehr|offene Rechnung~jede Mahnung teurer
+PANZER||Rüstung|Schildträger|Kaktus~steht trocken|Bedenkenträger|innerer Schweinehund
+GIFTER||Gift auf dich|Spinne|Kohl~lockt Raupen an|Zöllner|Kaffee
+STRESSER||Stress|Fackellöscher|Pusteblume|Klatschmaul|Handysucht
+KLEIN||klein|Ratte|Radieschen|Krämer|Kleinkram
+KLEIN_GIFT||klein, Gift auf dich|Skorpion|Kapuzinerkresse~lockt Läuse an|Torwächter|Zigarette
+TEILER||teilt sich|Schleim|Erdbeere~macht Ableger|Erbengemeinschaft|Unordnung
+TEIL||Teil davon|kleiner Schleim|Ableger|Miterbe|Haufen
+STACHEL||Gegenschaden|Stachelbestie|Rhabarber|Feilscher|Grübeln
+UHR||sammelt an|Oger|Mais~ein großer Schub|Unterhändler|aufgeschobenes Ding
+HELFER||hilft anderen|Schamane|Winde|Berater|alte Gewohnheit
+ZAEHER||Schadensgrenze|Baumwesen|Spargel~braucht seine Zeit|bevollmächtigter Bote~muss nachfragen|Faulheit
+ZAEHLER||zählt Karten|blinder Jäger~hört jeden Schritt|Mimose|misstrauischer Rat|voller Terminkalender
+BRECHER||bricht Rüstung|Axtkämpfer|Reis~will überflutet werden|Rechnungsprüfer|schlechter Schlaf
+DIEB||nimmt Beute|Dieb|Kirsche~lockt Vögel an|Hochstapler|endloses Scrollen~statt „unnötige Käufe“
+RAECHER||Vergeltung|Wolf|Kletterrose~nimmt sich frei gewordenen Platz|treuer Vetter|schlechtes Gewissen
+B_WACHS||Boss: wächst|Dämon|Riesenkürbis|Kriegsfürst|Schuldenberg
+B_RUFER||Boss: holt andere|Rattenkönig|wuchernde Minze~Ausläufer überall|Zunftmeister|Pechsträhne
+B_UHR||Boss: sammelt an|Riese|Königin der Nacht~blüht nur eine Nacht|Kardinal~lässt lange warten|Altlast
+B_STRESS||Boss: Stress und Gift|Schattenkönigin|Titanwurz~stinkt und lockt Ungeziefer|Konkurrenzhaus|Überlastung
+B_SPIEGEL||Boss: zählt Karten, Gegenschaden|Doppelgänger|Riesen-Venusfalle~reagiert auf jede Berührung|Kaiser|Selbstzweifel
+## Tausch ~ Was du gibst und was du dafür bekommst.
+g_LEBEN|du|gib Leben|dein Blut|Kraft des Bodens|dein gutes Wort~„dein Name“ ist schon der Grundstress|Akku
+g_STRESS|du|nimm Stress auf dich|Licht deiner Fackel|lass Unkraut stehen|zeig dich offen, weck Neid|lad dir etwas auf
+g_BEUTE|du|gib Beute|Gold|Ertrag|Gulden|Freizeit
+b_LEBEN|du|bekomme Leben|Segen|Fuhre Erde|Fürsprache|kurzes Nickerchen
+b_STRESS|du|Stress sinkt|neues Licht|Hilfe beim Jäten|Gerüchte verstummen|Kopf frei
+b_BEUTE|du|bekomme Beute|Opfergold|Extraverkauf|Vorschuss|freier Nachmittag
+b_UPGRADE|du|1 Karte verbessern|geweihte Klinge|Werkzeug aufrüsten|Beförderung|Antwort besser formulieren
+b_ENTSORGEN|du|Karten entsorgen|dem Schrein opfern|in Zahlung geben|jemanden wegempfehlen|abgewöhnen
+b_KOPIE|du|1 Karte verdoppeln|Spiegelbild|zweites Stück|einen Zweiten anstellen|als Vorlage kopieren
+b_KARTE|du|1 von 3 Karten|Gabe des Schreins|Angebot vom Wagen|Empfehlung vom Hof|neue Einsicht

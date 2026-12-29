@@ -1,0 +1,129 @@
+.skin-gruen{--grund:#89c75b;--rand:#20534f;--tinte:#332337;--linie:#743b36;--flaeche:#ffe4ae;--wahl:#c34438;--wahltinte:#fff;--balken:#228978;--balkenleer:#583040;--balkentinte:#fff;--tafel:#ffe4ae;--schrift:"DejaVu Sans Mono","Droid Sans Mono","Roboto Mono",monospace}
+.skin-gruen .px{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.skin-gruen .welt{letter-spacing:-.35px}.skin-gruen :is(.holz,.opt,.info,footer .knopf,.runde){border:3px solid #49273a!important;box-shadow:inset 0 0 0 2px #de9150;background:#ffe4ae!important}
+.skin-gruen .hud{flex:none;display:flex;align-items:stretch;gap:4px;height:42px;padding:4px 2px 4px 5px;background:#20534f}.skin-gruen .holz{position:relative;display:flex;align-items:center;gap:4px;padding:0 6px;font-size:11px;white-space:nowrap}.skin-gruen .holz b{font-size:14px}.skin-gruen .lb{flex:1 0 96px;overflow:hidden}.skin-gruen .hud.eng .holz:not(.lb){flex-direction:column;justify-content:center;gap:0;padding:0 5px;font-size:9.5px;line-height:1}.skin-gruen .hud.eng .holz:not(.lb) b{font-size:13px;line-height:1.05}.skin-gruen .lb i{position:absolute;inset:2px auto 2px 2px;max-width:calc(100% - 4px);background:#abdb70;border-bottom:4px solid #70b354}.skin-gruen .lb.matt i{background:#e58a7a;border-color:#c96a58}.skin-gruen .lb span{position:relative}.skin-gruen .hud .stein{align-self:center;width:36px;height:36px}
+.skin-gruen .lauf{flex:none;font-size:11px!important;padding:2px 8px 4px!important;background:#20534f!important;color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skin-gruen .mitte{flex:1;min-height:0;position:relative;display:flex}.skin-gruen .acker{flex:1;min-height:0;min-width:0;position:relative;overflow:hidden;container-type:size;background:#89c75b;touch-action:none}.skin-gruen .acker .regie{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.skin-gruen .welle{position:absolute;inset:0;--rand0:8px;--t:calc((100cqw - 16px)/5)}.skin-gruen .mitte .welle{--t:calc((100cqw - 10px)/5);--rand0:5px}
+.skin-gruen .slot,.skin-gruen .pflanze{position:absolute;width:var(--t);height:var(--t)}.skin-gruen .umbau .slot{box-shadow:inset 0 0 0 1px #fff8,inset 0 0 0 2px #33233755}
+.skin-gruen .ding{position:absolute;inset:6%;z-index:1}.skin-gruen .ding canvas{position:absolute;left:-14%;bottom:0;width:128%;image-rendering:pixelated;filter:drop-shadow(0 6px 3px #0005)}.skin-gruen .zieht{z-index:9}
+.skin-gruen .pflanze{z-index:3;cursor:pointer}.skin-gruen .pflock{position:absolute;left:2px;bottom:2px;min-width:17px;height:17px;background:#ffe4ae;border:2px solid #49273a;color:#332337;font:bold 11px/13px var(--schrift);text-align:center;z-index:2}
+.skin-gruen .pflanze.ziel{--e:linear-gradient(#ffe27a,#ffe27a);background:var(--e) 0 0/30% 3px,var(--e) 0 0/3px 30%,var(--e) 100% 0/30% 3px,var(--e) 100% 0/3px 30%,var(--e) 0 100%/30% 3px,var(--e) 0 100%/3px 30%,var(--e) 100% 100%/30% 3px,var(--e) 100% 100%/3px 30%;background-repeat:no-repeat}.skin-gruen .pflanze.drueber{background:#ffe27a66}
+.skin-gruen .schilder{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px 4px 2px;background:#20534f}.skin-gruen .s1.schilder{grid-template-columns:1fr}.skin-gruen .s2.schilder{grid-template-columns:1fr 1fr}
+.skin-gruen .schild{position:relative;display:flex!important;flex-direction:column;min-width:0;padding:2px 5px 3px;background:#ffe4ae;border:3px solid #49273a;box-shadow:inset 0 0 0 1px #de9150;font-size:11px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}.skin-gruen .schild .pflock{display:inline-block;position:static;font-style:normal;margin-right:4px;height:15px;line-height:11px;min-width:15px}.skin-gruen .schild .gl{width:100%;margin-top:auto;border:2px solid #332337;height:16px}.skin-gruen .schild .gl em{line-height:12px}.skin-gruen .gd{font-size:10.5px}
+.skin-gruen .schild.ziel{border-color:#c34438;background:#fff8e2}.skin-gruen .schild.drueber{background:#ffe27a}.skin-gruen .wirkung{top:auto;bottom:calc(100% + 3px);font-size:11px;padding:1px 4px;width:max-content;max-width:100%;white-space:normal;text-align:center;line-height:1.05;border:2px solid #fff}
+
+.skin-gruen .kraft{flex:none;width:30px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:4px 3px;background:#20534f;color:#fff}.skin-gruen .kraft i{width:18px;height:20px;background:#ffd23f;border:2px solid #49273a}.skin-gruen .kraft .leer{background:#33521c}.skin-gruen .kraft b{font-size:17px}.skin-gruen .kraft small{writing-mode:vertical-rl;font-size:10px}
+
+
+.skin-gruen .info{flex:none;min-height:42px;padding:4px 8px;font-size:11.5px;line-height:1.15;display:flex;align-items:center}
+.skin-gruen .gurt{flex:none;max-height:38%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 3px;padding:7px 4px 5px;background:repeating-linear-gradient(#0000 0 30px,#4a2a1444 30px 32px),#743b36;border-top:4px solid #482437}.skin-gruen :is(.n1,.n2,.n4).gurt{grid-template-columns:repeat(2,1fr)}
+/* Werkzeuge hängen am Brett, jedes nur einmal; die Kerben zeigen, wie oft es noch geht */
+.skin-gruen .fach{display:flex;flex-direction:column;align-items:stretch;padding:0 3px 3px!important;border:0!important;background:none!important;color:#fff3d0!important;font-size:11px!important;line-height:1.13!important;text-align:center!important;min-width:0;overflow-wrap:anywhere;hyphens:auto}.skin-gruen .fach .kn{display:block;font-size:11.5px;line-height:1.1;background:#ffe4ae;color:#332337;border:2px solid #49273a;padding:0 2px 1px;margin-bottom:1px}.skin-gruen .fach em{font-style:normal;font-weight:bold;color:#ffc2a0}
+.skin-gruen .wk{position:relative;display:block;height:46px}.skin-gruen .wk:before{content:"";position:absolute;left:50%;top:-4px;width:6px;height:6px;margin-left:-3px;background:#332337}.skin-gruen .wk .px{position:absolute;left:50%;top:0;width:46px;height:46px;margin-left:-23px;filter:drop-shadow(2px 3px 0 #33233766)}.skin-gruen .wk>b{position:absolute;left:1px;top:1px;background:#ffd23f;color:#332337;border:2px solid #49273a;min-width:20px;text-align:center;font-size:12px;line-height:15px;padding:0 2px;z-index:1}
+.skin-gruen .wk .mal{position:absolute;right:1px;top:1px;background:#ffe4ae;color:#332337;border:2px solid #49273a;font:bold 12px/15px var(--schrift);padding:0 3px;z-index:1}
+.skin-gruen .fach.gew{background:#482437!important;box-shadow:0 0 0 3px #ffd23f!important}.skin-gruen .fach.gew .kn{background:#ffd23f}
+.skin-gruen :is(.n7,.n8,.n9,.n10).gurt .wk{height:32px}.skin-gruen :is(.n7,.n8,.n9,.n10).gurt .wk .px{width:32px;height:32px;margin-left:-16px}
+.skin-gruen footer{flex:none;display:flex;gap:5px;padding:4px 5px 6px;background:#20534f}.skin-gruen footer .runde{flex:1;min-height:46px;padding:2px 10px!important;background:#ffb341!important}.skin-gruen footer .knopf{flex:1;font-size:12.5px;min-height:44px}.skin-gruen footer .haupt{background:#c34438!important}
+.skin-gruen :is(.p1,.p2,.p4,.p5,.p6,.p7,.p8) .acker{flex:0 0 40%}
+.skin-gruen h2{flex:none;padding:6px 8px 2px;font-size:15px;color:#fff;text-shadow:0 1px 0 #332337,1px 0 0 #332337,-1px 0 0 #332337,0 -1px 0 #332337}.skin-gruen .tafel h2{color:inherit;text-shadow:none}.skin-gruen .hin{flex:none;padding:0 8px 2px;font-size:11.5px}
+.skin-gruen .liste{flex:1;min-height:0;padding:4px 5px;display:grid;gap:4px;align-content:start;grid-auto-rows:max-content}.skin-gruen .l-ende{display:block;background:#ffe4ae}.skin-gruen .l-lohn,.skin-gruen .l-deck{grid-template-columns:1fr 1fr}
+.skin-gruen .opt{display:flex;gap:7px;width:100%;padding:5px 7px!important;font-size:11.5px!important;line-height:1.2!important}.skin-gruen .opt .tt{font-size:13px}.skin-gruen .opt.gew{background:#fffbe8!important;border-color:var(--wahl)!important}.skin-gruen .obj{flex:none;width:42px;height:42px;background:#743b36;border:2px solid #49273a;padding:3px}.skin-gruen .obj.wz{width:52px;height:52px;padding:1px}.skin-gruen .l-lohn,.skin-gruen .l-deck{hyphens:auto}.skin-gruen .wpaar{display:flex;flex-direction:column}.skin-gruen .wpaar .fest{align-self:flex-end;font-size:12px;color:#fff}
+@media(max-height:680px){.skin-gruen .gurt{max-height:40%}.skin-gruen .wk{height:36px}.skin-gruen .wk .px{width:36px;height:36px;margin-left:-18px}}
+
+/* Heimkehr: das Hofbuch liegt vor dem Haus */
+.skin-gruen .acker:has(+.hofbuch){flex-basis:32%!important}.skin-gruen .hofbuch{flex:none;margin:-6px 10px 0;z-index:3;padding:5px 9px 6px;font-size:11.5px;line-height:1.28;color:#332337;background:#fdf3d2 repeating-linear-gradient(transparent 0 13.7px,#d9c08a55 13.7px 14.7px);border:3px solid #49273a;border-left:9px solid #a4442f}.skin-gruen .hofbuch b{color:#a4442f}
+
+
+/* Titelseite vor der ersten Partie */
+.skin-gruen .titelseite{--tboden:#163e44;--tschein:#1b293e}
+
+/* ---- Querformat: links das Beet in voller Höhe, rechts Schilder, Werkzeugbrett und Feierabend */
+.skin-gruen .w-quer .buehne:not(:has(>.titelseite)){display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);grid-template-rows:42px auto auto minmax(0,1fr) auto}
+.skin-gruen .w-quer .hud{grid-area:1/1}.skin-gruen .w-quer .lauf{grid-area:1/2;text-align:left!important;padding:2px 12px!important}.skin-gruen .w-quer :is(.mitte,.acker){grid-area:2/1/6/2}.skin-gruen .w-quer .mitte .acker{grid-area:auto}
+.skin-gruen .w-quer :is(.schilder,.info,.gurt,footer,h2,.hin,.liste){grid-column:2}.skin-gruen .w-quer .schilder{grid-row:2}.skin-gruen .w-quer .info{grid-row:3;height:auto;min-height:36px;line-height:1.15}.skin-gruen .w-quer :is(.gurt,.liste){grid-row:4}.skin-gruen .w-quer footer{grid-row:5}.skin-gruen .w-quer h2{grid-row:2;padding-top:7px}.skin-gruen .w-quer .hin{grid-row:3}
+.skin-gruen .w-quer .gurt{max-height:none;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-content:safe center}.skin-gruen .w-quer :is(.n1,.n2,.n3,.n4).gurt{grid-template-columns:repeat(auto-fit,minmax(0,92px))!important}.skin-gruen .w-quer .gurt{justify-content:center}.skin-gruen .w-quer .fach{font-size:10.5px!important}.skin-gruen .w-quer .fach .kn{font-size:10.5px;letter-spacing:-.6px}
+.skin-gruen .w-quer .wk{height:44px}.skin-gruen .w-quer .wk .px{width:44px;height:44px;margin-left:-22px}.skin-gruen .w-quer footer .runde{min-height:42px}.skin-gruen .w-quer footer .knopf{min-height:40px}
+.skin-gruen .w-quer :is(.s4,.s5,.s6).schilder .schild{padding:1px 4px 2px;font-size:10px}.skin-gruen .w-quer .s4.schilder{grid-template-columns:1fr 1fr}
+.skin-gruen .w-quer .hofbuch{grid-area:2/1/6/2;align-self:start;margin:7px 8px 0}.skin-gruen .w-quer .liste{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}.skin-gruen .w-quer :is(.l-weg,.l-ende){grid-template-columns:1fr}
+/* Saatgut hat viel Text: Das Beet rückt zusammen, damit alle drei Tüten zu sehen sind */
+.skin-gruen .w-quer .buehne:has(>.l-weg):not(:has(>.titelseite)){grid-template-columns:minmax(0,34fr) minmax(0,66fr)}.skin-gruen .w-quer .l-weg{gap:4px}@media(min-width:701px){.skin-gruen .w-quer .buehne:has(>.l-weg) .hud{grid-area:1/1/2/3;width:46%}.skin-gruen .w-quer .buehne:has(>.l-weg) .lauf{grid-area:1/1/2/3;justify-self:end;width:54%}}
+.skin-gruen .w-quer .titelseite{background:#163e44}.skin-gruen .w-quer .titelseite .tb{right:42%}.skin-gruen .w-quer .anfang{background:linear-gradient(90deg,transparent,#163e44 14%)}
+@media(min-height:480px){.skin-gruen .w-quer .wk{height:72px}.skin-gruen .w-quer .wk .px{width:72px;height:72px;margin-left:-36px}.skin-gruen .w-quer .fach,.skin-gruen .w-quer .fach .kn{font-size:12.5px!important}.skin-gruen .w-quer :is(.n1,.n2,.n3,.n4).gurt{grid-template-columns:repeat(auto-fit,minmax(0,108px))!important}.skin-gruen .w-quer .gurt{gap:12px 4px}}
+@media(max-width:700px){.skin-gruen .w-quer .hud{grid-area:1/1/2/3;width:53%}.skin-gruen .w-quer .lauf{grid-area:1/1/2/3;justify-self:end;width:47%;padding:2px 6px!important;font-size:10.5px!important;letter-spacing:-.7px}.skin-gruen .w-quer .info{font-size:10px;padding:4px 8px}.skin-gruen .w-quer .s4.schilder{gap:2px}.skin-gruen .w-quer .gurt{align-content:start;padding-top:3px}}
+@media(max-height:345px){.skin-gruen .w-quer .s4~.gurt .wk{height:32px}.skin-gruen .w-quer .s4~.gurt .wk .px{width:32px;height:32px;margin-left:-16px}.skin-gruen .w-quer .s4~.gurt{padding:0 4px;row-gap:0}}
+@media(max-width:700px){.skin-gruen .w-quer :is(.fach,.fach .kn){font-size:9.5px!important;letter-spacing:-.75px!important}.skin-gruen .w-quer .fach{padding-left:0!important;padding-right:0!important}}
+@media(max-height:345px){.skin-gruen .w-quer .s4~.info{padding:2px 8px;min-height:0;font-size:9.5px}.skin-gruen .w-quer .s4~footer{padding-top:2px;padding-bottom:3px}.skin-gruen .w-quer .s4~footer .runde{min-height:38px;padding-top:0!important;padding-bottom:0!important}}
+
+/* Neben den Zügen, Helfer, Ziele */
+.skin-gruen .nebenher{padding:3px 4px 4px;background:#743b36}.skin-gruen .nb{background:#ffe4ae!important;border:3px solid #49273a!important;box-shadow:inset 0 0 0 1px #de9150;font-size:11.5px!important;letter-spacing:-.6px;min-height:34px}
+.skin-gruen .hilfe{flex:none;display:grid;gap:2px;padding:2px 4px;background:#20534f}.skin-gruen .hilfe span{display:block;background:#ccecad;border:2px solid #3c8a35;font-size:11px;line-height:1.15;padding:2px 6px}
+.skin-gruen .schild.gut{background:#d7f0bc}.skin-gruen .info.ziel{background:#fff8e2!important;border-color:#c34438!important}
+.skin-gruen .zielbild{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated}.skin-gruen .l-ziel .zielbild{flex:none;width:120px;border:2px solid #49273a}.skin-gruen .l-ziel .opt{align-items:center}
+.skin-gruen .zielkarte{grid-column:1/-1;display:flex;align-items:center;gap:8px}.skin-gruen .zielkarte .zielbild{flex:none;width:92px;border:3px solid #49273a}.skin-gruen .zielkarte .vorhaben{flex:1;height:44px}.skin-gruen .vorhaben{border:3px solid #49273a}.skin-gruen .zielkarte .vorhaben em{line-height:1.25;padding-top:4px}.skin-gruen .zielkarte .vorhaben b{display:block}
+.skin-gruen .sieg{flex:none;background:#1b293e}
+.skin-gruen .w-quer .sieg{grid-area:2/1/6/2;display:flex;align-items:center}.skin-gruen .w-quer .hilfe{grid-area:2/1;align-self:start;z-index:4;margin:6px;background:none;padding:0}
+.skin-gruen .w-quer .nb{flex:0 1 auto;padding:0 7px!important;white-space:normal;max-width:27%}.skin-gruen .s4.schilder{grid-template-columns:1fr 1fr}.skin-gruen .w-hoch .s4 .schild{font-size:10.5px}
+.skin-gruen .w-quer .l-ziel{grid-template-columns:1fr}.skin-gruen .w-quer .l-ziel .zielbild{width:84px}.skin-gruen .w-quer .l-ziel .opt{padding:2px 6px!important}.skin-gruen .w-quer .zielkarte .zielbild{width:62px}.skin-gruen .w-quer .zielkarte .vorhaben{height:30px}.skin-gruen .w-quer .zielkarte .vorhaben em{padding-top:3px}.skin-gruen .w-quer .zielkarte .vorhaben b{display:inline}
+.skin-gruen .w-quer .s4~.gurt{padding:3px 4px 2px;align-content:start}@media(max-height:479px){.skin-gruen .w-quer .s4~.gurt .wk{height:32px}.skin-gruen .w-quer .s4~.gurt .wk .px{width:32px;height:32px;margin-left:-16px}.skin-gruen .w-quer .s4~.info{min-height:24px;padding:2px 8px}}
+
+/* Fünf und sechs Beete (Ableger) im Querformat, kleines Handy im Hochformat: Nebensachen rücken zusammen */
+@media(max-height:479px){.skin-gruen .w-quer :is(.s5,.s6).schilder .schild{font-size:9.4px;line-height:1.03;padding:0 3px}.skin-gruen .w-quer :is(.s5,.s6).schilder{gap:1px}.skin-gruen .w-quer :is(.s5,.s6).schilder .gw{display:none}.skin-gruen .w-quer :is(.s5,.s6)~.info{min-height:0;padding:2px 8px;font-size:10px}.skin-gruen .w-quer :is(.s5,.s6)~.gurt{padding:2px 4px 0;row-gap:0;align-content:start}.skin-gruen .w-quer :is(.s5,.s6)~.gurt .wk{height:26px}.skin-gruen .w-quer :is(.s5,.s6)~.gurt .wk .px{width:26px;height:26px;margin-left:-13px}.skin-gruen .w-quer :is(.s5,.s6)~footer{padding-top:2px;padding-bottom:3px}.skin-gruen .w-quer :is(.s5,.s6)~footer .nb small{display:none}.skin-gruen .w-quer :is(.s5,.s6)~footer .runde{font-size:11px!important;line-height:1.05!important;padding-top:1px!important;padding-bottom:1px!important}}
+@media(max-height:680px){.skin-gruen .w-hoch .info{min-height:24px;padding-top:2px;padding-bottom:2px}.skin-gruen .w-hoch .nb{min-height:25px;padding-top:0!important;padding-bottom:0!important}.skin-gruen .w-hoch .nb small{display:none}.skin-gruen .w-hoch .nebenher{padding-top:1px;padding-bottom:2px}.skin-gruen .w-hoch .wk{height:28px}.skin-gruen .w-hoch .wk .px{width:28px;height:28px;margin-left:-14px}}
+@media(max-height:680px){.skin-gruen .w-hoch .gurt{max-height:35%}}
+@media(max-height:345px){.skin-gruen .w-quer :is(.s5,.s6)~footer{padding-top:0;padding-bottom:1px}.skin-gruen .w-quer :is(.s5,.s6)~.info{padding-top:1px;padding-bottom:1px}}
+
+/* Hof: kleine Holzschilder statt Zahlen, die Ernte als großes Schild */
+.skin-gruen .schweb .rede{background:#ffe4ae;color:#382134;border:3px solid #582e39;border-radius:0;box-shadow:0 3px 0 #0004}
+.geschafft.skin-gruen{font-family:var(--schrift,monospace);color:#382134;background:none!important}.geschafft.skin-gruen .gm{background:#ffe4ae;border:4px solid #582e39;box-shadow:0 0 0 3px #4a2a12,0 8px 0 #0004}.geschafft.skin-gruen .gt small{color:#175849;font-weight:bold}.geschafft.skin-gruen .gb{background:#582e39;box-shadow:inset 0 0 0 3px #5a3416}.geschafft.skin-gruen .gb canvas{image-rendering:pixelated;object-fit:contain}.geschafft.skin-gruen .gp{background:#e9b452;border:3px solid #582e39;padding:3px 0}
+
+
+
+/* Emaillierte Leisten, Ahornholz und eingelassene Zahlenplättchen */
+.skin-gruen{--schrift:Consolas,"DejaVu Sans Mono","Roboto Mono",monospace}
+.skin-gruen .welt{letter-spacing:-.25px}
+.skin-gruen :is(.holz,.opt,.info,footer .knopf,.runde,.schild,.nb,.hofbuch,.schweb .rede){
+ box-shadow:inset 0 2px #fff4c9,inset 2px 0 #f6bd75,inset -2px 0 #c87a51,inset 0 -3px #d79159;
+}
+.skin-gruen .hud{box-shadow:inset 0 2px #368575}
+.skin-gruen .lauf{color:#fff3ca!important}
+.skin-gruen .schild .gl,.skin-gruen .vorhaben{background:#513446}
+.skin-gruen .schild .gl em{color:white;text-shadow:1px 1px #30233d}
+.skin-gruen :is(.pflock,.wk>b){background:#ffc74e;border-color:#422639;box-shadow:inset 1px 1px #fff1a6}
+.skin-gruen .kraft{box-shadow:inset 2px 0 #30233d}
+.skin-gruen .kraft i:not(.leer){box-shadow:inset 2px 2px #fff69a,inset -2px -3px #e27a27}
+.skin-gruen .gurt{background:repeating-linear-gradient(#914b40 0 2px,#7b3d3a 2px 18px,#65303a 18px 20px,#442438 20px 22px);border-color:#342439}
+.skin-gruen .fach:not(.gew) .wk{background:#b36646;box-shadow:inset 0 2px #e99058,inset 0 -3px #914942,inset 2px 0 #ca744c,inset -2px 0 #914942}
+.skin-gruen .wk:before{background:#ffc566;border:1px solid #402536}
+.skin-gruen .fach .kn{color:#30233d;background:#ffe4a3}
+.skin-gruen .fach em{color:#ffe0a6}
+.skin-gruen .info{border-width:2px!important}
+.skin-gruen .opt .obj{background:#f1ac64;padding:0;box-shadow:inset 0 -3px #cf8059}
+.skin-gruen .opt .wz{background:#bce0b5}
+.skin-gruen .opt .tt,.skin-gruen .schild b{color:#482233}
+.skin-gruen footer .runde,.skin-gruen footer .haupt,.skin-gruen .anfang .knopf{box-shadow:inset 0 3px #ffda81,inset 0 -4px #b04935}
+.skin-gruen .anfang .knopf{border:3px solid #30233d!important;color:#30233d!important;background:#ffb744!important}
+.skin-gruen .titelseite{--tboden:#163e44;--tschein:#30233d;--ttinte:#ffefc0}
+.skin-gruen .welt .anfang{text-shadow:0 2px #30233d!important}
+.skin-gruen .welt .anfang h1{color:#ffdc76;text-shadow:0 3px #a64335,0 6px #30233d;letter-spacing:-1px}
+.skin-gruen .welt .anfang h1 small{color:#b4edaf;text-shadow:0 2px #30233d;margin-top:10px;opacity:1}
+.skin-gruen .welt.w-hoch .anfang{padding-top:16px;min-height:0;border-top:4px solid #e6a558;background:#163e44;box-shadow:0 -3px #30233d,inset 0 3px #8f493b}
+.skin-gruen .welt.w-hoch .titelseite .tb{bottom:min(42%,304px)}
+.skin-gruen .welt.w-quer .anfang{width:44%;padding-left:22px;border-left:4px solid #e6a558;background:#163e44;box-shadow:-3px 0 #30233d,inset 3px 0 #8f493b}
+.skin-gruen .welt.w-quer .titelseite .tb{right:44%}
+.skin-gruen .welt.w-quer .titelseite{background:#163e44}
+.skin-gruen .ding canvas{filter:drop-shadow(0 3px 0 #30233d55)}
+@media(prefers-reduced-motion:reduce){.skin-gruen *,.skin-gruen *::before,.skin-gruen *::after{transition:none!important;animation:none!important}}
+.skin-gruen .l-weg .obj:has(.saat){width:64px;height:70px;align-self:center;background:#b8d985;box-shadow:inset 0 -3px #79b261;display:grid;place-items:center}
+.skin-gruen .l-weg .obj img.saat{width:auto;height:auto;max-width:none;max-height:none}
+.skin-gruen .l-weg .obj:has(.saat){border-color:#5e3b39}
+.skin-gruen .l-weg .opt{padding-block:3px!important}
+.skin-gruen .w-quer .gurt.n2 .wk,.skin-gruen .w-quer .gurt.n1 .wk{height:46px}
+.skin-gruen .w-quer .gurt.n2 .wk .px,.skin-gruen .w-quer .gurt.n1 .wk .px{width:46px;height:46px;margin-left:-23px}
+@media(max-height:345px){.skin-gruen .w-quer .gurt.n2 .wk,.skin-gruen .w-quer .gurt.n1 .wk{height:32px}.skin-gruen .w-quer .gurt.n2 .wk .px,.skin-gruen .w-quer .gurt.n1 .wk .px{width:32px;height:32px;margin-left:-16px}}
+
+.skin-gruen .l-weg .obj:has(.saat.klein){height:84px;overflow:hidden}
+.skin-gruen .l-weg .obj img.saat.klein{width:60px;height:80px}
+.skin-gruen .l-weg .obj img.saat.klein.halb{margin-top:-26px}
+@media(max-height:345px){.skin-gruen .w-quer .gurt{padding:4px 4px 2px}.skin-gruen .w-quer .schilder{padding:2px 4px 1px;gap:2px 3px}.skin-gruen .w-quer .schild{padding:1px 5px}}
+@media(max-height:345px){.skin-gruen .welt.w-quer .anfang{padding-top:8px;padding-bottom:8px;gap:7px}.skin-gruen .welt.w-quer .anfang h1{font-size:27px}.skin-gruen .welt.w-quer .anfang h1 small{margin-top:7px;font-size:12px}.skin-gruen .welt.w-quer .anfang p{font-size:13.5px;line-height:1.34}.skin-gruen .welt.w-quer .anfang p:last-child{font-size:11.5px}}

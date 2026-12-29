@@ -1,0 +1,33 @@
+# Namen zum Erzählen: Geschlecht (m f n), „!“ = schwache Beugung (den Kriegsherrn), „a“ = hauptwörtliches Eigenschaftswort (das Nehmende, dem Nehmenden). Eigenschaftswörter klein und ohne Endung davor.
+# Nach „/“ die Mehrzahl, nur wo gleiche Gegner zusammen vorkommen; „×“ heißt: „zweimal Kleinkram“ statt einer Mehrzahl. Muss zu worte.txt passen (test/geschichte.py vergleicht).
+# Schlüssel|Kern|Rot|Grün|Gelb|Blau
+ANGREIFER|a Nehmend|m Plünderer|f Tomate|m Steuereintreiber|f Frist
+WACHSER|a Wachsend|m Berserker|f Zucchini|m! Kriegsherr|f offen Rechnung
+PANZER|a Sperrend|m Schildträger|m Kaktus|m Bedenkenträger|m inner Schweinehund
+GIFTER|a Nagend|f Spinne|m Kohl|m Zöllner|m Kaffee
+STRESSER|a Lastend|m Fackellöscher|f Pusteblume|n Klatschmaul|f Handysucht
+KLEIN|a Klein/Kleine|f Ratte/Ratten|n Radieschen/Radieschen|m Krämer/Krämer|m Kleinkram/×
+KLEIN_RUF|a Klein/Kleine|f Ratte/Ratten|f klein Minze/kleine Minzen|m Krämer/Krämer|m Kleinkram/×
+KLEIN_GIFT|a klein Nagend/kleine Nagende|m Skorpion/Skorpione|f Kapuzinerkresse/Kapuzinerkressen|m Torwächter/Torwächter|f Zigarette/Zigaretten
+TEILER|a Teilbar|m Schleim|f Erdbeere|f Erbengemeinschaft|f Unordnung
+TEIL|a Geteilt|m klein Schleim|m Ableger|m! Miterbe|m Haufen
+STACHEL|a Erwidernd|f Stachelbestie|m Rhabarber|m Feilscher|n Grübeln
+UHR|a Sammelnd|m Oger|m Mais|m Unterhändler|n aufgeschoben Ding
+HELFER|a Stützend|m! Schamane|f Winde|m Berater|f alt Gewohnheit
+ZAEHER|a Zäh|n Baumwesen|m Spargel|m! bevollmächtigt Bote|f Faulheit
+ZAEHLER|a Zählend|m blind Jäger|f Mimose|m misstrauisch Rat|m voll Terminkalender
+BRECHER|a Aufhebend|m Axtkämpfer|m Reis|m Rechnungsprüfer|m schlecht Schlaf
+DIEB|a Flüchtig|m Dieb|f Kirsche|f Pfefferladung|m schön Abend
+RAECHER|a Nachtragend/Nachtragende|m Wolf/Wölfe|f Kletterrose/Kletterrosen|m treu Vetter/treue Vettern|n schlecht Gewissen/×
+B_WACHS|a Überwachsend|m Dämon|m Riesenkürbis|m! Kriegsfürst|m Schuldenberg
+B_RUFER|a Versammelnd|m Rattenkönig|f wuchernd Minze|m Zunftmeister|f Pechsträhne
+B_UHR|a Aufgestaut|m! Riese|f Königin der Nacht|m Kardinal|f Altlast
+B_STRESS|a Erdrückend|f Schattenkönigin|f Titanwurz|n Konkurrenzhaus|f Überlastung
+B_SPIEGEL|a Spiegelnd|m Doppelgänger|f Riesen-Venusfalle|m Kaiser|m Selbstzweifel
+GHUL|a Bedrängend|m Ghul|m Marder|m Erpresser|m drängelnd Chef
+SOELDNER|a Helfend|m Söldner|p Hühner|m! Ratsherr|f Kollegin
+PLAGE|a Verdeckend|f Höhlenspinne|f Mäusefamilie|n Lästermaul|m Wäscheberg
+QUELLE|a Erneuernd|f Heilquelle|m Kompost|f Stammkundin|n Sofa
+WAECHTER|a Ausdauernd|m uralt Steinwächter|m alt Baumstumpf|n Privileg der Stadt|m voll Keller
+BAU|a Entstehend|f Barrikade|m Prachtkürbis|n Handelsschiff|m Urlaubsplan
+STURM|a Andrängend|m Überfall|f Hagelnacht|m Seesturm|f letzt Arbeitswoche

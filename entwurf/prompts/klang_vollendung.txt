@@ -1,0 +1,24 @@
+PK hat deine beiden Hörstücke gehört. Sein Urteil: „Wunderbar. Erstklassig. Stil gut getroffen, klingt toll.“ Damit ist die Richtung entschieden. Bring jetzt den ganzen Klang von „Blickwinkel“ zur Übergabereife, sodass Claude ihn nur noch einbauen muss.
+
+Das Ziel: Jede Welt klingt wie ein eigenes, fertiges Spiel. Wer die Augen schließt, weiß sofort, wo er ist und was gerade passiert ist. Und nach zwei Stunden nervt nichts.
+
+- Rot, das Verlies, und Grün, die Farm: aus deinen Hörstücken das vollständige Klangbild machen. Der Ton, den du gefunden hast, bleibt.
+- Gelb, ein Handelshaus um 1500: ruhig, reich an Einzelheiten, fast unbewegt, wie ein altes Gemälde, in dem man die Stube hört.
+- Blau, ein ganz normaler Tag heute, vom Wecker bis spät in die Nacht: nah und ehrlich, nie bedrohlich, nie albern. Ein leerer Akku heißt dort nur, dass für heute Schluss ist. Auch keine echten Klingeltöne oder Töne bekannter Programme.
+- Transparent, die klare Ansicht aus Glas und Zahlen: so wenig wie möglich, aber schön.
+
+Du entscheidest über Mittel, Instrumente, Zahl und Länge der Klänge und darüber, was still bleibt. Stille ist ausdrücklich erlaubt. Hör alles selbst an, auch im Zusammenspiel und oft hintereinander, und verwirf, was nicht so gut ist wie deine ersten beiden Stücke.
+
+So arbeitet das Spiel, damit alles hineinpasst:
+- Es setzt den Klang beim Spielen selbst zusammen: Umgebung und Musik laufen in Schleifen, darüber liegen einzelne Klänge zu dem, was der Spieler tut und was ihm geschieht. Eine Partie dauert von wenigen Minuten bis zu Stunden.
+- Die Lage ändert sich: draußen, im Kampf, großer Gegner, viel Stress, wenig Leben, zu Hause, Ende. Die Musik soll dem ohne Bruch folgen können, etwa in Schichten, die zusammenpassen.
+- Welche Anlässe es gibt, steht in pruefung\spiel\skins\klang.js und in pruefung\spiel\LIESMICH.md unter „Klang“. Alles, was in einer Partie oft vorkommt, braucht mehrere Fassungen. Was du für überflüssig hältst, lass weg und sag es.
+- Gehört wird meist über den kleinen Lautsprecher eines Handys, manchmal über Kopfhörer. Beides muss gut klingen. Einzelklänge beginnen sofort, ohne Stille am Anfang.
+
+Übergabe in klang2, je Welt ein Ordner (verlies, farm, kontor, alltag, glas):
+- die Klänge einzeln als WAV mit 48 Kilohertz, Schleifen ohne hörbare Naht, Musikschichten gleich lang, alle Welten gleich laut
+- einsatz.json wie bisher, dazu zu jedem Klang: bei welchem Anlass, wie laut gegenüber den anderen, welche Fassungen zusammengehören
+- eine szene.mp3 von etwa einer Minute, wie bei den ersten beiden
+- für alles zusammen: anhoeren.html, das PK auf dem Handy öffnen kann, und uebergabe.md mit Herkunft und Nutzungsrecht jedes Klangs, bewusst Weggelassenem und deinen Ratschlägen für den Einbau
+
+Arbeite Welt für Welt und mach jede ganz fertig, bevor die nächste beginnt: Verlies, Farm, Kontor, Alltag, Glas. Dann kann Claude schon einbauen, während du weitermachst. Halte in klang2\stand.md fest, was fertig ist, damit du nach einer Pause weitermachen kannst. Was zusätzlich Geld kosten würde, frag vorher PK. Am Spiel selbst änderst du nichts.

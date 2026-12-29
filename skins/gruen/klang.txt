@@ -1,0 +1,72 @@
+# Blickwinkel · gruen
+~obstgarten|-13.0|fruehling*!ende
+~zirpen|-17.0|sommer*!ende
+~blaetter|-17.0|herbst*!ende
+~luft|-19.0|immer
+♪hofjahr|-4.0|!ende|0
+~kronen|-11.0|kampf heim
+~wurzeln|-9.0|boss kampf*stress weg*stress
+karte|griff_1 griff_2 griff_3 griff_4|-12.0|0|3|4|1
+karte:angriff|griff_1 griff_2 griff_3 griff_4|-12.0|0|3|4|1
+karte:S1|giessen_1 giessen_2 giessen_3 giessen_4|-13.0|0|3|4|1
+karte:K1|spruehen_1 spruehen_2 spruehen_3|-12.0|0|3|4|1
+karte:S2|zinken_1 zinken_2 zinken_3|-11.0|0|3|4|1
+ziehen|reihe_1 reihe_2 reihe_3|-14.0|0|3|4|1
+ziehen:nach|haken_1 haken_2 haken_3|-13.0|0|3|4|1
+behalten|haken_1 haken_2 haken_3|-13.0|0|3|4|1
+treffer|keim_1 keim_2 keim_3 keim_4|-11.0|0|0|4|1
+treffer:schwer|schub_1 schub_2 schub_3|-9.0|0|0|4|1
+prallt|kruste_1 kruste_2 kruste_3|-11.0|0|3|4|1
+gegner:schutz|kruste_1 kruste_2 kruste_3|-11.0|0|3|4|1
+schutz|duenger_1 duenger_2 duenger_3|-11.0|0|3|4|1
+abwehr|polster_1 polster_2 polster_3|-13.0|0|3|4|1
+wunde|scholle_1 scholle_2 scholle_3 scholle_4|-10.0|0|3|4|1
+wunde:schwer|riss_1 riss_2 riss_3|-9.0|0|3|4|1
+gift|trieb_1 trieb_2 trieb_3|-11.0|0|3|4|1
+zehrt|treiben_1 treiben_2 treiben_3|-14.0|0|3|4|1
+gift:du|insekten_1 insekten_2 insekten_3|-12.0|0|3|4|1
+heil|wasser_1 wasser_2 wasser_3|-11.0|0|3|4|1
+besiegt|reif_1 reif_2 reif_3|-11.0|0|1|4|1
+besiegt:boss|riesig_1 riesig_2|-9.0|0|0|4|1
+sieg|korbvoll_1 korbvoll_2 korbvoll_3|-10.0|0|1|4|1
+flucht|jaeten_1 jaeten_2 jaeten_3|-11.0|0|3|4|1
+entsorgen|jaeten_1 jaeten_2 jaeten_3|-11.0|0|3|4|1
+abbau|jaeten_1 jaeten_2 jaeten_3|-11.0|0|3|4|1
+wut|knack_1 knack_2 knack_3|-11.0|0|3|4|1
+bricht|knack_1 knack_2 knack_3|-11.0|0|3|4|1
+ruf|auslaeufer_1 auslaeufer_2 auslaeufer_3|-12.0|0|3|4|1
+klau|unkraut_1 unkraut_2 unkraut_3|-12.0|0|3|4|1
+stress|unkraut_1 unkraut_2 unkraut_3|-12.0|0|3|4|1
+weg|beet_1 beet_2 beet_3 beet_4|-10.0|0|3|4|1
+weg:kampf|beet_1 beet_2 beet_3 beet_4|-10.0|0|3|4|1
+weg:tausch|markt_1 markt_2 markt_3|-11.0|0|3|4|1
+tausch|markt_1 markt_2 markt_3|-11.0|0|3|4|1
+weg:boss|gross_1 gross_2|-9.0|0|3|4|1
+umkehr|pfad_1 pfad_2 pfad_3|-11.0|0|3|4|1
+heim|ernte_1 ernte_2 ernte_3|-9.0|0|3|4|1
+lohn|blume_1 blume_2 blume_3|-11.0|0|3|4|1
+lohn:karte|blume_1 blume_2 blume_3|-11.0|0|3|4|1
+lohn:nichts|weiter_1 weiter_2 weiter_3|-15.0|0|3|4|1
+verbessern|bau_1 bau_2 bau_3|-10.0|0|3|4|1
+regel|bau_1 bau_2 bau_3|-10.0|0|3|4|1
+kopie|paar_1 paar_2 paar_3|-11.0|0|3|4|1
+rast|brunnen_1 brunnen_2 brunnen_3|-12.0|0|3|4|1
+aufbruch|hinaus_1 hinaus_2 hinaus_3|-13.0|0|3|4|1
+ende|abend|-11.0|0|0|0|1
+@huhn_1 huhn_2 huhn_3|-16.0|fruehling*!ende sommer*heim|47400-107000
+@duerre_1 duerre_2 duerre_3|-16.0|gefahr|8300-19100
+~winter|-10|winter*!ende
+@schnee|-13|winter*weg|32000-78000
+dazu|ziel_dazu_1 ziel_dazu_2 ziel_dazu_3|-11.0|0|2|2|1
+helfer|ziel_helfer_1 ziel_helfer_2|-10.0|0|2|2|1
+hilft|ziel_hilft_1 ziel_hilft_2 ziel_hilft_3 ziel_hilft_4|-16.0|0|0|1|1
+bau|ziel_bau_1 ziel_bau_2 ziel_bau_3 ziel_bau_4|-11.0|0|0|2|1
+sturm|ziel_sturm|-2.6|0|0|0|1
+wert|wert_1|-13.0|0|0|0|1
+wert:1|wert_1|-13.0|0|0|0|1
+wert:2|wert_2|-12.53|0|0|0|1
+wert:3|wert_3|-12.06|0|0|0|1
+wert:4|wert_4|-11.59|0|0|0|1
+kippt|ziel_kippt|-12.0|0|2|2|1
+vorhaben|ziel_vorhaben_1 ziel_vorhaben_2|-11.0|0|0|2|1
+gewonnen|ziel_gewonnen|-1.6|0|0|0|1

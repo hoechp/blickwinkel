@@ -1,0 +1,18 @@
+Für das Verlies in „Blickwinkel“ brauchen wir deine Figuren ein zweites Mal, aus einer anderen Perspektive.
+
+Quer stehen sich Held links und Gegner rechts in Seitenansicht gegenüber, das passt. Hochkant steht der Held unten links und die Gegner stehen oben, aber alle sind weiter zur Seite gedreht und schauen aneinander vorbei. Künftig sollen sie sich auch hochkant ansehen:
+- Der Held ist von schräg hinten zu sehen. Er blickt und kämpft nach oben in die Tiefe und ein kleines Stück nach rechts.
+- Die Gegner sind von vorn zu sehen. Sie blicken und kämpfen nach unten auf uns zu und ein kleines Stück nach links.
+Das gilt für alle Haltungen, auch Angriff, Treffer, Gehen und Niederlage. Wenn man das Handy dreht, soll man sehen, wie sich die Perspektive ändert.
+
+Ordner: <Werkstatt>\rot-hoch
+- LIES-MICH.md zuerst lesen, dort stehen Perspektive, Maße, Licht und Umfang genau.
+- bestand\ enthält alle heutigen Bilder als Vorlage, heute\ Bildschirmfotos aus dem Spiel, liste.json jede gewünschte Datei.
+- probe.html zeigt alt und neu nebeneinander so angeordnet wie im Spiel. „python pruefe.py“ prüft Größe, Durchsichtigkeit und Standlinie.
+- Ergebnisse nach fertig\, der Rest bleibt unverändert.
+
+Es müssen dieselben Figuren bleiben: gleiche Kleidung, Waffen, Farben, Körpergröße und derselbe Tuschestil. Leite jede Figur aus ihrem heutigen Bild ab, mach zuerst „stehen“ fertig und daraus die anderen Haltungen. Die Perspektive muss echt sein: Verkürzungen, Rücken und Umhang des Helden, Klauen und Klingen, die auf uns zukommen. Spiegeln, Kippen oder Verzerren der alten Bilder genügt nicht.
+
+Stufe 1 ist eine Probe mit sieben Bildern: Krieger stehend, im Angriff und beim Gehen, Plünderer stehend und im Angriff, Ratte und Dämon stehend. Sieh sie dir in probe.html zusammen an, bessere nach, bis sich beide Seiten wirklich gegenüberstehen, und zeig mir dann ein Bild davon. Nach meinem Ja machst du die übrigen Stufen in einem Zug fertig: alle Haltungen, die Niederlagen und je Figur ein Zwischenbild für die Drehung.
+
+Halte den Fortschritt in stand.md fest, damit du nach einer Unterbrechung weitermachen kannst. Prüfe am Ende alles mit pruefe.py und sieh jede Figur einmal in probe.html an. Eingebaut wird es danach von Claude.

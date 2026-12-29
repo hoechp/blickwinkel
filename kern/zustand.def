@@ -1,0 +1,20 @@
+/* Der ganze Spielstand: nur 16-Bit-Zahlen. F(Name, Anzahl). Skins lesen ihn, ändern darf ihn nur der Kern. */
+F(phase,1) F(zurueck_zu,1) F(reise,1) F(tiefe,1) F(rueck,1) F(rueck_n,1) F(begeg,1) F(kaempfe,1) F(bosse,1)
+F(leben,1) F(lebenmax,1) F(stress,1) F(sockel,1) F(beute,1)
+F(deck_n,1) F(deck_k,60) F(deck_s,60)
+F(regel,32) F(ang_r,5) F(ang_fest,5) F(kauf,1)
+F(w_n,1) F(w_art,3) F(w_id,3) F(w_beute,3) F(w_stress,3) F(ohne_umkehr,1)
+F(b_n,1) F(b_art,5) F(b_k,5) F(b_s,5) F(anlass,1) F(beutel,1)
+F(t_id,1) F(zweck,1) F(noch,1) F(behalten,60) F(beh_n,1)
+F(k_id,1) F(k_beute,1) F(k_leben,1) F(k_stress,1) F(k_weh,1)
+F(r_tiefe,1) F(links,24)
+F(energie,1) F(ruestung,1) F(gift,1) F(runde,1) F(karten,1) F(dopp,1) F(staerke,1) F(fester,1) F(jede,1) F(ene_n,1) F(erster,1)
+F(zieh_n,1) F(zieh,60) F(hand_n,1) F(hand,10) F(abl_n,1) F(abl,60) F(gesp_n,1) F(gesp,60)
+F(g_n,1) F(g_art,6) F(g_leben,6) F(g_max,6) F(g_rue,6) F(g_gift,6) F(g_schritt,6) F(g_wut,6) F(g_x,6) F(g_lim,6)
+F(g_slot,6)                                              /* zu welcher offenen Begegnung (0–3) ein Gegenüber gehört */
+F(o_id,4) F(o_beute,4) F(o_weh,4) F(o_weg,4)             /* offene Begegnungen: Kampf + 1 (0 = frei), Gewinn, erlittener Verlust, entwischt */
+F(q_n,1) F(q_id,8) F(rundenende,1)                       /* Belohnungen, die am Rundenende warten */
+F(h_n,1) F(h_art,4) F(h_wert,4) F(h_rest,4)              /* Hilfe auf Zeit */
+F(w_da,1) F(dazu,1) F(heimweg,1) F(uhr,1)                /* Kreuzung schon ausgewürfelt, diese Runde schon etwas dazugenommen, auf dem Rückweg, Runden dieses Durchgangs */
+F(ziel,1) F(vorhaben,1) F(zuletzt_ein,1) F(sieg,1)
+F(maxrunde,1) F(rundsch,1) F(saat,2) F(rw,2) F(rk,2)
