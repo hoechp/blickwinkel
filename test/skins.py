@@ -12,7 +12,8 @@ window.wild = () => { const s = api.s, C = api.C, K = api.K;                /* z
   if (s.phase == C.P_KARTE) return api.zug(C.T_KARTE, zuf(s.deck_n)) || api.zug(C.T_NICHTS);
   return api.zug(C.T_WAHL, zuf(5)) || (zuf(3) ? api.zug(C.T_WAHL, zuf(3)) : api.zug(C.T_NICHTS)) || api.zug(C.T_WAHL, 0) || api.zug(C.T_NICHTS); };
 window.schwach = () => { const z = api.K.sichern(), p = api.D.felder.g_leben[0]; for (let i = 0; i < api.s.g_n; ++i) z[p + i] = 1; api.K.laden(z); };
-window.faul = () => { const t = api.ort.innerText + api.ort.innerHTML; const m = t.match(/.{0,60}(undefined|NaN|\\[object|Infinity).{0,40}/); return m ? m[0] : ''; };
+window.faul = () => { const t = api.ort.innerText + api.ort.innerHTML.replace(/data:[^"')]+/g, '');   /* in Bilddaten steht zufällig auch einmal NaN */
+  const m = t.match(/.{0,60}(undefined|NaN|\\[object|Infinity).{0,40}/); return m ? m[0] : ''; };
 window.gestaerkt = () => { const z = api.K.sichern(), f = api.D.felder; z[f.leben[0]] = z[f.lebenmax[0]] = 9000; api.K.laden(z); };
 """
 with browser.Seite(ordner=W + '/bau/web') as s:

@@ -6,13 +6,15 @@ W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class Leise(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.wasm': 'application/wasm', '.webp': 'image/webp', '.mp3': 'audio/mpeg'}
     def log_message(self, *a): pass
+class Lieferant(http.server.ThreadingHTTPServer):
+    def handle_error(self, *a): pass                                 # der Browser bricht beim Schließen Übertragungen ab
 class Seite:
     def __init__(s, breite=1280, hoehe=800, dunkel=False, handy=False, dichte=1, thema=None, ordner=W + '/bau/web', ruhig=False, vorab=''):
-        s.server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Leise, directory=ordner)); threading.Thread(target=s.server.serve_forever, daemon=True).start()
+        s.server = Lieferant(('127.0.0.1', 0), functools.partial(Leise, directory=ordner)); threading.Thread(target=s.server.serve_forever, daemon=True).start()
         s.dir = tempfile.mkdtemp(prefix='chr_', dir=W + '/bau'); s.p = subprocess.Popen([werkzeug.browser(), '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', '--mute-audio', '--autoplay-policy=user-gesture-required', '--remote-debugging-port=0', f'--user-data-dir={s.dir}', 'about:blank'], stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
         for _ in range(100):
             try: port = open(s.dir + '/DevToolsActivePort').read().split()[0]; break
-            except (FileNotFoundError, IndexError): time.sleep(.1)
+            except (OSError, IndexError): time.sleep(.1)                # Windows: Datei noch gesperrt
         ziel = next(t for t in json.load(urllib.request.urlopen(f'http://127.0.0.1:{port}/json')) if t['type'] == 'page'); pfad = ziel['webSocketDebuggerUrl'].split(port, 1)[1]
         s.k = socket.create_connection(('127.0.0.1', int(port)), 60); s.k.sendall(f'GET {pfad} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {base64.b64encode(os.urandom(16)).decode()}\r\nSec-WebSocket-Version: 13\r\n\r\n'.encode())
         b = b''
