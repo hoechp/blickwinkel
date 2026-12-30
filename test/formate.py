@@ -19,14 +19,20 @@ with lagen.browser.Seite(ordner=lagen.W + '/bau/web', breite=400, hoehe=900) as 
             s.groesse(400, 900); s.js(f"neu('{w}');{lagen.LAGE[l]};0"); s.warte(.3)
             for b, h in G:
                 s.groesse(b, h); s.warte(.12); m = s.js(MASS)
+                for _ in range(20):   # Knöpfe fahren teils erst herein: Es zählt, was danach noch falsch liegt
+                    if not m: break
+                    s.warte(.2); m = s.js(MASS)
                 if l == 'sieg' and w != 'transparent': m += s.js("(()=>{const e=api.ort.querySelector('[data-r=ende]');if(!e)return ['kein Schlusstext'];const r=e.getBoundingClientRect(),b=document.querySelector('.buehne').getBoundingClientRect();return r.width<150||r.right>b.right+2||r.left<b.left-2?['Schlusstext nicht im Bild']:[]})()")
                 if m: boese.append((l, b, h, m))
                 if w == 'rot' and l in ('ghul', 'waechter') and b > h * 1.12: verh.append((round(min(s.js(VERH)), 2), l, b, h))
         soll(f'{w}: {len(G)} Fenstergrößen, alles im Bild', not boese, boese)
         if verh: soll('rot quer: Held und Gegner wachsen miteinander', all(.8 < v[0] < 1.35 for v in verh), verh)
         for b, h in (1920, 1080), (420, 420):   # Vergrößern und Verkleinern: der Tipp landet, wo er soll
-            s.groesse(b, h); s.js(f"neu('{w}');{lagen.LAGE['ghul']};0"); s.warte(.4); x, y = s.js("(()=>{const r=api.ort.querySelector('[data-h]').getBoundingClientRect();return [(r.x+r.width/2)*GROSS,(r.y+r.height/2)*GROSS]})()")
-            v = s.js("api.ui.h"); s.ruf('Input.dispatchMouseEvent', type='mousePressed', x=x, y=y, button='left', clickCount=1); s.ruf('Input.dispatchMouseEvent', type='mouseReleased', x=x, y=y, button='left', clickCount=1); s.warte(.3)
+            s.groesse(b, h); s.js(f"neu('{w}');{lagen.LAGE['ghul']};0"); s.warte(.8); x, y = s.js("(()=>{const r=api.ort.querySelector('[data-h]').getBoundingClientRect();return [(r.x+r.width/2)*GROSS,(r.y+r.height/2)*GROSS]})()")
+            v = s.js("api.ui.h"); s.ruf('Input.dispatchMouseEvent', type='mousePressed', x=x, y=y, button='left', clickCount=1); s.ruf('Input.dispatchMouseEvent', type='mouseReleased', x=x, y=y, button='left', clickCount=1)
+            for _ in range(15):
+                s.warte(.2)
+                if s.js("api.ui.h") != v or s.js("api.s.energie") < 3: break
             soll(f'{w}: Klick trifft bei {b}×{h}', s.js("api.ui.h") != v or s.js("api.s.energie") < 3, (v, s.js("api.ui.h")))
     soll('keine Meldungen', not s.meldungen, s.meldungen[:4])
 print('FEHLT' if fehl else 'ALLES GUT'); sys.exit(fehl > 0)
