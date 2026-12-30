@@ -59,7 +59,11 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    Browser melden Orte von Elementen in Bildschirmpunkten, deshalb rechnet getBoundingClientRect hier zurück; Zeigerorte teilt welt.js selbst. */
 let GROSS = 1; { const roh = Element.prototype.getBoundingClientRect; Element.prototype.getBoundingClientRect = function () { const r = roh.call(this); return GROSS == 1 ? r : new DOMRect(r.x / GROSS, r.y / GROSS, r.width / GROSS, r.height / GROSS); }; }
 const istQuer = () => innerWidth > innerHeight * 1.12;
-function vergroessere(an) { const q = istQuer(), z = an ? Math.max(1, Math.min(3, Math.min(innerWidth / (q ? 880 : 440), innerHeight / (q ? 430 : 820)))) : 1, n = z < 1.06 ? 1 : Math.round(z * 100) / 100; if (n == GROSS) return; GROSS = n; const h = document.documentElement.style; h.zoom = n == 1 ? '' : n; h.setProperty('--gross', n); REGIE.neu(); }
+/* Höhe 480 quer und 820 hoch: So gelten auf großen Schirmen dieselben Stufen (min-height, max-height) wie im Spielmaß. Sehr kleine Fenster (kein Handy ist so klein) werden im Ganzen verkleinert statt gequetscht. an: true für die gezeichneten Welten, 'tafel' für Transparent, das auf großen Schirmen eine eigene Aufteilung hat. */
+function vergroessere(an) {
+  const B = innerWidth, H = innerHeight, tafel = an == 'tafel', q = tafel ? B > H : istQuer(), auf = tafel ? Math.min(2.4, B / 1000, H / 740) : Math.min(3, B / (q ? 880 : 440), H / (q ? 480 : 820)), ab = Math.min(1, B / (q ? 640 : 340), H / (q ? 320 : 600)), z = !an ? 1 : ab < 1 ? Math.max(.4, ab) : auf < 1.06 ? 1 : auf, n = Math.round(z * 100) / 100;
+  if (n == GROSS) return; GROSS = n; const h = document.documentElement.style; h.zoom = n == 1 ? '' : n; h.setProperty('--gross', n); REGIE.neu();
+}
 /* Tippen, für alle Welten und Seiten gemeinsam. Nach schnellem Ziehen verschluckt Chromium manchmal den nächsten Tipp: Kommt nach dem Loslassen kein click, lösen wir ihn selbst aus.
    Kommt der echte danach doch noch, zählt er nicht mehr: Sonst ginge alles, was sich aufklappen lässt, auf und sofort wieder zu. Wer einen laufenden Schwung anhält, wollte nichts antippen. */
 { let klick = 0, ersatz = 0, unten = 0, rollte = 0;
@@ -72,17 +76,17 @@ function vergroessere(an) { const q = istQuer(), z = an ? Math.max(1, Math.min(3
     addEventListener('pointerup', auf, true); addEventListener('pointercancel', auf, true);
   }, true); }
 let klappseite = ''; const klappen = seite => { const alt = seite == klappseite ? [...api.ort.querySelectorAll('details')].map(x => x.open) : []; klappseite = seite; return () => { const neu = api.ort.querySelectorAll('details'); if (alt.length == neu.length) neu.forEach((x, i) => { x.open = alt[i]; }); }; };
-function skinWechsel(s) { if (!s || s == aktiv) return; if (aktiv && aktiv.weg) aktiv.weg(api); REDE.weg(); aktiv = s; api.ui = {}; api.ort.className = 'skin-' + s.id; api.ort.innerHTML = ''; for (const x of ['onpointerdown', 'onclick', 'onchange', 'onmouseover', 'onfocusin']) api.ort[x] = null; vergroessere(!!s.gross); rahmenZeichnen(); lage(); sichern(); s.zeige(api, []); KLANG.lage(); api.nachZug && api.nachZug(); }
+function skinWechsel(s) { if (!s || s == aktiv) return; if (aktiv && aktiv.weg) aktiv.weg(api); REDE.weg(); aktiv = s; api.ui = {}; api.ort.className = 'skin-' + s.id; api.ort.innerHTML = ''; for (const x of ['onpointerdown', 'onclick', 'onchange', 'onmouseover', 'onfocusin']) api.ort[x] = null; vergroessere(s.gross); rahmenZeichnen(); lage(); sichern(); s.zeige(api, []); KLANG.lage(); api.nachZug && api.nachZug(); }
 /* Zurück-Geste des Handys: Beim Ziehen am Rand passiert sie leicht aus Versehen. Sie schließt zuerst, was offen ist, und verlässt das Spiel frühestens beim zweiten Mal ohne Berührung dazwischen. */
 function zurueckWache() {
   const wache = () => { try { if (history.state != 'spiel') history.pushState('spiel', ''); } catch (e) { } };
   addEventListener('pointerup', wache); addEventListener('popstate', () => { const u = api.ui; if (history.state == 'spiel' || u.o == null && u.h == null && !u.neu) return; u.o = null; u.h = null; u.neu = ''; wache(); aktiv.zeige(api, []); });
 }
-addEventListener('resize', () => vergroessere(!!(aktiv && aktiv.gross)));
+addEventListener('resize', () => vergroessere(aktiv && aktiv.gross));
 function rahmenStart() {
   api.ort = document.getElementById('skin'); let g = null; try { g = JSON.parse(localStorage.getItem(SPEICHER)); } catch (e) { }
   const s = SKINS.find(x => g && x.id == g.skin) || SKINS.find(x => x.farbe == 'transparent'); aktiv = s;
   if (g && g.g == DATEN.groesse && g.w == DATEN.stand && g.z) { KERN.laden(g.z); api.verlauf = g.v; api.mitwahl = g.m || []; api.saat = g.s; buchLaden(); mitStart(); } else { api.erster = true; KERN.neu(1, 1); }
-  api.ort.className = 'skin-' + s.id; vergroessere(!!s.gross); rahmenZeichnen(); lage(); s.zeige(api, []); KLANG.lage();
+  api.ort.className = 'skin-' + s.id; vergroessere(s.gross); rahmenZeichnen(); lage(); s.zeige(api, []); KLANG.lage();
   document.addEventListener('keydown', e => { if (!e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && aktiv.taste) aktiv.taste(api, e); }); zurueckWache();
 }

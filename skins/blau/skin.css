@@ -80,6 +80,8 @@
 .skin-blau .titelseite{--tboden:#0a0f1c;--tschein:#0a0f1c}.skin-blau .titelseite .ichbild{flex:1 1 auto!important}
 
 /* Querformat: breite Fotos, das Gerät füllt die Höhe; nah liegen links die Inhalte, rechts die Antworten */
+/* Die Fotos mit dem Gerät in der Hand sind schmal: In breiteren Fenstern schnitten sie das Gerät oben an */
+.skin-blau .w-hoch .buehne{max-width:calc(60vh/var(--gross,1))}
 .skin-blau .lang.mitfoto{--B:max(100cqw,208.33cqh);--H:calc(var(--B)*.48)}
 .skin-blau .lang.mitfoto .bildflaeche{top:calc((100cqh - var(--H))*.45)}.skin-blau .lang .geraet.imfoto{top:calc((100cqh - var(--H))*.45 + var(--H)*var(--o) - 1px)}
 .skin-blau .w-quer .status{height:36px;padding:0 6px}.skin-blau .w-quer .status .stein{width:34px;height:34px}.skin-blau .w-quer .akku{max-width:260px}
@@ -117,3 +119,4 @@
 .geschafft.skin-blau{font-family:var(--schrift,sans-serif);color:#16202e;background:none!important}.geschafft.skin-blau .gm{background:#fffffff5;border-radius:20px;box-shadow:0 10px 34px #0009}.geschafft.skin-blau .gt small{color:#1f7a3f;font-weight:bold}.geschafft.skin-blau .gt small::before{content:'✓ '}.geschafft.skin-blau .a-weg small{color:#8a5a12}.geschafft.skin-blau .a-weg small::before{content:''}.geschafft.skin-blau .gb{border-radius:13px}.geschafft.skin-blau .gp{background:#e3f3e7;color:#17592f;border-radius:11px;padding:5px 0;font-size:15px}
 .abschied .haken{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;background:#2f9a55;color:#fff;font:bold 38px/64px sans-serif;text-align:center;box-shadow:0 4px 16px #0007;z-index:5}
 .abschied .inhalte:not(.n1) .haken{width:42px;height:42px;margin:-21px;font-size:25px;line-height:42px}
+/* In breiteren Fenstern läge das Schild auf der Kopfzeile des Geräts */@media(min-aspect-ratio:11/20){.skin-blau .w-hoch .mitfoto .ortname{display:none}}

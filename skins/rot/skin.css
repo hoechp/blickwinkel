@@ -99,6 +99,8 @@
 @media(max-height:680px){.skin-rot .w-hoch .gruft.voll{flex-basis:26%}.skin-rot .w-hoch .gruft[data-ort=gang]{flex-basis:18%}}
 @media(max-width:700px){.skin-rot .w-quer .info{font-size:10.5px;letter-spacing:-.15px;padding-left:8px;padding-right:8px}}
 
+/* Quer auf großen Schirmen: Held und Gegner wachsen miteinander, höchstens nach der Breite des Raums. Auf Handys ändert das nichts */
+.skin-rot .w-quer .gruft{container-type:size}.skin-rot .w-quer .ich{height:min(98%,26.5cqw)}.skin-rot .w-quer .horde .fig{max-width:16.5cqw}.skin-rot .w-quer :is(.n1,.n2).horde .gegner{--fb:min(60cqh,16.5cqw);grid-template-columns:max(44%,var(--fb)) 1fr;flex-basis:max(270px,calc(var(--fb) + 150px))}
 /* Neben den Zügen: weiter vordringen, umkehren; Helfer an deiner Seite */
 .skin-rot .nb{background:linear-gradient(#4a2320,#2a1212)!important;border:1px solid #a86a4e!important;border-radius:4px}
 .skin-rot .beistand{position:absolute;left:20%;bottom:0;height:96%;width:19%;z-index:2;display:flex;align-items:flex-end;gap:4px}.skin-rot .beistand>div{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end}.skin-rot .beistand .hfig{flex:1;min-height:40px;order:1}.skin-rot .beistand span{flex:none;background:#0f1c1cd9;border:1px solid #4e8a80;border-radius:3px;font-size:10.5px;line-height:1.15;padding:2px 5px;text-align:center}
@@ -108,13 +110,19 @@
 .skin-rot .w-quer .beistand>div{flex-direction:row;align-items:flex-end}.skin-rot .w-quer .beistand .hfig{order:0;height:100%;flex:1.1}.skin-rot .w-quer .beistand span{flex:1;margin-bottom:6px;align-self:flex-end}.skin-rot .w-quer .beistand>div+div .hfig{display:none}
 .skin-rot .w-quer :is(.n3,.n4,.n5,.n6) .gw+.gd{display:none}.skin-rot .w-quer .n4 .vorhat{font-size:11px;padding:1px 5px}.skin-rot .w-quer .n4 .schild{font-size:10.5px;min-height:0}.skin-rot .w-quer .nb{min-height:30px}
 .skin-rot .w-hoch .beistand{left:58%;width:41%;height:42%;bottom:4px}
+.skin-rot .w-quer .lager{height:min(62%,31cqw)}.skin-rot .w-quer .erzaehlt .lager{height:min(45%,24cqw)}
+/* hohe Räume: Die Tore stehen auf dem Boden und wachsen mit (das Bild endet bei .765 der Höhe an der Wand) */
+@media(min-height:480px){.skin-rot .w-quer .t-weg{align-content:safe end;padding-bottom:max(10px,calc(21cqh - 62px))}.skin-rot .w-quer .t-weg .opt{min-height:max(208px,46cqh)}}
+/* breite Hochkantfenster: Der Schauplatz wächst mit der Breite, sonst bliebe vom Bild nur ein Streifen */
+@media(min-width:560px) and (min-height:700px){.skin-rot .w-hoch{--bb:min(100vw/var(--gross,1),75vh/var(--gross,1))}.skin-rot .w-hoch .gruft:is(.voll,.erzaehlt){min-height:calc(var(--bb)*.5)}.skin-rot .w-hoch .gruft:is([data-ort=gang],[data-ort=ende]),.skin-rot .w-hoch .gruft[data-ort=gang]:has(+.v-weg){min-height:calc(var(--bb)*.54)}}
+.skin-rot .w-quer .gruft:has(.n1) .beistand{width:26%}.skin-rot .w-quer .gruft:has(.n1) .beistand .hfig{flex:0 0 max(50%,min(55cqh,14cqw))}
 /* Ziele: gemalt, was am Ende dort steht */
 .skin-rot .zielbild{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
 .skin-rot .w-quer .ziele .tafel3{left:0}.skin-rot .w-quer .t-ziel{grid-template-columns:repeat(3,1fr);gap:14px;padding:6px 16px}.skin-rot .t-ziel .opt{padding:6px!important}.skin-rot .w-quer .t-ziel .zielbild{height:min(40vh,170px);aspect-ratio:auto;object-position:50% 60%}
 .skin-rot .w-hoch .t-ziel{grid-template-columns:1fr}.skin-rot .w-hoch .t-ziel .opt{flex-direction:row;align-items:center;gap:10px}.skin-rot .w-hoch .t-ziel .zielbild{flex:none;width:136px}
 .skin-rot .zielkarte{grid-column:1/-1;display:flex;align-items:center;gap:10px}.skin-rot .zielkarte .zielbild{flex:none;width:104px}.skin-rot .zielkarte .vorhaben{flex:1}.skin-rot .w-hoch .zielkarte .vorhaben{height:46px}.skin-rot .w-hoch .zielkarte .vorhaben em{line-height:1.3;padding-top:6px}.skin-rot .w-hoch .zielkarte .vorhaben b{display:block}
 .skin-rot .vorhaben{border-color:#6e3a32}.skin-rot .vorhaben i{background:#a8743a}.skin-rot .vorhaben i.plus{background:repeating-linear-gradient(135deg,#a8743a 0 4px,#5a3a20 4px 8px)}
-.skin-rot .w-quer [data-ort=sieg]>.zielbild{position:absolute;left:0;top:0;height:100%;width:auto;border-radius:0;z-index:2}.skin-rot .w-quer [data-ort=sieg] .tafel3{left:calc((100vh - 34px)*1.34)}
+.skin-rot .w-quer [data-ort=sieg]>.zielbild{position:absolute;left:0;top:0;height:100%;width:min(134cqh,52cqw);aspect-ratio:auto;border-radius:0;z-index:2}.skin-rot .w-quer [data-ort=sieg] .tafel3{left:min(134cqh,52cqw)}
 .skin-rot .w-hoch .gruft[data-ort=sieg]{flex-basis:auto}.skin-rot .w-hoch [data-ort=sieg]>.zielbild{position:relative;z-index:1;border-radius:0}
 
 /* Volle Wegwahl im Hochformat: erst gibt der Gang nach, dann wird gerollt */

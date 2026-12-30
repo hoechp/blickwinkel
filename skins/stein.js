@@ -63,8 +63,8 @@ const STEIN = (() => {
     }; if (lebt) requestAnimationFrame(lauf);
     if (!o.tipp) return; el.style.touchAction = 'none';
     el.onpointerdown = e => { faust = { x: e.clientX, y: e.clientY, weg: 0 }; ziel = null; vx = vy = 0; el.setPointerCapture(e.pointerId); };
-    el.onpointermove = e => { if (!faust) return; const s = 2.1 / el.clientWidth, dx = (e.clientX - faust.x) * s, dy = (e.clientY - faust.y) * s; faust.weg += Math.abs(e.clientX - faust.x) + Math.abs(e.clientY - faust.y); faust.x = e.clientX; faust.y = e.clientY; vx = dx; vy = dy; M = dreh(dreh(M, [0, 1, 0], dx), [1, 0, 0], -dy); if (!lebt) mal1(0); };
-    el.onpointerup = el.onpointercancel = e => { const f = faust; faust = null; if (!f || f.weg > 9 || e.type == 'pointercancel') return; const r = el.getBoundingClientRect(), x = (e.clientX - r.x) * w / r.width, y = (e.clientY - r.y) * w / r.height;
+    el.onpointermove = e => { if (!faust) return; const s = 2.1 / el.clientWidth / GROSS, dx = (e.clientX - faust.x) * s, dy = (e.clientY - faust.y) * s; faust.weg += Math.abs(e.clientX - faust.x) + Math.abs(e.clientY - faust.y); faust.x = e.clientX; faust.y = e.clientY; vx = dx; vy = dy; M = dreh(dreh(M, [0, 1, 0], dx), [1, 0, 0], -dy); if (!lebt) mal1(0); };
+    el.onpointerup = el.onpointercancel = e => { const f = faust; faust = null; if (!f || f.weg > 9 || e.type == 'pointercancel') return; const r = el.getBoundingClientRect(), x = (e.clientX / GROSS - r.x) * w / r.width, y = (e.clientY / GROSS - r.y) * w / r.height;
       for (let i = L.length - 1; i >= 0 && L[i].N[2] > 0; --i) { const Q = L[i].Q; let drin = false; for (let a = 0, d = Q.length - 1; a < Q.length; d = a++) if ((Q[a][1] > y) != (Q[d][1] > y) && x < (Q[d][0] - Q[a][0]) * (y - Q[a][1]) / (Q[d][1] - Q[a][1]) + Q[a][0]) drin = !drin; if (drin) { const q = L[i].e; if (q.roh) { wahl = null; o.tipp(null); } else { wahl = q.k; ziel = q; o.tipp(q.k); } if (!lebt) { if (ziel) M = zu(M, ziel.n); mal1(0); } return; } } };
   }
   return { bau, zeige, FARBE };

@@ -210,6 +210,7 @@ PK: „Wenn du denkst, du kannst es realistisch und schön in allen Welten umset
 - **Große Bildschirme:** Auf Tablet und Rechner wächst die Welt als Ganzes mit, höchstens dreifach.
 - **Bildlage** im Menü der installierten App: frei, immer hoch oder immer quer (Vorgabe: frei).
 - Bilder dafür: nur Blau brauchte neue (acht Bilder, 0,61 $); alle anderen Welten nutzen vorhandene.
+- **PC und andere Fenster (PK, 30.12.2026):** Jede Welt wird im Ganzen größer oder kleiner und behält ihr Seitenverhältnis; was übrig bleibt, ist Rand. Beim Ziehen am Fenster wachsen Figuren immer gemeinsam. In hohen Räumen stehen Tore und Figuren weiter auf dem Boden.
 
 ## Blickrichtung in Gelb (PK, 29.12.2026)
 Quer blicken die eigenen Leute nach rechts und die Gesandten nach links. Hochkant blickt in jeder Reihe alles zur Mitte: links Stehende nach rechts, rechts Stehende nach links; genau in der Mitte ist es zufällig, auch innerhalb eines Stapels. Gilt ebenso beim Einstellen. Gemälde (Schiff, Pfefferlager, Seesturm) werden nie gespiegelt. In den Bilddateien selbst blicken alle Leute nach rechts und alle Gesandten nach links (47 und 74 Bilder einzeln geprüft; Ausrufer, Bürgin und Gutsverwalterin dafür gespiegelt). Neue Bilder ebenso anlegen; bei Gruppen zählt die Hauptrichtung.

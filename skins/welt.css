@@ -3,7 +3,8 @@
 #skin:has(>.welt){flex:1;min-height:0;position:relative}
 .welt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;font:13px/1.25 var(--schrift,sans-serif);color:var(--tinte);background:var(--rand);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .welt .buehne{position:relative;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:var(--grund)}
-.welt.w-hoch .buehne{max-width:640px}.welt.w-quer .buehne{max-width:1240px}
+/* Die Bühne behält ein Seitenverhältnis, für das die Bilder gemacht sind: hoch höchstens 3:4, quer zwischen 4:3 und 2,6:1. Was übrig bleibt, ist Rand */
+.welt.w-hoch .buehne{max-width:calc(75vh/var(--gross,1))}.welt.w-quer .buehne{max-width:calc(260vh/var(--gross,1));max-height:calc(75vw/var(--gross,1))}
 .welt button{font:inherit;color:inherit;text-align:left;border:0;background:none;padding:0;margin:0;cursor:pointer;touch-action:manipulation;border-radius:0}
 .welt button:focus-visible{outline:2px solid var(--wahl);outline-offset:1px}
 .welt [aria-disabled=true]{cursor:default;opacity:.5}
@@ -27,7 +28,7 @@
 .welt .runde{display:flex;flex-direction:column;justify-content:center}.welt .runde b{font-size:15px}.welt .runde.laeuft{animation:welt-puls 1.2s linear}
 @keyframes welt-puls{from{box-shadow:inset 0 0 0 0 var(--wahl)}to{box-shadow:inset 340px 0 0 0 #fff5}}
 .welt .tafel{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--tafel,var(--grund));color:var(--tafeltinte,var(--tinte))}
-.welt .tafel>[data-r]{flex:1;min-height:0;padding:12px 14px;user-select:text;font-size:14px;line-height:1.4}.welt .tafel>.knopf{margin:8px 14px;flex:none}
+.welt .tafel{padding-inline:max(0px,calc(50% - 490px))}.welt .tafel>[data-r]{flex:1;min-height:0;padding:12px 14px;user-select:text;font-size:14px;line-height:1.4}.welt .tafel>.knopf{margin:8px 14px;flex:none}
 .welt .tafel h2{font-size:18px;margin:4px 0 8px;padding:0}.welt .tafel h3{margin:12px 0 4px}.welt .tafel p,.welt .tafel ul,.welt .tafel ol{margin:6px 0;padding-left:0}.welt .tafel ul,.welt .tafel ol{padding-left:20px}.welt .tafel li{margin:4px 0}.welt .tafel table{border-collapse:collapse;width:100%;font-size:12px}.welt .tafel td,.welt .tafel th{border:1px solid var(--linie);padding:3px 5px;text-align:left;vertical-align:top}.welt .tafel label{display:block;padding:8px 0}.welt .tafel fieldset{border:1px solid var(--linie)}
 .welt .ml{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.welt .ml .knopf{min-height:46px}
 .welt .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.welt .dl div{border:1px solid var(--linie);padding:5px 8px;font-size:12px}

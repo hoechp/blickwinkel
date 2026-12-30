@@ -18,6 +18,7 @@ worte.py gruen erklaerung
 worte.py blau
 welten.py gruen
 bildlage.py
+formate.py
 blick.py
 bau.py transparent rot gruen
 bau.py gelb blau
