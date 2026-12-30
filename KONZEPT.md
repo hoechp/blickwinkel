@@ -239,4 +239,6 @@ Quer blicken die eigenen Leute nach rechts und die Gesandten nach links. Hochkan
 
 **Aufbauen (Schiff, Barrikade, Prachtkürbis, Urlaubsplan):** gemessen und so gelassen. Samt der Probe danach dauert es im Schnitt 5,1 Runden, der große Ruhige 6,7.
 
+**Aufbauen mit Karten, die auch Schaden machen (PK, 30.12.2026):** Ohne Gegner war „Konter“ gesperrt, obwohl er die stärkste Rüstung gab. Jetzt geht die Rüstung jeder Karte in den Bau. Ihr Schaden und ihr Gift entfallen dort, Boni für den nächsten Schlag bleiben erhalten. Ist auch ein Gegner da, wählt man zwischen ihm und dem Bau; ohne Gegner genügt ein Tipp. Reine Angriffe bleiben ohne Gegner gesperrt, ebenso Rüstung, die sich am Gift des Gegners bemisst. Geprüft von `test/kern.py` und `test/bau.py`.
+
 **Transparent erklärt** Schwere, Schwund und Nachwirkung je einmal mit einem Satz, sobald sie zum ersten Mal zählen. Die Zahl am Stapel („3×“) steht in allen Welten. Geprüft von `test/einmal.py`.

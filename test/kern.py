@@ -74,6 +74,9 @@ static void gezielt(void) {                                          /* Fälle, 
     tu(T_FERTIG, 0, 0); P(zahl(E_HILFT) == 1 && V(phase) == P_LOHN); tu(T_NICHTS, 0, 0); P(V(phase) == P_KAMPF && V(hand_n) == G_HAND && V(runde) == 2); for (i = 1; i < 5; ++i) { x = V(h_n); tu(T_FERTIG, 0, 0); P(zahl(E_HILFT) == (i < G_HILFE_RUNDEN)); } P(!V(h_n));
     /* Aufbauen: Rüstung geht hinein statt auf den Spieler; fertig wird daraus, was es zu überstehen gilt */
     stelle("S2", 0, "BAU", 5); V(leben) = V(lebenmax) = 30000; b = a; P(!tu(T_SPIEL, 0, ZU_BAU + 1)); P(!memcmp(&a, &b, sizeof a)); P(tu(T_SPIEL, 0, ZU_BAU)); P(!V(ruestung) && zahl(E_WANDEL) == 1 && A(g_art)[0] == gegn("STURM") && A(g_leben)[0] == A(g_max)[0] && V(phase) == P_KAMPF);
+    { static const char *mit[] = { "R4", "G5" };                     /* Karten mit Gegenüber (PK, 30.12.2026): Ihre Rüstung geht auch ohne Gegner in den Bau, Schaden und Gift entfallen; ohne Rüstung geht dort nichts */
+      for (i = 0; i < 2; ++i) { stelle(mit[i], 0, "BAU", 100); V(dopp) = 2; b = a; P(!tu(T_SPIEL, 0, 0)); P(!memcmp(&a, &b, sizeof a)); P(tu(T_SPIEL, 0, ZU_BAU)); P(A(g_leben)[0] == 95 && !V(ruestung) && !A(g_gift)[0] && V(dopp) == 2 && zahl(E_BAU) == 1 && !zahl(E_TREFFER) && !zahl(E_GEGNER_GIFT)); }
+      stelle("S1", 0, "BAU", 100); P(!tu(T_SPIEL, 0, ZU_BAU)); stelle("G6", 0, "BAU", 100); P(!tu(T_SPIEL, 0, ZU_BAU)); }
     /* Was wertvoller wird: jede Runde mehr, dann ist es zu spät */
     stelle("S1", 0, "DIEB", 200); V(beute) = 0; for (i = 0; i < G_MN[gegn("DIEB")]; ++i) { P(V(phase) == P_KAMPF && A(g_schritt)[0] == i); tu(T_FERTIG, 0, 0); } P(zahl(E_VERPASST) == 1 && V(phase) == P_WEG && !V(beute));
     stelle("S1", 0, "DIEB", 200); V(beute) = 0; tu(T_FERTIG, 0, 0); tu(T_FERTIG, 0, 0); x = A(g_x)[0]; P(x > 0); A(g_leben)[0] = 1; A(deck_k)[A(hand)[0]] = kart("S1"); tu(T_SPIEL, 0, 0); P(V(beute) == x + A(o_beute)[0]);

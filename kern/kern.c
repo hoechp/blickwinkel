@@ -31,7 +31,7 @@ static void plus(i16 *z, i16 n) { *z = grenze((i32)*z + n); }                   
 u16 stark(i16 n) { i16 s = V(stress); if (s > STRESSMAX) s = STRESSMAX; return (u16)grenze(((i32)n * MULT[s] + 50) / 100); }
 i16 kosten(u16 k, u16 s) { return K_E[k * 3 + s]; }
 u16 zielt(u16 k) { return K_ZIEL[k]; }
-u16 baubar(u16 k) { const Wirkung *w = &K_W[k * WJE]; u16 i; if (K_ZIEL[k]) return 0; for (i = 0; i < WJE; ++i) if (w[i].op == W_RUE || w[i].op == W_RUE_ENE || w[i].op == W_RUE_STR) return 1; return 0; }
+u16 baubar(u16 k) { const Wirkung *w = &K_W[k * WJE]; u16 i; for (i = 0; i < WJE; ++i) if (w[i].op == W_RUE || w[i].op == W_RUE_ENE || w[i].op == W_RUE_STR) return 1; return 0; }
 u16 greifbar(u16 g) { return g < (u16)V(g_n) && !G_GUT[A(g_art)[g]] && !G_BAUT[A(g_art)[g]]; }
 static i16 lkost(u16 k, u16 s) { return K_L[k * 3 + s]; }
 u16 darf(u16 h) {
@@ -357,12 +357,14 @@ static u16 sieg(void) {
     begegnungen(); if (V(g_n)) return 0;
     weiter(); return 1;
 }
+static u16 braucht(u16 op) { return op <= W_SCH_DECK || op == W_RUE_GIFT || op == W_GIFT || op == W_GIFTA || op == W_GIFT_MAL || op == W_GIFT_JETZT || op == W_TOT_LEB || op == W_TOT_BEUTE; }   /* wirkt nur an einem Gegner */
 static u16 spiele(u16 h, u16 z) {
-    u16 d, k, s, i, j, hieb = 0; i16 e, n, x, l, m, vorher, bau = -1; const Wirkung *w;
+    u16 d, k, s, i, j, hieb = 0, nur; i16 e, n, x, l, m, vorher, bau = -1; const Wirkung *w;
     if (!darf(h)) return 0;
     d = A(hand)[h]; k = A(deck_k)[d]; s = A(deck_s)[d]; w = &K_W[k * WJE];
-    if (zielt(k)) { if (!greifbar(z)) return 0; }
-    else { if (z >= ZU_BAU) { bau = z - ZU_BAU; if (bau >= V(g_n) || !G_BAUT[A(g_art)[bau]] || !baubar(k)) return 0; } z = 0; }
+    if (z >= ZU_BAU) { bau = z - ZU_BAU; if (bau >= V(g_n) || !G_BAUT[A(g_art)[bau]] || !baubar(k)) return 0; z = 0; }
+    else if (!zielt(k)) z = 0; else if (!greifbar(z)) return 0;
+    nur = bau >= 0 && zielt(k);                                                              /* Schaden und Gift haben dann kein Gegenüber und entfallen */
     e = kosten(k, s); x = V(energie); if (e < 0) V(energie) = 0; else V(energie) -= e;
     for (i = h, --V(hand_n); i < (u16)V(hand_n); ++i) A(hand)[i] = A(hand)[i + 1];
     ++V(karten); ereignis(E_KARTE, d, bau >= 0 ? bau : z, bau >= 0);
@@ -371,6 +373,7 @@ static u16 spiele(u16 h, u16 z) {
     if (K_STRESS[k]) { stresse(K_STRESS[k]); if (HAT(R_STRESS_ZIEH)) ziehe(WERT(R_STRESS_ZIEH)); }
     vorher = V(g_n) ? A(g_leben)[z] : 0; m = mal();
     for (i = 0; i < WJE && w->op && V(phase) != P_ENDE; ++i, ++w) {                          /* wer an Dornen stirbt, für den wirkt der Rest der Karte nicht mehr */
+        if (nur && braucht(w->op)) continue;
         n = wirkwert(w->op, w->n[s], x, m, z);
         if (w->op <= W_SCH_DECK) {
             hieb = 1;

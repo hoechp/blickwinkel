@@ -23,8 +23,10 @@
   const auswahl = () => { const l = deckreihe(), z = S.zweck; if (S.phase == C.P_BEHALTEN) return l.filter(x => !standard(x) || x.st > 0).sort((a, b) => standard(a) - standard(b)); return z == C.Z_ENTSORGEN ? l : l.sort((a, b) => (z == C.Z_UPGRADE) * ((a.st > 1) - (b.st > 1)) || standard(a) - standard(b)); };
   /* Wann wird nachgefragt? Nur, wo ein Tipp etwas Unwiederbringliches vergibt. Karten ohne Zielwahl spielen sofort. Leerer Text = keine Frage. */
   /* Worauf ein Zug geht: die Greifbaren; Puffer darf auch in etwas Entstehendes (Ziel 8 + Platz). ziel1 = wenn es nichts zu wählen gibt */
-  const greifbare = () => Array.from({ length: S.g_n }, (_, i) => i).filter(K.greifbar), handk = i => S.deck_k[S.hand[i]], bauPlatz = () => Array.from({ length: S.g_n }, (_, i) => i).find(i => D.gegner[S.g_art[i]].eigen.BAUT != null), baut = i => bauPlatz() != null && K.baubar(handk(i));
-  const ziel1 = i => K.zielt(handk(i)) ? greifbare()[0] || 0 : 0, waehlt = i => K.zielt(handk(i)) ? greifbare().length > 1 : baut(i), trifft = (i, g) => K.zielt(handk(i)) ? K.greifbar(g) ? g : null : baut(i) && g == bauPlatz() ? C.ZU_BAU + g : null;
+  const greifbare = () => Array.from({ length: S.g_n }, (_, i) => i).filter(K.greifbar), handk = i => S.deck_k[S.hand[i]], bauPlatz = () => Array.from({ length: S.g_n }, (_, i) => i).find(i => D.gegner[S.g_art[i]].eigen.BAUT != null), hinein = i => bauPlatz() != null && K.baubar(handk(i)), baut = i => hinein(i) && !K.zielt(handk(i));
+  /* hinein = ihr Puffer passt in das Entstehende; baut = und die Wahl ist: dorthin oder für dich. Karten mit Gegenüber wählen zwischen Gegenüber und Entstehendem, dort zählt nur ihr Puffer */
+  const ziele = i => [...greifbare(), ...(hinein(i) ? [C.ZU_BAU + bauPlatz()] : [])], ziel1 = i => K.zielt(handk(i)) ? ziele(i)[0] || 0 : 0, waehlt = i => K.zielt(handk(i)) ? ziele(i).length > 1 : baut(i), trifft = (i, g) => K.zielt(handk(i)) && K.greifbar(g) ? g : hinein(i) && g == bauPlatz() ? C.ZU_BAU + g : null;
+  const zielwort = i => !K.zielt(handk(i)) ? W.d.bau_wo : hinein(i) ? W.d.bau_ziel : W.d.ziel;
   const toedlich = (i, z = ziel1(i)) => { const r = K.versuche(C.T_SPIEL, i, z); return !!r && r.danach.phase == C.P_ENDE; };
   const nachfrage = () => {
     if (S.phase == C.P_BEHALTEN) { const n = Math.min(K.plaetze(), auswahl().reduce((a, x) => a + x.i.length, 0)); return S.beh_n < n ? z0('f_behalten', { a: S.beh_n, n }) : ''; }
@@ -91,7 +93,7 @@
   }
   /* Handkarte mit den Werten, die sie jetzt wirklich hat (rechnet der Kern); Abweichungen vom Aufdruck fett */
   function jetztZeilen(i, k, st) {
-    const c = D.karten[k], j = K.jetzt(i, ziel1(i)), z = [];
+    const c = D.karten[k], j = K.jetzt(i, greifbare()[0] || 0), z = [];
     c.w.forEach(([op, n, m], x) => { const r = W.jetzt(op, n[st], m[st], j.w[x], greifbare().length == 1); if (r.t) z.push(r.statt != null ? `<b>${h(r.t)}</b> <s>${r.statt}</s>` : h(r.t) + (r.ist != null ? ` <b>= ${r.ist}</b>` : '')); });
     const dazu = (op, n, wo) => { if (n) z.push(`<b>${h(W.wirkung(op, n, 1))}</b> ${wo}`); }; dazu('RUE', j.rue, W.d.regelwort); dazu('SCHA', j.alle, W.d.kampfwort); dazu('ENE', j.ene, W.d.regelwort); dazu('ZIEH', j.zieh, W.d.regelwort);
     if (c.einmal) z.push(W.d.einmal); if (c.bleibt) z.push(W.d.bleibt); return z;
@@ -122,7 +124,7 @@
     ordne(l).forEach((x, j) => { o += karte(x.k, x.st, { knopf: `data-h="${x.i}"`, aus: !x.darf, gew: x.gew, mal: x.mal, taste: (j + 1) % 10, kurz: hoch, html: jetztZeilen(x.i, x.k, x.st) }); });
     return o + '</section>';
   }
-  const hinweis = u => { const zi = waehlt(u.h), z = zi && u.tz == null ? K.zielt(handk(u.h)) ? W.d.ziel : W.d.bau_wo : zi || toedlich(u.h) ? `${W.d.letztes} Trotzdem: noch einmal antippen` : W.d.los; return `<p class="hinweis">${z}${dich(u.h)}${hoch ? '' : '. Daneben tippen hebt die Auswahl auf<kbd> (oder Esc)</kbd>.'}</p>`; };
+  const hinweis = u => { const zi = waehlt(u.h), z = zi && u.tz == null ? zielwort(u.h) : zi || toedlich(u.h) ? `${W.d.letztes} Trotzdem: noch einmal antippen` : W.d.los; return `<p class="hinweis">${z}${dich(u.h)}${hoch ? '' : '. Daneben tippen hebt die Auswahl auf<kbd> (oder Esc)</kbd>.'}</p>`; };
   /* Hochformat: deine Werte und eine Zeile fester Höhe, damit beim Antippen nichts springt */
   const duHoch = m => `<section class="du"><div class="reihe1">${leib()}${zelle(W.d.ene, S.energie, ' gross')}</div><div class="reihe2">${nebenbei().map(x => `<span>${x.replace('Züge gemacht', 'gemacht')}</span>`).join('')}</div></section>${m.length ? `<section class="boni">${m.join(' · ')}</section>` : ''}<section class="info"><div>${A.ui.h != null ? hinweis(A.ui) : A.ui.neu ? `<p class="einmal">${A.ui.neu}</p>` : stressDanach() + (vonSelbst() ? `<br><span class="selbst">${W.d.vonselbst}</span>` : `<br>${uhrGleich() ? `<b>${W.d.uhr1}</b>` : uhrText()}`)}</div></section>`;
   function zeigVorschau(i, z) {
@@ -296,6 +298,6 @@ ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<li>${z0('h' + i, x)}</li>`).joi
     else if (n == 0) A.zug(C.T_NICHTS); else if ([C.P_ZIEL, C.P_WEG, C.P_LOHN, C.P_TAUSCH, C.P_BASIS].includes(S.phase)) A.zug(C.T_WAHL, n - 1);
   }
   /* Dieselben Fakten für die farbigen Welten: jede reicht ihre Sprache mit (worte.js) */
-  window.FAKT = { abSchritt, ortZahl: () => ortZahl(), nachAufbruch, setze(api, worte) { W = worte; A = api; K = api.K; S = api.s; C = api.C; D = api.D; hoch = true; }, h, v, fak, starkBei, kosten, zeilen, stufenzeilen, jetztZeilen, schritt, deckreihe, regelText, eigene, summe, vorschau, endeText, auswahl, nachfrage, toedlich, dich, stressDanach, gegnerKurz, steckbrief, liegen, liegenListe, greifbare, baut, bauPlatz, ziel1, waehlt, trifft, kipptIn, hilfen, uhrText, uhrGleich, neben, umSeite, zielName, zielSoll, vorhaben, angebote, ordne, wegHilfe, kurve, hilfe, mitSeite, mitTafel, mitWahl, steinSeite, belebe };
+  window.FAKT = { abSchritt, ortZahl: () => ortZahl(), nachAufbruch, setze(api, worte) { W = worte; A = api; K = api.K; S = api.s; C = api.C; D = api.D; hoch = true; }, h, v, fak, starkBei, kosten, zeilen, stufenzeilen, jetztZeilen, schritt, deckreihe, regelText, eigene, summe, vorschau, endeText, auswahl, nachfrage, toedlich, dich, stressDanach, gegnerKurz, steckbrief, liegen, liegenListe, greifbare, baut, bauPlatz, ziele, zielwort, ziel1, waehlt, trifft, kipptIn, hilfen, uhrText, uhrGleich, neben, umSeite, zielName, zielSoll, vorhaben, angebote, ordne, wegHilfe, kurve, hilfe, mitSeite, mitTafel, mitWahl, steinSeite, belebe };
   skin({ id: 'transparent', farbe: 'transparent', name: 'Transparent', zeige, taste, weg: () => { licht(false); uhrAus(); document.body.classList.remove('fest', 'ohnerahmen'); }, mitspieler: () => { W = TT; const a = A.ort.querySelectorAll('.mit'); a.forEach(x => { x.outerHTML = mitTafel(); }); }, texte: TT });
 })();

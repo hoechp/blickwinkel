@@ -13,7 +13,7 @@ AUS u16 b_ezahl(void) { return e_n; }
 AUS void b_neu(u16 a, u16 b) { ZP = &haupt; neu(a, b); }
 AUS u16 b_tu(u16 w, u16 a, u16 b) { ZP = &haupt; return tu(w, a, b); }
 AUS u16 b_versuche(u16 w, u16 a, u16 b) { u16 r; probe = haupt; ZP = &probe; r = tu(w, a, b); ZP = &haupt; return r; }   /* wie tu, aber nur auf der Kopie */
-AUS u16 b_darf(u16 h) { u16 g; ZP = &haupt; if (!darf(h)) return 0; if (!zielt(A(deck_k)[A(hand)[h]])) return 1; for (g = 0; g < (u16)V(g_n); ++g) if (greifbar(g)) return 1; return 0; }   /* bezahlbar, und es ist jemand da, den es treffen kann */
+AUS u16 b_darf(u16 h) { u16 g; ZP = &haupt; if (!darf(h)) return 0; if (!zielt(A(deck_k)[A(hand)[h]])) return 1; for (g = 0; g < (u16)V(g_n); ++g) if (greifbar(g) || G_BAUT[A(g_art)[g]] && baubar(A(deck_k)[A(hand)[h]])) return 1; return 0; }   /* bezahlbar, und es ist jemand da, den es treffen kann, oder ein Bau, in den ihre Rüstung passt */
 AUS u16 b_zielt(u16 k) { return zielt(k); }
 AUS u16 b_stark(u16 n) { ZP = &haupt; return stark(n); }
 AUS void b_jetzt(u16 h, u16 z) { ZP = &haupt; jetzt(h, z); }

@@ -235,6 +235,7 @@ dazu|Dazunehmen|Weiter vordringen|Noch ein Beet|Noch ein Geschäft|Noch was anfa
 dazu_r|Nächstes angehen|Weiter hinauf|Weiter heimwärts|Weiterreisen|Weitermachen
 um_ja2|Ja, zurücklassen|Ja, zurücklassen|Ja, stehen lassen|Ja, offen lassen|Ja, liegen lassen
 bau_wo|Für dich oder hineingeben: antippen, wohin|Für dich oder in die Barrikade: antippen, wohin|Ins Beet oder an den Kürbis: antippen, wohin|Für dich oder aufs Schiff: antippen, wohin|Für jetzt oder für den Urlaub: antippen, wohin
+bau_ziel|Gegenüber antippen oder hineingeben|Gegner oder Barrikade antippen|Pflanze oder Kürbis antippen|Gesandten oder Schiff antippen|Problem oder Urlaub antippen
 dazu_erst|nächste Runde wieder|nächste Runde wieder|morgen wieder|nächste Sitzung wieder|gleich wieder
 dazu_voll|alles besetzt|alles besetzt|alles besetzt|alles besetzt|alles besetzt
 um|Umkehren|Aufsteigen|Heimgehen|Heimreisen|Schluss für heute

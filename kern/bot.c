@@ -71,12 +71,13 @@ static void suche(void) {
         d = s->hand[h]; k = s->deck_k[d];
         for (i = 0; i < h; ++i) { e = s->hand[i]; if (s->deck_k[e] == (i16)k && s->deck_s[e] == s->deck_s[d]) break; }
         if (i < h) continue;                                                 /* gleiche Karte schon versucht */
-        zn = zielt(k) ? s->g_n[0] : baubar(k) ? ZU_BAU + s->g_n[0] : 1;
+        zn = baubar(k) ? ZU_BAU + s->g_n[0] : zielt(k) ? s->g_n[0] : 1;
         for (g = 0; g < zn; ++g) {
-            if (!zielt(k)) { if (g && (g < ZU_BAU || !G_BAUT[s->g_art[g - ZU_BAU]])) continue; }
-            else if (!greifbar(g)) continue;
+            if (g >= ZU_BAU) { if (!G_BAUT[s->g_art[g - ZU_BAU]]) continue; }
+            else if (!zielt(k)) { if (g) continue; }
+            else if (g >= (u16)s->g_n[0] || !greifbar(g)) continue;
             else for (i = 0; i < g; ++i) if (s->g_art[i] == s->g_art[g] && s->g_leben[i] == s->g_leben[g] && s->g_gift[i] == s->g_gift[g] && s->g_rue[i] == s->g_rue[g] && s->g_schritt[i] == s->g_schritt[g]) break;
-            if (zielt(k) && i < g) continue;
+            if (zielt(k) && g < ZU_BAU && i < g) continue;
             if (tu(T_SPIEL, h, g) && (V(phase) != P_KAMPF || neu_gesehen())) { pfad[tief++] = (unsigned char)(h | g << 4); suche(); --tief; }
             *ZP = *s;
         }

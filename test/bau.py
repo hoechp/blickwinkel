@@ -17,7 +17,7 @@ def finger(s, x, y, x2=None, y2=None):
 for skin in sys.argv[1:] or ('transparent', 'rot', 'gruen', 'gelb', 'blau'):
     for b, h in ((360, 780), (780, 360)):
         with browser.Seite(ordner=W + '/bau/web', breite=b, hoehe=h, handy=True) as s:
-            bereit(s); s.js(HILF); k = s.js("(()=>{const l=[];for(let i=0;i<DATEN.karten.length;++i)if(KERN.baubar(i))l.push(i);return l})()"); lage = LAGE % (skin, ','.join([str(k[0])] * 3)); s.js(lage + ';0'); s.warte(1)
+            bereit(s); s.js(HILF); k = s.js("(()=>{const l=[];for(let i=0;i<DATEN.karten.length;++i)if(KERN.baubar(i)&&!KERN.zielt(i))l.push(i);return l})()"); lage = LAGE % (skin, ','.join([str(k[0])] * 3)); s.js(lage + ';0'); s.warte(1)
             vorher = s.js(STAND); karte = s.js(ORT % '[data-h="0"]'); finger(s, *karte); s.warte(.5); soll(f'{skin} {b}×{h}: Karte ist gewählt', s.js("api.ui.h") == 0, s.js(STAND)); p = s.js(PUNKTE); tipp, zug = [], []
             for art, liste in (('tipp', tipp), ('zug', zug))[:1 if skin == 'transparent' else 2]:   # Transparent wird nur getippt
                 for x, y, kl in p:
@@ -27,5 +27,11 @@ for skin in sys.argv[1:] or ('transparent', 'rot', 'gruen', 'gelb', 'blau'):
                     s.warte(.3); n = s.js(STAND)
                     if not (n[0] < 29 and n[1] == 10): liste.append((x, y, kl, n))
             soll(f'{skin} {b}×{h}: angetippt kommt es an ({len(p)} Stellen)', p and not tipp, tipp); soll(f'{skin} {b}×{h}: gezogen kommt es an', not zug, zug)
+            # Karten mit Gegenüber, die auch Rüstung geben (Konter, PK 30.12.2026): ohne Gegner gleich beim ersten Tipp in den Bau, mit Gegner wählt man
+            mit, ohne = s.js("(()=>{const l=[[],[]];for(let i=0;i<DATEN.karten.length;++i)if(KERN.zielt(i))l[+!KERN.baubar(i)].push(i);return l})()"); soll(f'{skin}: Karten mit Gegenüber und Rüstung gibt es', len(mit) > 1)
+            for x in mit:
+                s.js(LAGE % (skin, f'{x},{x},{ohne[0]}') + ';0'); s.warte(.45); grau = s.js("[0,1,2].map(i=>KERN.darf(i))"); finger(s, *s.js(ORT % '[data-h="0"]')); s.warte(.5); n = s.js(STAND); soll(f'{skin} {b}×{h}: Karte {x} baut ohne Gegner beim ersten Tipp, reiner Angriff bleibt gesperrt', grau == [True, True, False] and n[0] < 29 and n[1] == 10, (grau, n))
+                s.js(LAGE % (skin, f'{x},{x},{x}') + ";setz({g_n:2,g_art:[api.s.g_art[0],nr('PANZER')],g_leben:[29,30],g_max:[59,30],g_slot:[0,0]});aktiv.zeige(api,[]);0"); s.warte(.45); finger(s, *s.js(ORT % '[data-h="0"]')); s.warte(.4); n = s.js("[api.ui.h,FAKT.ziele(0)]"); soll(f'{skin} {b}×{h}: Karte {x} fragt mit Gegner nach', n == [0, [1, 8]], n)
+                finger(s, *s.js(ORT % '[data-g="0"]')); s.warte(.4); n = s.js("[api.s.g_leben[0]<29,api.s.g_leben[1],api.s.ruestung]"); soll(f'{skin} {b}×{h}: Karte {x} in den Bau trifft den Gegner nicht', n == [True, 30, 10], n)
             m = [x for x in s.meldungen if 'favicon' not in x]; soll(f'{skin} {b}×{h}: keine Fehlermeldungen', not m, m[:3])
 sys.exit(f > 0)
