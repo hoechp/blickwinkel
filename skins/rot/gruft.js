@@ -33,7 +33,7 @@ const GRUFT = (() => {
   const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE)$/;
   const fallbild = a => { const n = BILD[a.id] || a.id; return S.steil && R.bild('rot/effekte_hoch/' + n) || R.bild('rot/effekte/' + n); };
   /* Fackel in der Hand: Anteil an Breite und Höhe des Bilds, je Haltung; wird beim Einbau der Bilder nachgeführt */
-  const STAB = .23, FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
+  const FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
   /* einfarbige Schablonen für Schatten, Treffer und Gift */
   const farbig = new Map(), schablone = (g, f) => { const k = g.n + f; let c = farbig.get(k); if (!c && g.i) { if (farbig.size > 48) farbig.clear(); c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.drawImage(g.i, 0, 0, 256, 256); x.globalCompositeOperation = 'source-in'; x.fillStyle = f; x.fillRect(0, 0, 256, 256); farbig.set(k, c); } return c; };
 
@@ -95,6 +95,8 @@ const GRUFT = (() => {
     x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (gewendet(a, g)) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
   }
   const farbe = document.createElement('canvas').getContext('2d');
+  /* Quer ist wenig Höhe: Reißt er die Fackel hoch, geht er so weit in die Knie, dass die Flamme im Bild bleibt */
+  const knie = (a, g) => { const o = a.held != null && !g.steil && FACKEL[g.n]; return o ? Math.max(.84, Math.min(1, (a.y + a.dy) / ((FUSS - o[1] + .15) * a.S))) : 1; };
   function male(x, a, t) {
     const g = gestalt(a, a.pose);
     if (a.a <= 0) return;
@@ -103,7 +105,7 @@ const GRUFT = (() => {
     const fall = a.sinkt && a.phase && a.bogen;
     if (!fall && !g.i) return;
     x.save(); x.translate(px,py);
-    x.rotate(a.rot); x.scale(dreh ? -a.sx : a.sx,a.sy);
+    x.rotate(a.rot); x.scale(dreh ? -a.sx : a.sx,a.sy * knie(a, g));
     x.globalAlpha = a.a;
     if (fall) {
       // Eine Textur pro Typ, zwei quadratische Zellen mit gleichem Fußpunkt.
@@ -112,8 +114,6 @@ const GRUFT = (() => {
       x.restore();
       return;
     }
-    /* Die Fackel ist nie einfach weg: Wo sie im Bild fehlt, steckt sie das Spiel in die Hand, hinter der Figur */
-    const F = a.held != null && !g.steil && S.licht > 0 && FACKEL[g.n], fb = F && F.length == 3 && R.bild('rot/figuren/fackel'); if (fb) { const hh = STAB * s; x.save(); x.translate((F[0] - .5) * s, (F[1] - FUSS) * s); x.rotate(F[2]); x.drawImage(fb, -hh * fb.naturalWidth / fb.naturalHeight / 2, -hh, hh * fb.naturalWidth / fb.naturalHeight, hh); x.restore(); }
     const at = atem(a, t), n = at ? 24 : 1, sch = at ? oben(g) : 0;
     const streif = (i, dx = 0, dy = 0) => { const W = i.naturalWidth || i.width, H = i.naturalHeight || i.height; for (let q = 0; q < n; ++q) { const [u, v, w] = at ? zug(a, s, at, Math.max(0, Math.min(1, (FUSS - (q + .5) / n) / (FUSS - sch)))) : [0, 0, 0]; x.drawImage(i, 0, H * q / n, W, H / n, X + dx + u - s * w / 2, Y + dy + s * q / n + v, s * (1 + w), s / n + (n > 1 ? .8 : 0)); } };
     const deck = (farbe,k,dx=0,dy=0) => {
@@ -156,9 +156,9 @@ const GRUFT = (() => {
       const g = gestalt(ich, ich.pose);
       const stab = g.steil ? !!FACKEL[g.n] : /_(stehen|gehen[1-4]|angriff|abwehr|getroffen|schwach)$/.test(g.n); hand = true;
       const stand = FACKEL[(g.steil ? 'hoch ' : '')+'held'+ich.held+'_stehen'] || [.815,.185];
-      let o = stab && FACKEL[g.n] || stand; if (o.length == 3) o = [o[0] + STAB * .93 * Math.sin(o[2]), o[1] - STAB * .93 * Math.cos(o[2])];
+      const o = stab && FACKEL[g.n] || stand;
       lx = ich.x + (stab ? ich.dx : 0) + (o[0]-.5)*ich.S*(ich.sx < 0 ? -1 : 1);
-      ly = ich.y + (stab ? ich.dy : 0) + (o[1]-FUSS)*ich.S;
+      ly = ich.y + (stab ? ich.dy : 0) + (o[1]-FUSS)*ich.S*knie(ich, g);
       am = o; if (stab) { fs = o[4] === 0 ? 0 : ich.S*.10; const at = atem(ich, t); if (g.i && at) { const [u, v, w] = zug(ich, ich.S, at, Math.max(0, Math.min(1, (FUSS-o[1])/(FUSS-oben(g))))); lx += (u + (o[0]-.5)*ich.S*w)*(ich.sx < 0 ? -1 : 1); ly += v; } }
     }
     /* die Flamme sitzt genau an der Fackel, ihr Licht gleitet beim Wechsel der Haltung nach, sonst sprängen alle Schatten */

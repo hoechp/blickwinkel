@@ -18,11 +18,18 @@ if w == 'rot-licht':  # python3 bilder/einbauen.py rot-licht: Ordner rot_licht i
     f = {k: [*v['fackel']['kopf'], v['fackel']['boden_y'], v['fackel']['hoehe'], int(v['fackel']['sichtbar'])] for k, v in json.load(open(Q + '/platzierung.json', encoding='utf-8'))['haltungen'].items()}
     open(f'{W}/skins/rot/fackel_hoch.js', 'w', encoding='utf-8', newline='\n').write('/* Rot hochkant, je Haltung (aus bilder/einbauen.py rot-licht): Kopf der Fackel als Anteil am Figurenbild, wo ihr Licht auf dem Boden steht, wie hoch es für die Schatten der Gegner ist, ob die Flamme zu sehen ist */\nconst ROTFACKEL_HOCH = ' + json.dumps(f) + ';\n')
     print(f'{len(l)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
+if w == 'rot-licht-quer':  # python3 bilder/einbauen.py rot-licht-quer: Ordner rot_licht_quer in lokal.json mit fertig/ und platzierung.json: der Held in Seitenansicht, die Fackel schon in der Hand
+    import concurrent.futures; Q = werkzeug.L.get('rot_licht_quer') or sys.exit('In lokal.json fehlt rot_licht_quer'); d = json.load(open(Q + '/platzierung.json', encoding='utf-8'))['haltungen']
+    def quer(n): i = Image.open(f'{Q}/fertig/{n}.png').convert('RGBA'); o = f'{W}/skins/rot/bilder/figuren/{n}.webp'; i.save(o, quality=82, method=6); return os.path.getsize(o)
+    with concurrent.futures.ThreadPoolExecutor(6) as pool: m = sum(pool.map(quer, d))
+    open(f'{W}/skins/rot/fackel.js', 'w', encoding='utf-8', newline='\n').write('/* Rot quer, je Haltung (aus bilder/einbauen.py rot-licht-quer): Kopf der Fackel als Anteil am quadratischen Figurenbild; dort sitzen Flamme und Licht */\nconst ROTFACKEL = ' + json.dumps({k: v['fackel']['kopf'] for k, v in d.items()}) + ';\n')
+    print(f'{len(d)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
 if w == 'rot-hoch':   # python3 bilder/einbauen.py rot-hoch: eigener Ordner (rot_hoch in lokal.json) mit figuren_hoch, effekte_hoch und fackel.json
     import concurrent.futures; Q = werkzeug.L.get('rot_hoch') or sys.exit('In lokal.json fehlt rot_hoch: der Ordner mit figuren_hoch und effekte_hoch'); l = [p for p in sorted(glob.glob(Q + '/*_hoch/*.png')) if not os.path.basename(p).startswith('held')]   # der Held kommt aus rot-licht
     with concurrent.futures.ThreadPoolExecutor(6) as pool: m = sum(pool.map(hochkant, l))
     print(f'{len(l)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
 os.makedirs(Z + '/roh', exist_ok=True); subprocess.run([sys.executable, H + '/auftrag.py', Z], check=True, stdout=subprocess.DEVNULL); liste = {x['datei']: x for x in json.load(open(Z + '/liste.json', encoding='utf-8')) if x['datei'].startswith(w + '/') and x['stufe'] <= st}
+if w == 'rot': liste = {n: x for n, x in liste.items() if not ('/figuren/held' in n and not n.endswith(('_rast.png', '_gefallen.png')))}   # der Held kommt aus rot-licht-quer
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 HIER = w in ('gelb', 'blau'); da = {}; fremd = []
 if HIER:
@@ -60,7 +67,5 @@ WAHLZEIT = os.path.getmtime(Z + '/auftraege/wahl.json') if HIER else 0; lagen = 
 with concurrent.futures.ThreadPoolExecutor(3) as pool:
     for r in pool.map(eins, sorted(liste.items())):
         if r: lagen.update(r[0]); menge += r[1]; n0 += 1
-if w == 'rot' and os.path.exists(f'{Z}/fertig/rot/figuren/held0_stehen.png'):                                  # einzelne Fackel für Haltungen, in denen die Hand frei ist: Kopf und Schaftende aus dem Standbild, ohne Hand
-    i = Image.open(f'{Z}/fertig/rot/figuren/held0_stehen.png').convert('RGBA'); s = i.width; q = lambda *a: i.crop([round(v * s) for v in a]); k, e = q(.765, .172, .865, .345), q(.753, .425, .853, .492); f = Image.new('RGBA', (k.width, k.height + e.height - 4)); f.paste(e, (0, k.height - 4)); f.alpha_composite(k); f.save(f'{W}/skins/rot/bilder/figuren/fackel.webp', quality=85, method=6); n0 += 1; f.save(f'{Z}/sicht/fackel.png')
 if lagen: open(f'{W}/skins/{w}/lagen.js', 'w', encoding='utf-8').write(f'/* Lage der freien Flächen in den Bildern, in % (aus bilder/einbauen.py) */\nconst LAGEN_{w.upper()} = {json.dumps(lagen)};\n')
 print(f'{n0} von {len(liste)} Bildern eingebaut, {menge // 1024} KB' + (f'; nicht bestellt: {", ".join(fremd[:8])}' if fremd else ''))
