@@ -66,7 +66,7 @@ def lauf(nr):
 n = int(sys.argv[1]) if len(sys.argv) > 1 else L if (L := werkzeug.L.get('zugleich')) else max(2, (os.cpu_count() or 4) // 2)
 with cf.ThreadPoolExecutor(n) as becken: gut = list(becken.map(lauf, range(len(LISTE))))
 for nr, g in enumerate(gut):
-    if not g: print('zweiter Versuch:'); gut[nr] = lauf(nr)
+    if not g: print('erster Versuch:', ' / '.join(z for z in open(f'bau/t{nr + 1:02}', encoding='utf-8', errors='replace').read().split('\n') if z.strip() and not z.startswith('ok'))[-900:]); print('zweiter Versuch:'); gut[nr] = lauf(nr)   # der Grund bleibt stehen, sonst wäre ein Wackler nicht aufzuklären
 for nr, g in enumerate(gut):
     if not g: print(f'--- {nr + 1:02} {LISTE[nr]}'); print('\n'.join(z for z in open(f'bau/t{nr + 1:02}', encoding='utf-8', errors='replace').read().split('\n') if not z.startswith('ok'))[-2500:])
 print('ALLES GUT' if all(gut) else 'FEHLER in ' + ', '.join(LISTE[i] for i, g in enumerate(gut) if not g)); sys.exit(not all(gut))
