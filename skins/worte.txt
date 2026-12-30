@@ -59,7 +59,7 @@ einmal|1‑mal je Begegnung|nur ein Versuch je Kampf|einmal je Beet|reist danach
 bleibt|bleibt greifbar|bereitgehalten|bleibt am Gürtel|wartet im Raum|liegt dir auf der Zunge
 regelwort|(Regel)|(Ausrüstung)|(Hof)|(Vorrecht)|(Vorsatz)
 kampfwort|(diese Begegnung)|(dieser Kampf)|(dieses Beet)|(diese Verhandlung)|(diesmal)
-bauarten|Standard,Puffer,Nachwirkung,viele Züge,eine große Wirkung,Substanz als Preis,Schwere als Preis,allgemein|Grund­ausrüstung,Schildträger,Brandstifter,Wirbel,der eine Hieb,Blutzoll,dunkle Künste,Handwerk des Kämpfers|Hof­werkzeug,Düngemeister,tiefe Wurzeln,fleißige Hände,der große Schub,Raubbau,Schnell­dünger,Allerlei|Gehilfen,Absicherung,Zinsgeschäft,volles Haus,das eine große Geschäft,auf Kredit leben,dreister Handel,Vielseitige|Standard­antworten,auf Abstand,gute Pläne,Schlag auf Schlag,der große Ruck,auf Reserve,unter Hochdruck,gesunder Menschen­verstand
+bauarten|Standard,Puffer,Nachwirkung,viele Züge,eine große Wirkung,Substanz als Preis,Schwere als Preis,allgemein|Grund­ausrüstung,Schildträger,Brandstifter,Wirbel,der eine Hieb,Blutzoll,dunkle Künste,Handwerk des Kämpfers|Hof­werkzeug,Düngemeister,tiefe Wurzeln,fleißige Hände,der große Schub,Raubbau,Schnell­dünger,Allerlei|Gehilfen,Absicherung,Zinsgeschäft,volles Haus,das eine große Geschäft,auf Kredit leben,dreister Handel,Vielseitige|Standard­antworten,auf Abstand,gute Pläne,flinke Antworten,der große Ruck,auf Reserve,unter Hochdruck,gesunder Menschen­verstand
 rang|klein,mittel,groß,Prüfung|Gesindel,Krieger,Bestien,Wächter|kleines Beet,volles Beet,großes Beet,Riesengewächs|kleines Geschäft,gutes Geschäft,großes Geschäft,Fürst|Kleinigkeit,Ärgernis,Sorge,Lebensthema
 boss|Prüfung: |Wächter: |Riesengewächs: |Fürst: |Lebensthema: 
 
@@ -70,7 +70,7 @@ SCHA|Wirkung {n} auf alle|Schaden {n} an alle|Wachstum {n} im ganzen Beet|Einflu
 SCH_RUE|Wirkung = dein Puffer|Schaden = dein Schild|Wachstum = dein Dünger|Einfluss = deine Deckung|Tatkraft = dein Abstand
 SCH_RUE%|Wirkung = {n} % deines Puffers|Schaden = {n} % deines Schilds|Wachstum = {n} % deines Düngers|Einfluss = {n} % deiner Deckung|Tatkraft = {n} % deines Abstands
 SCH_KART|Wirkung {n} je Zug dieser Runde (dieser zählt mit)|Schaden {n} je Karte dieser Runde (diese zählt mit)|Wachstum {n} je Werkzeug heute (dieses zählt mit)|Einfluss {n} je Beauftragtem dieser Sitzung (dieser zählt mit)|Tatkraft {n} je Antwort in diesem Moment (diese zählt mit)
-SCH_FEHL%|Wirkung = {n} % deiner fehlenden Substanz|Schaden = {n} % deines fehlenden Lebens|Wachstum = {n} % erschöpfter Boden|Einfluss = {n} % fehlender Kredit|Tatkraft = {n} % fehlender Akku
+SCH_FEHL%|Wirkung = {n} % deiner fehlenden Substanz|Schaden = {n} % deines fehlenden Lebens|Wachstum = {n} % des erschöpften Bodens|Einfluss = {n} % deines fehlenden Kredits|Tatkraft = {n} % deines fehlenden Akkus
 SCH_STR|Wirkung = deine Schwere|Schaden = Dunkelheit|Wachstum = Unkraut|Einfluss = Neid|Tatkraft = Stress
 SCH_STR%|Wirkung = {n} % deiner Schwere|Schaden = {n} % Dunkelheit|Wachstum = {n} % Unkraut|Einfluss = {n} % Neid|Tatkraft = {n} % Stress
 SCH_ENE|Wirkung {n} je Energie|Schaden {n} je Kraft|Wachstum {n} je Sonne|Einfluss {n} je Siegel|Tatkraft {n} je Fokus
@@ -96,8 +96,8 @@ DOPP|nächste Wirkung ×{n}|nächster Schaden ×{n}|nächstes Wachstum ×{n}|nä
 STAERKE|diese Begegnung: jede Wirkung +{n}|dieser Kampf: jeder Schaden +{n}|dieses Beet: jedes Wachstum +{n}|diese Verhandlung: jeder Einfluss +{n}|diesmal: jede Tatkraft +{n}
 FESTER|diese Begegnung: jeder Puffer +{n}|dieser Kampf: jeder Schild +{n}|dieses Beet: jeder Dünger +{n}|diese Verhandlung: jede Deckung +{n}|diesmal: jeder Abstand +{n}
 JEDE|diese Begegnung: jeder weitere Zug hat Wirkung {n} auf alle|dieser Kampf: jede weitere Karte macht Schaden {n} an alle|dieses Beet: jedes weitere Werkzeug bringt Wachstum {n} im ganzen Beet|diese Verhandlung: jeder weitere Beauftragte bringt Einfluss {n} auf alle|diesmal: jede weitere Antwort gibt Tatkraft {n} für alles
-TOT_LEB|löst er das Ziel: Substanz +{n}|stirbt er daran: Leben +{n}|wird sie reif: Boden +{n}|unterschreibt er: Kredit +{n}|ist es geschafft: Akku +{n}
-TOT_BEUTE|löst er das Ziel: Gewinn +{n}|stirbt er daran: Gold +{n}|wird sie reif: Ertrag +{n}|unterschreibt er: Gulden +{n}|ist es geschafft: Freizeit +{n}
+TOT_LEB|Ziel damit gelöst: Substanz +{n}|stirbt das Ziel: Leben +{n}|damit reif: Boden +{n}|damit unterschrieben: Kredit +{n}|ist es geschafft: Akku +{n}
+TOT_BEUTE|Ziel damit gelöst: Gewinn +{n}|stirbt das Ziel: Gold +{n}|damit reif: Ertrag +{n}|damit unterschrieben: Gulden +{n}|ist es geschafft: Freizeit +{n}
 b_STAERKE|jede Wirkung +{n}|jeder Schaden +{n}|jedes Wachstum +{n}|jeder Einfluss +{n}|jede Tatkraft +{n}
 b_DOPP|nächste Wirkung ×{n}|nächster Schaden ×{n}|nächstes Wachstum ×{n}|nächster Einfluss ×{n}|nächste Tatkraft ×{n}
 b_FESTER|jeder Puffer +{n}|jeder Schild +{n}|jeder Dünger +{n}|jede Deckung +{n}|jeder Abstand +{n}
@@ -106,7 +106,7 @@ b_ENE_N|nächste Runde Energie +{n}|nächste Runde Kraft +{n}|morgen Sonne +{n}|
 
 ## Dauerregeln: Name und Wirkung
 r_RUE_BLEIBT|Puffer verfällt nicht mehr|Turmschild: Dein Schild sinkt nicht mehr|Beeteinfassung: Dünger wird nicht mehr ausgewaschen|Dauerbürgschaft: Deine Deckung läuft nicht mehr ab|Innere Gelassenheit: Dein Abstand lässt nicht mehr nach
-r_RUE_TRIFFT|Puffer, der eine Runde übersteht, hat so viel Wirkung auf alle|Stachelschild: Schild, der die Angriffe übersteht, macht allen so viel Schaden|Langzeitdünger: Was über Nacht übrig bleibt, gibt allen so viel Wachstum|Pfändungsrecht: Deckung, die am Ende der Sitzung übrig ist, gibt dir bei allen so viel Einfluss|Distanz: Abstand, der übrig bleibt, gibt für alles so viel Tatkraft
+r_RUE_TRIFFT|Puffer, der eine Runde übersteht, hat so viel Wirkung auf alle|Stachelschild: Schild, der die Angriffe übersteht, macht allen so viel Schaden|Langzeitdünger: Dünger, der über Nacht übrig bleibt, gibt allen so viel Wachstum|Pfändungsrecht: Deckung, die am Ende der Sitzung übrig ist, gibt dir bei allen so viel Einfluss|Distanz: Abstand, der übrig bleibt, gibt für alles so viel Tatkraft
 r_RUE_STRESS|Beginn jeder Begegnung: Puffer + deine Schwere|Schattenmantel: Jeder Kampf beginnt mit so viel Schild, wie es dunkel ist|Bodendecker: Jedes Beet beginnt mit so viel Dünger, wie Unkraut da ist|Verdeckte Konten: Jede Verhandlung beginnt mit so viel Deckung, wie Neid da ist|„Erst mal raus hier“: Alles beginnt mit so viel Abstand, wie Stress da ist
 r_GIFT_ZWEI|Nachwirkung tritt 2‑mal je Runde ein|Heißes Öl: Brand lodert jede Runde 2‑mal|Regenwürmer: Wurzeln treiben 2‑mal am Tag|Halbjährlicher Zins: Zins wird 2‑mal je Sitzung fällig|Morgens und abends: Jeder Plan greift 2‑mal je Moment
 r_GIFT_ERBE|Ist ein Gegenüber gelöst, geht seine Nachwirkung {n}‑fach auf alle anderen über|Funkenflug: Stirbt ein Gegner, springt sein Brand {n}‑fach auf alle anderen über|Wurzelgeflecht: Wird eine Pflanze reif, gehen ihre Wurzeln {n}‑fach auf alle anderen über|Schuldübernahme: Unterschreibt einer, geht sein Zins {n}‑fach auf alle anderen über|Was hier half, hilft auch dort: Ist etwas geschafft, gilt sein Plan {n}‑fach für alles andere
@@ -117,14 +117,14 @@ r_KETTE_SCH|Wirkung +{n} je Zug, der in dieser Runde schon gemacht ist|Klingenwi
 r_KARTE_PLUS|je Runde {n} Zug mehr|Köcher: Jede Runde {n} Karte mehr|Größerer Gürtel: Jeden Tag {n} Werkzeug mehr|Größerer Saal: Jede Sitzung {n} Person mehr|Mehr Ideen: Jeden Moment {n} Antwort mehr
 r_ENERGIE_PLUS|je Runde Energie +{n}|Ausdauer: Jede Runde Kraft +{n}|Gewächshaus: Jeden Tag Sonne +{n}|Zweiter Siegelring: Jede Sitzung Siegel +{n}|Ruhezeiten fürs Handy: Jeden Moment Fokus +{n}
 r_ENERGIE_BLEIBT|übrige Energie bleibt für die nächste Runde|Langer Atem: Übrige Kraft bleibt für die nächste Runde|Sonnenspeicher: Übrige Sonne bleibt für morgen|Blankosiegel: Übrige Siegel gelten auch in der nächsten Sitzung|Pausen machen: Übriger Fokus bleibt für den nächsten Moment
-r_ERSTER|die erste Wirkung jeder Runde zählt doppelt|Überraschungsschlag: Die erste Schadenskarte jeder Runde macht doppelten Schaden|Morgentau: Das erste Wachstum jedes Tages zählt doppelt|Eröffnungsrede: Der erste Einfluss jeder Sitzung zählt doppelt|Das Wichtigste zuerst: Die erste Tatkraft jedes Moments zählt doppelt
+r_ERSTER|die erste Wirkung jeder Runde zählt doppelt|Überraschungsschlag: Dein erster Schaden jeder Runde zählt doppelt|Morgentau: Das erste Wachstum jedes Tages zählt doppelt|Eröffnungsrede: Der erste Einfluss jeder Sitzung zählt doppelt|Das Wichtigste zuerst: Die erste Tatkraft jedes Moments zählt doppelt
 r_WUNDE|Wirkung +1 je {n} fehlende Substanz|Narben: Schaden +1 je {n} fehlendes Leben|Anspruchslose Sorten: Wachstum +1 je {n} erschöpften Boden|Nichts zu verlieren: Einfluss +1 je {n} fehlenden Kredit|Jetzt erst recht: Tatkraft +1 je {n} fehlenden Akku
 r_BLUT_RUE|kostet ein Zug Substanz: Puffer + das {n}-Fache|Blutpanzer: Kostet eine Karte Leben, bekommst du das {n}-Fache als Schild|Gründüngung: Kostet ein Werkzeug Boden, bekommst du das {n}-Fache als Dünger|Bürgen springen ein: Kostet jemand Kredit, bekommst du das {n}-Fache als Deckung|Bewusste Pause danach: Kostet eine Antwort Akku, bekommst du das {n}-Fache als Abstand
 r_NACH_KAMPF|nach jeder gelösten Begegnung Substanz +{n}|Verbandszeug: Nach jedem Kampf Leben +{n}|Fruchtwechsel: Nach jedem Beet Boden +{n}|Pünktliche Zahlung: Nach jeder Verhandlung Kredit +{n}|Powerbank: Nach jedem Problem Akku +{n}
 r_STRESS_SCH|Wirkung +1 je {n} Schwere|Nachtsicht: Schaden +1 je {n} Dunkelheit|Gedränge: Wachstum +1 je {n} Unkraut|Gefürchteter Ruf: Einfluss +1 je {n} Neid|Lampenfieber: Tatkraft +1 je {n} Stress
 r_STRESS_ZIEH|kostet ein Zug Schwere: {n} Züge dazu|Dunkler Pakt: Macht eine Karte es dunkler, ziehe {n}|Gejätet und gefunden: Bringt ein Werkzeug Unkraut, hole {n} Werkzeuge|Neugierige kommen: Weckt jemand Neid, lass {n} Leute rufen|Kopf läuft heiß: Macht eine Antwort Stress, fallen dir {n} Antworten ein
-r_HALB_ENE|Substanz bei Rundenbeginn höchstens halb: Energie +{n}|Letzte Reserven: Ist dein Leben zu Beginn der Runde höchstens halb, Kraft +{n}|Notprogramm: Ist der Boden morgens höchstens halb, Sonne +{n}|Sparsamkeit: Ist dein Kredit zu Beginn der Sitzung höchstens halb, Siegel +{n}|Energiesparmodus: Ist dein Akku höchstens halb, jeden Moment Fokus +{n}
-r_LEBEN_PLUS|höchste Substanz +{n}, sofort Substanz +{n}|Dickere Haut: Höchstleben +{n}, sofort Leben +{n}|Mehr Mutterboden: fasst {n} mehr, sofort Boden +{n}|Höherer Kreditrahmen: Rahmen +{n}, sofort Kredit +{n}|Größerer Akku: fasst {n} mehr, sofort Akku +{n}
+r_HALB_ENE|Substanz bei Rundenbeginn höchstens halb: Energie +{n}|Letzte Reserven: Ist dein Leben zu Beginn der Runde höchstens halb, Kraft +{n}|Notprogramm: Ist der Boden morgens höchstens halb, Sonne +{n}|Sparsamkeit: Ist dein Kredit zu Beginn der Sitzung höchstens halb, Siegel +{n}|Energiesparmodus: Ist dein Akku zu Beginn des Moments höchstens halb, Fokus +{n}
+r_LEBEN_PLUS|höchste Substanz +{n}, sofort Substanz +{n}|Dickere Haut: Höchstleben +{n}, sofort Leben +{n}|Mehr Mutterboden: Der Boden fasst {n} mehr, sofort Boden +{n}|Höherer Kreditrahmen: Rahmen +{n}, sofort Kredit +{n}|Größerer Akku: Er fasst {n} mehr, sofort Akku +{n}
 r_PLATZ|am Ausgangspunkt {n} Zug mehr behalten|Größerer Rucksack: Im Lager {n} Karte mehr behalten|Größerer Schuppen: Auf dem Hof {n} Werkzeug mehr behalten|Weitere feste Stelle: Zu Hause {n} Person mehr fest anstellen|Notizbuch: Am Ende des Tages {n} Antwort mehr verinnerlichen
 r_DUENN|Vorrat hat höchstens {n} Züge: je Runde Energie +1|Leichtes Gepäck: Höchstens {n} Karten im Deck: jede Runde Kraft +1|Aufgeräumter Schuppen: Höchstens {n} Werkzeuge: jeden Tag Sonne +1|Kleines Haus, kurze Wege: Höchstens {n} Leute: jede Sitzung Siegel +1|Weniger ist mehr: Höchstens {n} Antworten: jeden Moment Fokus +1
 r_WAHL|nach jeder gelösten Begegnung {n} Angebot mehr, schon verbessert|Spürsinn: Nach jedem Kampf {n} Fund mehr zur Wahl, schon verbessert|Gute Nachbarn: Nach jedem Beet {n} Angebot mehr, schon verbessert|Guter Ruf bei Bewerbern: Nach jeder Verhandlung {n} Angebot mehr, schon erfahren|Offen für Neues: Nach jedem Problem {n} Angebot mehr, schon verbessert
@@ -141,26 +141,26 @@ s_STRESS|Schwere +{n}|Dunkelheit +{n}|Unkraut +{n}|Neid +{n}|Stress +{n}
 s_RUF|holt {m} dazu ({g})|ruft {m} herbei ({g})|treibt {m} Ausläufer ({g})|lässt {m} Leute kommen ({g})|zieht {m} Probleme nach ({g})
 s_BEUTE|behält {n} Gewinn ein|stiehlt {n} Gold|Vögel holen {n} Ertrag|unterschlägt {n} Gulden|frisst {n} Freizeit
 s_BRECH|hebt deinen Puffer auf|zerschlägt deinen Schild|ein Regenguss spült den Dünger weg|lässt Deckung nicht gelten|rückt dir auf die Pelle: Abstand weg
-s_FLUCHT|ist vorbei, der Gewinn ist weg|entwischt mit dem Gold|die Vögel holen alles|der Preis bricht ein|ist zu spät geworden, der nächste Tag leidet
+s_FLUCHT|ist vorbei, der Gewinn ist weg|entwischt mit dem Gold|die Vögel holen alles|der Preis bricht ein|ist zu spät geworden, die Freizeit ist dahin
 s_WARTE|nichts|steht still|ruht|schweigt|ist gerade still
-e_DORNEN|gibt zurück: je Treffer eines Zuges nimmt es {w}|Stacheln: je Treffer Schaden {w} an dir|hungrig: jeder Schub zehrt sofort {w}|lässt sich jeden Auftritt bezahlen: fordert {w} für jeden Auftritt|jeder Versuch zieht {w}
+e_DORNEN|gibt zurück: jede einzelne Wirkung kostet dich {w}|Stacheln: je Treffer Schaden {w} an dir|hungrig: jeder Schub zehrt sofort {w}|lässt sich jeden Auftritt bezahlen: fordert {w} für jeden Auftritt|jedes Ansetzen zieht {w}
 e_LIMIT|höchstens {w} Wirkung je Runde, Nachwirkung zählt extra|dicke Rinde: höchstens {w} Schaden je Runde, Brand zählt extra|wächst höchstens {w} am Tag, Wurzeln zählen extra|braucht Rücksprache: gibt je Sitzung höchstens {w} nach, Zins zählt extra|mehr als {w} geht nicht auf einmal, der Plan zählt extra
 e_KARTEN|zählt mit: ab deinem {k}. Zug einer Runde nimmt es je Zug {e} mehr|hört jede Bewegung: ab deiner {k}. Karte je Runde für jede Karte Schaden +{e}|mag nicht dauernd angefasst werden: ab dem {k}. Werkzeug am Tag zehrt sie je {e} mehr|zu viele Leute machen misstrauisch: ab dem {k}. Beauftragten je Sitzung fordert er je {e} mehr|zu viel auf einmal: ab deiner {k}. Antwort im Moment zieht es je {e} mehr
 e_RACHE|trägt nach: ist ein anderes gelöst, nimmt es {w} mehr|will Rache: stirbt ein anderer, Schaden +{w}|nutzt den Platz: wird eine andere reif, zehrt sie {w} mehr|übernimmt dessen Forderung: unterschreibt ein anderer, fordert er {w} mehr|meldet sich umso lauter: ist etwas anderes geschafft, zieht es {w} mehr
-e_TEILT|bei halbem Widerstand: wird zu zwei mit je dem Rest|zerfällt bei halbem Leben in zwei mit je dem restlichen Leben|macht auf halbem Weg einen Ableger: beiden fehlt gleich viel|das Erbe wird geteilt: bei halbem Spielraum zwei Miterben mit je dem Rest|wird auf halbem Weg zu zwei Baustellen mit je demselben Rest
+e_TEILT|bei halbem Widerstand: wird zu zwei mit je dem Rest|zerfällt bei halbem Leben in zwei mit je dem restlichen Leben|macht auf halbem Weg einen Ableger: beiden fehlt gleich viel|das Erbe wird geteilt: bei halbem Spielraum zwei Miterben mit je dem Rest|wird auf halbem Weg zu zwei Haufen mit je demselben Rest
 
 s_WERT|wird {n} Gewinn mehr wert|stopft {n} Gold in den Sack|{n} Ertrag reift nach|der Preis steigt um {n} Gulden|bringt {n} Freizeit mehr
 s_WERTE|wird {k} Runden lang wertvoller, zusammen {n} Gewinn, dann: |stopft {k} Runden lang Gold in den Sack, zusammen {n}, dann: |reift {k} Tage nach, zusammen {n} Ertrag, dann: |steigt {k} Sitzungen lang, zusammen {n} Gulden, dann: |wird {k} Momente lang schöner, zusammen {n} Freizeit, dann: 
 s_BAU|wächst von selbst um {w}|du baust nebenbei {w} weiter|wächst von selbst um {w}|die Mannschaft lädt selbst {w}|erledigt sich nebenbei {w}
-e_BAUT|nimmt deinen Puffer auf; ist es fertig, wird es geprüft: {g}|braucht deinen Schild; steht sie, kommt der {g}|nimmt deinen Dünger auf; ist er groß genug, kommt die {g}|braucht deine Deckung; ist es beladen, kommt der {g}|braucht deinen Abstand; steht er fest, kommt noch die {g}
+e_BAUT|nimmt deinen Puffer auf; ist es fertig, wird es geprüft: {g}, danach Schwere −{n}|braucht deinen Schild; steht sie, kommt der {g}, danach Dunkelheit −{n}|nimmt deinen Dünger auf; ist er groß genug, kommt die {g}, danach Unkraut −{n}|braucht deine Deckung; ist es beladen, kommt der {g}, danach Neid −{n}|braucht deinen Abstand; steht er fest, kommt noch die {g}, danach Stress −{n}
 e_ENTSPANNT|danach Schwere −{n}|danach ruhiger Schlaf: Dunkelheit −{n}|danach ist die Ernte sicher: Unkraut −{n}|danach verstummen die Neider: Neid −{n}|danach Urlaub: Stress −{n}
 e_FREI|darf vor dem Ausgangspunkt offen bleiben|kannst du vor dem Lager zurücklassen|darf vor dem Hof stehen bleiben|darf vor der Heimkehr offen bleiben|darf bis morgen liegen bleiben
-e_HILFT1|ist das andere gelöst, hilft es {r} Runden: Wirkung {w} auf alle|ist der Weg frei, kämpft er {r} Runden für dich: Schaden {w} an alle|ist der Marder weg, picken sie {r} Tage lang Schädlinge: Wachstum {w} im ganzen Beet|ist der andere weg, öffnet er {r} Sitzungen lang Türen: Einfluss {w} auf alle|ist der Chef weg, hält sie dir {r} Momente den Rücken frei: Tatkraft {w} für alles
-e_HILFT2|ist das andere gelöst, tut es {r} Runden gut: Substanz +{n}|ist der Weg frei, trinkst du {r} Runden: Leben +{n}|sind sie weg, nährt er {r} Tage den Boden: +{n}|ist das Lästern vorbei, bürgt sie {r} Sitzungen: Kredit +{n}|ist es frei, ruhst du {r} Momente aus: Akku +{n}
+e_HILFT1|ist das andere gelöst, hilft es {r} Runden: Wirkung {w} auf alle|ist der Weg frei, kämpft er {r} Runden für dich: Schaden {w} an alle|ist der Marder weg, scharren sie {r} Tage lang für dich: Wachstum {w} im ganzen Beet|ist der andere weg, öffnet er {r} Sitzungen lang Türen: Einfluss {w} auf alle|ist der Chef weg, hält sie dir {r} Momente den Rücken frei: Tatkraft {w} für alles
+e_HILFT2|ist das andere gelöst, tut es {r} Runden gut: Substanz +{n}|ist der Weg frei, trinkst du {r} Runden: Leben +{n}|ist die Mäusefamilie weg, nährt er {r} Tage den Boden: +{n}|ist das Lästern vorbei, bürgt sie {r} Sitzungen: Kredit +{n}|ist es frei, ruhst du {r} Momente aus: Akku +{n}
 
 ## Gegner
 ANGREIFER|Nehmendes|Plünderer|Tomate|Steuereintreiber|Frist
-WACHSER|Wachsendes|Berserker|Zucchini|Kriegsherr|offene Rechnung
+WACHSER|Wachsendes|Berserker|Zucchini|Markgraf|offene Rechnung
 PANZER|Sperrendes|Schildträger|Kaktus|Bedenkenträger|innerer Schweinehund
 GIFTER|Nagendes|Spinne|Kohl|Zöllner|Kaffee
 STRESSER|Lastendes|Fackellöscher|Pusteblume|Klatschmaul|Handysucht
@@ -177,7 +177,7 @@ ZAEHLER|Zählendes|blinder Jäger|Mimose|misstrauischer Rat|voller Terminkalende
 BRECHER|Aufhebendes|Axtkämpfer|Reis|Rechnungsprüfer|schlechter Schlaf
 DIEB|Flüchtiges|Dieb|Kirsche|Pfefferladung|schöner Abend
 RAECHER|Nachtragendes|Wolf|Kletterrose|treuer Vetter|schlechtes Gewissen
-B_WACHS|Überwachsendes|Dämon|Riesenkürbis|Kriegsfürst|Schuldenberg
+B_WACHS|Überwachsendes|Dämon|Riesenkürbis|Kurfürst|Schuldenberg
 B_RUFER|Versammelndes|Rattenkönig|wuchernde Minze|Zunftmeister|Pechsträhne
 B_UHR|Aufgestautes|Riese|Königin der Nacht|Kardinal|Altlast
 B_STRESS|Erdrückendes|Schattenkönigin|Titanwurz|Konkurrenzhaus|Überlastung
@@ -199,8 +199,8 @@ bek_LEBEN|Substanz +{n}|Segen: Leben +{n}|Fuhre Erde: Boden +{n}|Fürsprache: Kr
 bek_STRESS|Schwere −{n}|Neues Licht: Dunkelheit −{n}|Hilfe beim Jäten: Unkraut −{n}|Gerüchte verstummen: Neid −{n}|Kopf frei: Stress −{n}
 bek_BEUTE|Gewinn +{n}|Opfergold: Gold +{n}|Extraverkauf: Ertrag +{n}|Vorschuss: Gulden +{n}|Freier Nachmittag: Freizeit +{n}
 bek_UPGRADE|{n} Zug verbessern|Geweihte Klinge: {n} Karte schärfen|{n} Werkzeug aufrüsten|{n} Person befördern|{n} Antwort besser formulieren
-bek_ENTSORGEN|bis zu {n} Züge streichen|Dem Schrein opfern: bis zu {n} Karten|In Zahlung geben: bis zu {n} Werkzeuge|Wegempfehlen: bis zu {n} Leute|Abgewöhnen: bis zu {n} Antworten
-bek_ENTSORGEN1|1 Zug streichen|Dem Schrein opfern: 1 Karte|In Zahlung geben: 1 Werkzeug|Wegempfehlen: 1 Person|Abgewöhnen: 1 Antwort
+bek_ENTSORGEN|bis zu {n} Züge streichen|Dem Schrein opfern: bis zu {n} Karten|In Zahlung geben: bis zu {n} Werkzeuge|Wegempfehlen: bis zu {n} Leute entlassen|Abgewöhnen: bis zu {n} Antworten
+bek_ENTSORGEN1|1 Zug streichen|Dem Schrein opfern: 1 Karte|In Zahlung geben: 1 Werkzeug|Wegempfehlen: 1 Person entlassen|Abgewöhnen: 1 Antwort
 bek_KOPIE|1 Zug verdoppeln|Spiegelbild: 1 Karte abschreiben|Zweites Stück: 1 Werkzeug doppelt|Einen Zweiten anstellen: 1 Person doppelt|Als Vorlage kopieren: 1 Antwort doppelt
 bek_KARTE|1 von 3 Zügen, {st}|Gabe des Schreins: 1 von 3 Karten, {st}|Angebot vom Wagen: 1 von 3 Werkzeugen, {st}|Empfehlung vom Hof: 1 von 3 Leuten, {st}|Neue Einsicht: 1 von 3 Antworten, {st}
 
@@ -213,6 +213,7 @@ endefrage|Wirklich beenden?|Wirklich abwarten?|Wirklich Feierabend?|Wirklich ver
 vonselbst|Runde endet von selbst. Tippen hält an.|Nichts mehr zu tun, gleich geht es weiter. Tippen hält an.|Gleich ist von selbst Feierabend. Tippen hält an.|Die Sitzung endet von selbst. Tippen hält an.|Geht gleich von selbst weiter. Tippen hält an.
 tod|Substanz aufgebraucht|du fällst|das Beet wird krank|Bankrott|heute geht nichts mehr
 sieg|alles gelöst|Kampf gewonnen|alles reif|alle unterschreiben|alles geschafft
+weg|vorbei, der Gewinn ist weg|entwischt mit dem Gold|die Vögel holen alles|der Preis bricht ein|zu spät, die Freizeit ist dahin
 durchgift|; durch Nachwirkung: |; durch Brand: |; durch Wurzeln: |; durch Zins: |; durch den Plan: 
 dudanach|du danach|danach|danach|danach|danach
 ziel|Gegenüber antippen|Gegner antippen oder hinziehen|Pflanze antippen oder dorthin ziehen|Gesandten antippen oder dorthin ziehen|Problem antippen oder dorthin ziehen
@@ -226,7 +227,7 @@ wehlos|noch nichts genommen|noch hat dich kein Gegner verletzt|noch kein Boden v
 beisieg| → danach Schwere | → bei Sieg Dunkelheit | → am Ende Unkraut | → beim Abschluss Neid | → danach Stress 
 
 bau_l|noch offen|fehlt noch|fehlt noch|fehlt noch|fehlt noch
-bau_z|hier hineingeben|Schild verbauen|hier düngen|Deckung ins Schiff|Abstand dafür nutzen
+bau_z|hier hineingeben|Schild verbauen|an den Kürbis geben|Deckung ins Schiff|Abstand dafür nutzen
 gut_l|hilft dir, sobald das andere gelöst ist|hilft dir, sobald der Weg frei ist|hilft mit, sobald hier Ruhe ist|wartet noch ab|gleich für dich da
 kippt|nur noch {n} Runden|entwischt in {n} Runden|die Vögel kommen in {n} Tagen|der Preis bricht in {n} Sitzungen ein|zu spät in {n} Momenten
 kippt1|letzte Runde|entwischt gleich|heute Nacht kommen die Vögel|gleich bricht der Preis ein|gleich ist es zu spät
@@ -236,22 +237,23 @@ dazu_r|Nächstes angehen|Weiter hinauf|Weiter heimwärts|Weiterreisen|Weitermach
 um_ja2|Ja, zurücklassen|Ja, zurücklassen|Ja, stehen lassen|Ja, offen lassen|Ja, liegen lassen
 bau_wo|Für dich oder hineingeben: antippen, wohin|Für dich oder in die Barrikade: antippen, wohin|Ins Beet oder an den Kürbis: antippen, wohin|Für dich oder aufs Schiff: antippen, wohin|Für jetzt oder für den Urlaub: antippen, wohin
 bau_ziel|Gegenüber antippen oder hineingeben|Gegner oder Barrikade antippen|Pflanze oder Kürbis antippen|Gesandten oder Schiff antippen|Problem oder Urlaub antippen
-dazu_erst|nächste Runde wieder|nächste Runde wieder|morgen wieder|nächste Sitzung wieder|gleich wieder
+dazu_erst|nächste Runde wieder|nächste Runde wieder|morgen wieder|nächste Sitzung wieder|im nächsten Moment wieder
 dazu_voll|alles besetzt|alles besetzt|alles besetzt|alles besetzt|alles besetzt
 um|Umkehren|Aufsteigen|Heimgehen|Heimreisen|Schluss für heute
 um_ja|Ja, umkehren|Ja, hinauf|Ja, heimgehen|Ja, heimreisen|Ja, Schluss
 um_nein|Noch nicht|Noch nicht|Noch nicht|Noch nicht|Noch nicht
-um_frage|Auf dem Rückweg warten im Schnitt noch {n} Begegnungen, von denen, die liegen blieben.|Beim Aufstieg stehen dir im Schnitt noch {n} Begegnungen im Weg, von denen, die du umgangen hast.|Auf dem Heimweg brauchen dich im Schnitt noch {n} Beete, von denen, die liegen blieben.|Auf der Rückreise warten im Schnitt noch {n} Geschäfte, von denen, die du abgewiesen hast.|Im Schnitt melden sich noch {n} Sachen, von denen, die du weggewischt hast.
+um_frage|Auf dem Rückweg warten im Schnitt noch {n} der Begegnungen, die liegen blieben.|Beim Aufstieg stehen dir im Schnitt noch {n} der Kämpfe im Weg, die du umgangen hast.|Auf dem Heimweg brauchen dich im Schnitt noch {n} der Beete, die liegen blieben.|Auf der Rückreise warten im Schnitt noch {n} der Geschäfte, die du abgewiesen hast.|Im Schnitt melden sich noch {n} der Sachen, die du weggewischt hast.
 um_mit| Was offen ist, kommt mit.| Was offen ist, folgt dir.| Was offen ist, bleibt offen.| Was offen ist, reist mit.| Was offen ist, bleibt offen.
 heimweg|auf dem Rückweg|auf dem Aufstieg|auf dem Heimweg|auf der Rückreise|bald Feierabend
 fast|letztes Stück|gleich am Lager|gleich am Hof|gleich zu Hause|gleich Feierabend
 frei|Offen lassen und zurück|Zurücklassen und ins Lager|Stehen lassen und auf den Hof|Offen lassen und nach Hause|Liegen lassen und Feierabend
 frei_frage|Was noch offen ist, bleibt zurück und bringt nichts mehr.|Was noch offen ist, bleibt unten und bringt nichts mehr.|Was noch wächst, bleibt stehen und bringt nichts mehr.|Was noch offen ist, verfällt und bringt nichts mehr.|Was noch offen ist, bleibt liegen und bringt heute nichts mehr.
-hilft|{g} hilft noch {n} Runden: {t}|{g} hilft noch {n} Runden: {t}|{g} helfen noch {n} Tage: {t}|{g} hilft noch {n} Sitzungen: {t}|{g} hilft noch {n} Momente: {t}
-hilft1|{g} hilft nur noch diese Runde: {t}|{g} hilft nur noch diese Runde: {t}|{g} helfen nur noch heute: {t}|{g} hilft nur noch diese Sitzung: {t}|{g} hilft nur noch dieses Mal: {t}
+hilft|{g} hilft noch {n} Runden: {t}|{g} hilft noch {n} Runden: {t}|{g}, noch {n} Tage: {t}|{g} hilft noch {n} Sitzungen: {t}|{g} hilft noch {n} Momente: {t}
+hilft1|{g} hilft nur noch diese Runde: {t}|{g} hilft nur noch diese Runde: {t}|{g}, nur noch heute: {t}|{g} hilft nur noch diese Sitzung: {t}|{g} hilft nur noch dieses Mal: {t}
 uhr|in {n} Runden Schwere +1|in {n} Runden Dunkelheit +1|in {n} Tagen Unkraut +1|in {n} Sitzungen Neid +1|in {n} Momenten Stress +1
 uhr1|nach dieser Runde Schwere +1|nach dieser Runde Dunkelheit +1|heute Nacht Unkraut +1|nach dieser Sitzung Neid +1|gleich Stress +1
 geschafft|gelöst|besiegt|reif|unterschrieben|geschafft
+geschafft_|gelöst|besiegt|geschafft|geregelt|geschafft
 
 ## Wege
 w_titel|Einen Weg wählen|Welches Tor?|Welches Saatgut?|Welches Geschäft?|Was zuerst?
@@ -295,7 +297,7 @@ Zum angezeigten Stress kommt danach: Erschöpft wirkt alles schwerer, je {w} ver
 
 ## Nach dem Kampf, Deck, Tausch
 lohn0|Zum Anfang: einen Zug wählen|Erste Ausrüstung: eine Karte wählen|Geschenk der Nachbarn: ein Werkzeug wählen|Das Haus ist neu: Wen stellst du ein?|Was du schon kannst: eine Antwort wählen
-lohn|Eins wählen|Fund: eins wählen|Dank der Nachbarn: eins wählen|Wen stellst du ein?|Etwas gelernt: eins wählen
+lohn|Eins wählen|Fund: eins wählen|Aus der Nachbarschaft: eins wählen|Wen stellst du ein?|Etwas gelernt: eins wählen
 besser|Zug verbessern|Karte schärfen|Werkzeug aufrüsten|Jemanden befördern|Besser formulieren
 besserz|ein Zug im Vorrat: Stufe +1|eine Karte im Deck: roh → scharf → meisterlich|ein Werkzeug im Schuppen: Eisen → Kupfer → Gold|jemand im Haus: Lehrling → Geselle → Meister|eine Antwort: zögernd → klar → souverän
 fort|Zug streichen|Ins Feuer werfen|Werkzeug weggeben|Jemanden entlassen|Antwort abgewöhnen
@@ -341,7 +343,7 @@ abbau|Leichter werden|Neue Fackeln machen|Gründlich jäten|Stiftung gründen|Ha
 abbauz|Schwere −{n} für {p} Gewinn|Dunkelheit −{n} für {p} Gold|Unkraut −{n} für {p} Ertrag|Neid −{n} für {p} Gulden|Stress −{n} für {p} Freizeit
 ba_los|, nach dem Aufbruch {n}|, beim Abstieg {n}|, zur neuen Saison {n}|, zur Abreise {n}|, morgen früh {n}
 ba_regel|Dauerregel: {n} Gewinn|Ausrüstung: {n} Gold|Hof ausbauen: {n} Ertrag|Vorrecht kaufen: {n} Gulden|Guter Vorsatz: {n} Freizeit
-ba_fehlt|es fehlen {n} Gewinn|es fehlen {n} Gold|es fehlen {n} Ertrag|es fehlen {n} Gulden|es fehlen {n} Freizeit
+ba_fehlt|noch {n} Gewinn nötig|noch {n} Gold nötig|noch {n} Ertrag nötig|noch {n} Gulden nötig|noch {n} Freizeit nötig
 fest1|☑ zurückgelegt|☑ beiseitegelegt|☑ vorgemerkt|☑ Option gesichert|☑ mach ich noch
 fest0|☐ zurücklegen|☐ beiseitelegen|☐ vormerken|☐ Option sichern|☐ mach ich noch
 regeln|Dauerregeln|Ausrüstung|Dein Hof|Vorrechte|Gute Vorsätze
@@ -359,8 +361,8 @@ en_titel|Substanz aufgebraucht.|Gefallen. Die Fackel ist erloschen.|Das ganze Be
 en_begeg|Begegnungen|Begegnungen|Beete|Geschäfte|Sachen angegangen
 en_kurz|Beg.|Begegn.|Beete|Geschäfte|Sachen
 en_reisen|Durchgänge|Expeditionen|Saisons|Reisen|Tage
-en_bosse|Prüfungen gelöst|Wächter besiegt|Riesengewächse|Fürsten|Lebensthemen angegangen
-en_max|größte Wirkung einer Runde|bester Hieb: Schaden|größter Wachstumsschub|bestes Geschäft: Einfluss|bester Moment: Tatkraft
+en_bosse|Prüfungen gelöst|Wächter besiegt|Riesengewächse|Fürsten|Lebensthemen geschafft
+en_max|größte Wirkung einer Runde|stärkste Runde: Schaden|größter Wachstumsschub|bestes Geschäft: Einfluss|bester Moment: Tatkraft
 en_zuletzt|zuletzt: {g} bei Schwere {n}|zuletzt: {g} bei Dunkelheit {n}|zuletzt: {g} bei Unkraut {n}|zuletzt: {g} bei Neid {n}|zuletzt: {g} bei Stress {n}
 en_kurve|Größte Wirkung einer Runde|Größter Schaden|Größter Wachstumsschub|Größter Einfluss|Meiste Tatkraft
 achse|D{n}|E{n}|S{n}|R{n}|T{n}
@@ -379,12 +381,12 @@ x_rue|-|-|Die Pflanzen wollten {n} zehren. {r} davon kamen aus dem Dünger, nur 
 x_gift|-|Feuer verletzt, aber es ersetzt keine Fackel: Es bleibt so dunkel, wie es ist.|-|-|-
 x_treffer|-|-|-|Ist der Spielraum aufgebraucht, unterschreibt er.|-
 x_weh|-|Wer blutet, lässt die Fackel sinken: Dunkelheit {n}.|Auf müdem Boden wächst Unkraut: {n}.|Wer nachgibt, von dem wollen alle etwas: Neid {n}.|Erschöpft wirkt alles schwerer: Stress {n}.
-x_heim|-|Aufsteigen kannst du jederzeit. Im Lager passen höchstens {n} Karten ins Gepäck, der Rest bleibt zurück.|Heimgehen kannst du jederzeit. Auf dem Hof behältst du höchstens {n} Werkzeuge, der Rest war geliehen.|Heimreisen kannst du jederzeit. Zu Hause stellst du höchstens {n} Leute fest an, die anderen ziehen weiter.|Du kannst jederzeit für heute Schluss machen. Am Abend merkst du dir höchstens {n} Antworten, der Rest ist morgen vergessen.
+x_heim|-|Aufsteigen kannst du jederzeit, aber was du umgangen hast, kann dir dabei im Weg stehen. Im Lager passen höchstens {n} Karten ins Gepäck, der Rest bleibt zurück.|Heimgehen kannst du jederzeit, aber was liegen blieb, kann dich unterwegs noch brauchen. Auf dem Hof behältst du höchstens {n} Werkzeuge, der Rest war geliehen.|Heimreisen kannst du jederzeit, aber wen du abgewiesen hast, der wartet vielleicht unterwegs. Zu Hause stellst du höchstens {n} Leute fest an, die anderen ziehen weiter.|Du kannst jederzeit für heute Schluss machen, aber manches Weggewischte meldet sich vorher noch. Am Abend merkst du dir höchstens {n} Antworten, der Rest ist morgen vergessen.
 
 x_dazu|-|Du musst nicht warten, bis es still ist: Einmal je Runde kannst du weiter vordringen. Zwei Kämpfe zugleich sind gefährlicher, bringen aber mehr Gold.|Du musst nicht warten, bis alles reif ist: Einmal am Tag kannst du noch ein Beet anlegen. Das zehrt mehr am Boden, bringt aber mehr Ertrag.|Du musst nicht warten, bis unterschrieben ist: Einmal je Sitzung kannst du noch ein Geschäft anfangen. Das ist riskanter, bringt aber mehr Gulden.|Du musst nicht warten, bis alles erledigt ist: Einmal je Moment kannst du noch etwas anfangen. Das ist anstrengender, bringt aber mehr Freizeit.
-x_gut|-|{G} tut dir nichts. Ist der andere besiegt, bekommst du eine Zeit lang Hilfe.|Nicht alles hier zehrt am Boden: {G} helfen dir, sobald das andere erledigt ist.|{G} will dir nichts Böses. Ist der andere fort, bekommst du eine Zeit lang Hilfe.|{G} tut dir gut. Ist das andere geschafft, hast du eine Zeit lang etwas davon.
+x_gut|-|{G} tut dir nichts. Ist der andere besiegt, bekommst du eine Zeit lang Hilfe.|Nicht alles hier zehrt am Boden, zum Beispiel {G}. Ist das andere erledigt, bekommst du eine Zeit lang Hilfe.|{G} will dir nichts Böses. Ist der andere fort, bekommst du eine Zeit lang Hilfe.|{G} tut dir gut. Ist das andere geschafft, hast du eine Zeit lang etwas davon.
 x_bau|-|Schilde kannst du selbst halten oder in die Barrikade verbauen. Tippe an, wohin.|Dünger kannst du im Beet verteilen oder dem Kürbis geben. Tippe an, wohin.|Deckung kannst du selbst nutzen oder dem Schiff mitgeben. Tippe an, wohin.|Abstand kannst du selbst brauchen oder in den Urlaubsplan stecken. Tippe an, wohin.
-x_wert|-|Mit jeder Runde steckt mehr im Sack. Wartest du zu lange, ist er weg, und das Gold auch.|Mit jedem Tag wird die Ernte größer. Wartest du zu lange, holen sie die Vögel.|Mit jeder Sitzung steigt der Preis. Wartest du zu lange, bricht er ein.|Mit jedem Moment wird der Abend schöner. Wird es zu spät, leidet der nächste Tag.
+x_wert|-|Mit jeder Runde steckt mehr im Sack. Wartest du zu lange, ist er weg, und das Gold auch.|Mit jedem Tag wird die Ernte größer. Wartest du zu lange, holen sie die Vögel.|Mit jeder Sitzung steigt der Preis. Wartest du zu lange, bricht er ein.|Mit jedem Moment wird der Abend schöner. Wird es zu spät, ist die Freizeit dahin.
 x_uhr|-|Fackeln brennen herunter: Alle {n} Runden wird es etwas dunkler.|Unkraut wächst immer: Alle {n} Tage kommt etwas dazu.|Wer lange unterwegs ist, über den wird geredet: Alle {n} Sitzungen wächst der Neid.|Auch ein guter Tag wird irgendwann lang: Alle {n} Momente steigt der Stress etwas.
 
 ## Regeln und Listen
@@ -406,7 +408,7 @@ h_regeln|Regeln|So geht es|So geht es|So geht es|So geht es
 <b>Schaden</b> trifft bei dir zuerst den Schild, beim Gegner zuerst die Abwehr, dann das Leben. <b>Schild</b> hält man nur kurz oben: In der nächsten Runde ist er wieder unten. <b>Brand</b> geht an der Abwehr vorbei, lodert jede Runde vor dem Zug der Gegner und wird nicht weniger. Feuer verletzt, aber es ersetzt keine Fackel. <b>Gift</b> geht genauso an deinem Schild vorbei. Nach dem Kampf ist beides weg.
 <b>Wachstum</b> bringt eine Pflanze zur Reife. Ist es trocken, schluckt die <b>Trockenheit</b> das erste Wachstum. Über Nacht zehrt jede Pflanze am <b>Boden</b>. <b>Dünger</b> wird dabei zuerst verbraucht: Will eine Pflanze 7 zehren und du hast 5 Dünger, kommen nur 2 aus dem Boden. Den Rest wäscht der Regen bis zum Morgen aus. <b>Wurzeln</b> lassen eine Pflanze jeden Abend von selbst wachsen, auch bei Trockenheit, und werden nicht weniger. <b>Schädlinge</b> fressen täglich am Boden, dagegen hilft kein Dünger. Nach dem Beet ist beides weg.
 <b>Einfluss</b> nimmt einem Gesandten den <b>Spielraum</b>. Ist der Spielraum aufgebraucht, unterschreibt er. Hat er einen <b>Vorbehalt</b>, muss der erst ausgeräumt werden. Was er fordert, geht zuerst gegen deine <b>Deckung</b>, dann auf deinen <b>Kredit</b>. Deckung gilt nur für diese Sitzung. <b>Zins</b> läuft jede Sitzung von selbst weiter, trotz Vorbehalt, und wird nicht weniger. <b>Abgaben</b> zahlst du nach jeder Sitzung, keine Deckung hilft. Nach der Verhandlung ist beides weg.
-<b>Tatkraft</b> verkleinert den <b>Rest</b> eines Problems. Davor steht oft eine <b>Ausrede</b>, die muss zuerst weg. Was ein Problem zieht, trifft zuerst deinen <b>Abstand</b>, dann deinen <b>Akku</b>. Abstand hält nur diesen Moment. Ein <b>Plan</b> hilft jeden Moment ein bisschen, trotz Ausrede, und wird nicht weniger. Ein <b>Laster</b> zieht genauso ständig an deinem Akku, da hilft kein Abstand. Danach ist beides weg.
+<b>Tatkraft</b> verkleinert den <b>Rest</b> eines Problems. Davor steht oft eine <b>Ausrede</b>, die muss zuerst weg. Was ein Problem zieht, geht zuerst auf deinen <b>Abstand</b>, dann auf deinen <b>Akku</b>. Abstand hält nur diesen Moment. Ein <b>Plan</b> hilft jeden Moment ein bisschen, trotz Ausrede, und wird nicht weniger. Ein <b>Laster</b> zieht genauso ständig an deinem Akku, da hilft kein Abstand. Danach ist beides weg.
 @h4
 <b>Jedes Gegenüber</b> tut genau, was bei „Jetzt“ steht. <b>Dazunehmen:</b> Einmal je Runde kannst du noch etwas anfangen, höchstens 4 Gegenüber zugleich. Was du dazunimmst, bringt je offener Begegnung {DAZU_BEUTE} % mehr Gewinn. Gelöst wird jede Begegnung für sich.
 <b>Gegner</b> tun genau, was über ihnen steht. <b>Weiter vordringen:</b> Einmal je Runde kannst du durch das nächste Tor, höchstens 4 Gegner zugleich. Wer dazukommt, bringt je offenem Kampf {DAZU_BEUTE} % mehr Gold. Die Belohnung gibt es für jeden Kampf einzeln.
@@ -416,11 +418,11 @@ h_regeln|Regeln|So geht es|So geht es|So geht es|So geht es
 @h5
 <b>Schwere:</b> je Punkt bei jedem Gegenüber +{STRESS_PRO} %, multipliziert: was es nimmt, Widerstand, Sperre und Schwund. Was genommen wird, wächst sofort mit; der Widerstand steht ab Beginn der Begegnung fest.
 <b>Dunkelheit:</b> Im Dunkeln ist jeder Gegner stärker, je Punkt +{STRESS_PRO} %, bei Leben, Schaden, Abwehr und Gift, multipliziert. Mitten im Kampf schlagen sie sofort härter zu, mehr Leben haben erst die nächsten.
-<b>Unkraut:</b> Es nimmt Licht, alle Pflanzen brauchen und zehren je Punkt {STRESS_PRO} % mehr, multipliziert. Mitten im Beet zehren sie sofort mehr, länger bis zur Reife brauchen erst die nächsten.
+<b>Unkraut:</b> Es nimmt Licht, alle Pflanzen brauchen und zehren mehr, je Punkt +{STRESS_PRO} %, auch bei Trockenheit und Schädlingen, multipliziert. Mitten im Beet zehren sie sofort mehr, länger bis zur Reife brauchen erst die nächsten.
 <b>Neid:</b> Jeder verhandelt härter, je Punkt +{STRESS_PRO} % bei Spielraum, Forderung, Vorbehalt und Abgabe, multipliziert. Mitten in der Verhandlung fordern sie sofort mehr, mehr Spielraum haben erst die nächsten.
 <b>Stress:</b> Jedes Problem wirkt größer, je Punkt +{STRESS_PRO} %, multipliziert. Mittendrin zieht alles sofort stärker, größer sind erst die nächsten Probleme.
 @h6
-<b>Woher Schwere kommt:</b> vom Weg, den du wählst (steht dabei: Kleines wenig, Prüfungen viel, auf dem Hinweg +1 je {STRESS_TIEFE} Entfernung). Von jedem Gegenüber, das Schwere abgibt: Wer es schnell löst, bekommt weniger ab. Und davon, wie die Begegnung lief: je {STRESS_WEH} Substanz, die dir genommen wird, +1; ganz ohne Verlust −{STRESS_HEIL} (nicht bei kleinem Gegenüber). Substanz, die du selbst als Preis gibst, zählt dabei nicht. Nur die Grundschwere lässt sich nie senken.
+<b>Woher Schwere kommt:</b> vom Weg, den du wählst (steht dabei: Kleines wenig, Prüfungen viel, auf dem Hinweg +1 alle {STRESS_TIEFE} Schritte). Von jedem Gegenüber, das Schwere bringt: Wer es schnell löst, bekommt weniger davon. Und davon, wie die Begegnung lief: je {STRESS_WEH} Substanz, die dir genommen wird, +1; ganz ohne Verlust −{STRESS_HEIL} (nicht bei kleinem Gegenüber). Substanz, die du selbst als Preis gibst, zählt dabei nicht. Nur die Grundschwere lässt sich nie senken.
 <b>Woher Dunkelheit kommt:</b> vom Tor, das du wählst (steht dabei: Gesindel wenig, Wächter viel, beim Abstieg +1 je {STRESS_TIEFE} Ebenen). Von Gegnern, die nach deiner Fackel schlagen. Von dunklen Künsten. Und wer blutet, lässt die Fackel sinken: je {STRESS_WEH} Leben, die Gegner dir nehmen, +1. Hat dich keiner verletzt, brennt sie ruhig: −{STRESS_HEIL} (nicht gegen Gesindel). Blut, das du selbst zahlst, zählt dabei nicht.
 <b>Woher Unkraut kommt:</b> vom Saatgut, das du wählst (steht dabei: kleine Beete wenig, Riesengewächse viel, auf dem Hinweg +1 je {STRESS_TIEFE} Reihen). Von Pflanzen, die Samen streuen. Von Schnelldünger. Und auf müdem Boden wächst Unkraut: je {STRESS_WEH} Boden, den die Pflanzen zehren, +1. Hat keine am Boden gezehrt, bleibt das Beet sauber: −{STRESS_HEIL} (nicht bei kleinen Beeten). Boden, den du selbst auslaugst, zählt dabei nicht.
 <b>Woher Neid kommt:</b> vom Geschäft, das du wählst (steht dabei: kleine wenig, Fürsten viel, auf der Hinreise +1 je {STRESS_TIEFE} Stationen). Von allen, die Gerüchte streuen. Von dreistem Handel. Und wer nachgibt, von dem wollen alle etwas: je {STRESS_WEH} Kredit, den man dir abringt, +1. Ein sauberer Abschluss ohne Verlust: −{STRESS_HEIL} (nicht bei kleinen Geschäften). Kredit, den du selbst einsetzt, zählt dabei nicht.
@@ -450,7 +452,7 @@ h_regeln|Regeln|So geht es|So geht es|So geht es|So geht es
 <b>Dein Haus:</b> Bücher ordnen, eine Stiftung gründen, Vorrechte kaufen, so viel die Gulden hergeben. Der Rest bringt dich deinem Ziel näher. Danach bis zu {BEHALTEN} Leute fest anstellen.
 <b>Feierabend:</b> schlafen, das Handy weglegen, gute Vorsätze fassen, so viel die Freizeit hergibt. Der Rest bringt dich deinem Wunsch näher. Danach bis zu {BEHALTEN} Antworten verinnerlichen.
 @h11
-<b>Besonderes:</b> Manches hilft dir, sobald das andere daneben gelöst ist, für {HILFE_RUNDEN} Runden. Manches ist groß und ruhig und braucht nur Zeit. Manches baust du mit Puffer auf, dann wird es einmal hart, dann reich belohnt. Manches wird jede Runde wertvoller, bis es zu spät ist. Und Zeit zählt: Alle {UHR} Runden steigt die Schwere um 1.
+<b>Besonderes:</b> Manches hilft dir, sobald das andere daneben gelöst ist, für {HILFE_RUNDEN} Runden. Manches ist groß und ruhig und braucht nur Zeit. Manches baust du mit Puffer auf: Ist es fertig, folgt eine harte Prüfung, und danach sinkt die Schwere. Manches wird jede Runde wertvoller, bis es zu spät ist. Und Zeit zählt: Alle {UHR} Runden steigt die Schwere um 1.
 <b>Besonderes:</b> Neben manchen Gegnern wartet jemand, der dir hilft, {HILFE_RUNDEN} Runden lang, sobald der Weg frei ist. Steinwächter sind riesig, schlagen aber selten zu. Eine Barrikade baust du mit Schilden, dann musst du sie halten und schläfst danach ruhig. Ein Dieb trägt jede Runde mehr Gold, bis er entwischt. Und Fackeln brennen herunter: Alle {UHR} Runden Dunkelheit +1.
 <b>Besonderes:</b> Hühner und Kompost helfen dir {HILFE_RUNDEN} Tage lang, sobald Marder oder Mäusefamilie weg sind. Ein alter Baumstumpf braucht viel Arbeit, zehrt aber kaum. Den Prachtkürbis ziehst du mit Dünger groß, dann muss er durch die Hagelnacht. Kirschen bringen jeden Tag mehr, bis die Vögel kommen. Und Unkraut wächst immer: alle {UHR} Tage +1.
 <b>Besonderes:</b> Manche am Tisch wollen dir wohl und helfen {HILFE_RUNDEN} Sitzungen lang, sobald der andere fort ist. Ein Privileg der Stadt braucht viele Audienzen, kostet aber wenig. Ein Handelsschiff belädst du mit Deckung, dann muss es durch den Seesturm. Pfeffer steigt jede Sitzung im Preis, bis er einbricht. Und wer lange unterwegs ist, weckt Neid: alle {UHR} Sitzungen +1.

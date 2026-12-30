@@ -7,7 +7,7 @@
 @gelb
 =|-|Unterschrieben|-
 ANGREIFER|„Die Abgabe ist heute fällig.“ ¦ „Euer Name steht ganz oben auf meiner Liste.“|=|„Für dieses Jahr sind wir quitt.“
-WACHSER|„Meine Leute warten auf ihren Sold.“ ¦ „Es sind schon wieder mehr geworden.“|=|„Der Sold stimmt. Wir ziehen weiter.“
+WACHSER|„Mein neues Schloss wird teurer als gedacht.“ ¦ „Es ist schon wieder ein Turm mehr.“|=|„Das reicht bis unters Dach. Habt Dank.“
 PANZER|„Das müsste man erst noch prüfen …“ ¦ „Und wenn etwas dazwischenkommt?“|=|„Mir fällt kein Aber mehr ein.“
 GIFTER|„Ist das hier auch verzollt?“ ¦ „Macht bitte noch einen Ballen auf.“|=|„Alles verzollt. Gute Reise!“
 STRESSER|„Wisst Ihr, was man sich erzählt?“ ¦ „Von mir habt Ihr das aber nicht.“|=|„Von mir erfährt es niemand. Fast niemand.“
@@ -25,7 +25,7 @@ BRECHER|„Für diesen Posten fehlt der Beleg.“ ¦ „Das lasse ich so nicht g
 DIEB|-|Verkauft|Zum besten Preis, und keinen Tag zu spät.
 DIEB_WEG|-|Zu lange gewartet|Der Preis ist eingebrochen. Pfeffer hat jetzt jeder.
 RAECHER|„Wir Vettern halten zusammen.“|=|„Die Familie ist einverstanden.“
-B_WACHS|„Mein Heer wird jeden Tag größer.“ ¦ „Zelte kosten Geld.“|=|„Ihr habt mein Wort und mein Siegel.“
+B_WACHS|„Mein Hofstaat wird jeden Tag größer.“ ¦ „Feste kosten Geld.“|=|„Ihr habt mein Wort und mein Siegel.“
 B_RUFER|„Die ganze Zunft steht hinter mir.“|=|„Die Zunft trinkt heute auf Euer Wohl!“
 B_UHR|„Rom hat Zeit.“ ¦ „Wir werden sehen.“|=|„Rom gibt seinen Segen.“
 B_STRESS|„Wir haben ein besseres Angebot gemacht.“ ¦ „Man redet nur noch von uns.“|=|„Auf gute Nachbarschaft.“
@@ -49,7 +49,7 @@ KLEIN|-|=|Knackig und ein bisschen scharf.
 KLEIN_RUF|-|=|Der ganze Garten riecht nach Tee.
 KLEIN_GIFT|-|=|Die Blüten kommen in den Salat.
 TEILER|-|=|Eine ganze Schüssel voll. Na ja, fast.
-TEIL|-|=|Auch der Kleine trägt schon.
+TEIL|-|=|Auch der Ableger trägt schon.
 STACHEL|-|=|Heute gibt es Rhabarberkuchen.
 UHR|-|=|Goldgelb bis in die letzte Reihe.
 HELFER|-|Aufgeblüht|Am Zaun darf sie jetzt klettern, so viel sie will.
@@ -80,7 +80,7 @@ PANZER|Morgen ist auch noch ein Tag. ¦ Es regnet doch bestimmt gleich.|Losgegan
 GIFTER|Eine Tasse geht noch, oder?|=|Ein Glas Wasser tut es auch.
 STRESSER|14 neue Beiträge ¦ Jemand hat etwas gepostet.|Bildschirm aus|Das Handy liegt im Flur, im Bett liegt ein Buch.
 KLEIN|Ach, und das hier auch noch. ¦ Nur ganz kurz!|=|Alles hat seinen Platz, und die Schublade geht zu.
-KLEIN_RUF|Ach, und das hier auch noch.|=|Alles hat seinen Platz, und die Schublade geht zu.
+KLEIN_RUF|Und das jetzt auch noch.|=|Schnell erledigt, zählt trotzdem.
 KLEIN_GIFT|Nur die eine.|Diesmal nicht|Fenster auf, an der Minze gerochen. Ging auch.
 TEILER|Wo liegt eigentlich der Schlüssel?|Aufgeräumt|Nur noch ein Pulli auf dem Stuhl. Der darf da.
 TEIL|Hier liegt auch noch was.|Weggeräumt|Passt alles in einen Korb.
@@ -104,4 +104,4 @@ PLAGE|Keine Socken mehr da.|Gefaltet|Sogar die Socken haben Partner.
 QUELLE|-|Freigeräumt|Einmal lang machen, bitte.
 WAECHTER|Irgendwo dahinter steht das Fahrrad. ¦ Da war doch noch ein Karton.|Leer geräumt|Das Fahrrad stand ganz hinten.
 BAU|-|Steht fest|Alles gebucht. Nur noch eine Woche bis dahin.
-STURM|Könnten Sie noch schnell …? ¦ Vor dem Urlaub müsste das noch raus.|Urlaub!|Die Abwesenheitsnotiz ist an. Der Koffer auch.
+STURM|Könnten Sie noch schnell …? ¦ Vor dem Urlaub müsste das noch raus.|Urlaub!|Die Abwesenheitsnotiz ist an, der Koffer ist zu.

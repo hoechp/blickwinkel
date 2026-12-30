@@ -41,12 +41,12 @@
   const steinknopf = () => `<button class="z steinchen" data-o="stein" aria-label="Dein Stein: ${S.begeg} Facetten"><canvas data-stein="klein"></canvas><b>${S.begeg}</b></button>`;
   function kopfHoch() {
     const r = eigene(), neu = S.phase == C.P_LOHN && S.anlass != C.AN_START;
-    return `<section class="kopf hk">${steinknopf()}${S.phase == C.P_KAMPF ? '' : zelle(W.d.leben, `${S.leben}<i>/${S.lebenmax}</i>`)}${zelle(W.d.stress, `${S.stress}<i>/${S.sockel}</i>`)}${zelle(W.d.gegner, '×' + fak(S.stress))}${zelle(W.d.beute, S.beute)}${zelle('Durchg.', S.reise)}${S.rueck > 0 ? zelle('zurück', S.rueck) : zelle('Entf.', ortZahl())}<button class="z" data-o="deck"><small>${W.d.deck}</small><b>${S.deck_n}</b></button><button class="z menue" data-o="menue" aria-label="Menü">≡</button></section>` +
+    return `<section class="kopf hk">${steinknopf()}${S.phase == C.P_KAMPF ? '' : zelle(W.d.leben, `${S.leben}<i>/${S.lebenmax}</i>`)}${zelle(W.d.stress, `${S.stress}<i>/${S.sockel}</i>`)}${zelle(W.d.gegner, '×' + fak(S.stress))}${zelle(W.d.beute, S.beute)}${zelle('Durchg.', S.reise)}${S.heimweg && !daheim() ? zelle('zurück', S.rueck) : zelle('Entf.', ortZahl())}<button class="z" data-o="deck"><small>${W.d.deck}</small><b>${S.deck_n}</b></button><button class="z menue" data-o="menue" aria-label="Menü">≡</button></section>` +
       (r.length ? `<button class="zeile" data-o="regeln"><b>${r.length} ${r.length > 1 ? W.d.regeln : 'Dauerregel'}:</b> ${r.map(regelText).join(' · ')}</button>` : '') + (S.phase != C.P_ENDE && !neu && S.phase != C.P_BASIS && letzte() ? `<button class="zeile" data-o="zuletzt" aria-live="polite">${letzte()}</button>` : '');
   }
   function kopf() {
     if (hoch) return quer ? kopfHoch().replace('</section>', '</section><div class="zeilen">') + '</div>' : kopfHoch();
-    return `<section class="kopf">${steinknopf()}<span>${W.d.leben} <b>${S.leben}/${S.lebenmax}</b></span><span>${W.d.stress} <b>${S.stress}</b> (${W.d.grund} ${S.sockel}) → ${W.d.gegner} ×<b>${fak(S.stress)}</b></span><span>${W.d.beute} <b>${S.beute}</b></span><span>${z0('reise', { n: S.reise })}, ${S.rueck > 0 ? `${W.d.rueckweg}: ${z0('tiefe', { n: S.r_tiefe })}, noch <b>${S.rueck}</b>` : z0('tiefe', { n: ortZahl() })}</span>` +
+    return `<section class="kopf">${steinknopf()}<span>${W.d.leben} <b>${S.leben}/${S.lebenmax}</b></span><span>${W.d.stress} <b>${S.stress}</b> (${W.d.grund} ${S.sockel}) → ${W.d.gegner} ×<b>${fak(S.stress)}</b></span><span>${W.d.beute} <b>${S.beute}</b></span><span>${z0('reise', { n: S.reise })}, ${S.rueck > 0 ? `${W.d.rueckweg}: ${z0('tiefe', { n: S.r_tiefe })}, noch <b>${S.rueck}</b>` : wo()}</span>` +
       `<span class="kn">${knopf(`${W.d.deck} ${S.deck_n}`, 'data-o="deck"')}${knopf(h(erzaehler(0).satz('g_titel')), 'data-o="zuletzt"')}${knopf('Regeln und Listen', 'data-o="hilfe"')}${knopf('Mitspieler', 'data-o="mit"')}</span></section>` + (eigene().length ? `<section class="eigen">${W.d.regeln}: ${eigene().map(regelText).join(' · ')}</section>` : '');
   }
   const eigene = () => Array.from(S.regel).map((x, i) => x ? i : -1).filter(i => i >= 0);
@@ -80,7 +80,8 @@
     const l = [], um = K.um(), wegig = S.phase == C.P_WEG; if (!wegig && (!S.heimweg || S.rueck > 0 || S.w_da)) l.push({ attr: 'data-dazu', art: 'dazu', aus: !K.dazu(), text: S.heimweg ? W.d.dazu_r : W.d.dazu, klein: S.dazu ? W.d.dazu_erst : S.g_n >= C.PLAETZE ? W.d.dazu_voll : W.s('offen', { n: S.g_n }) });
     if (um) l.push({ attr: 'data-o="um"', art: um == 2 ? 'frei' : 'um', text: um == 2 ? W.d.frei : W.d.um, klein: '' }); return l;
   };
-  const umSeite = () => { const um = K.um(), n = (S.tiefe + (S.w_da ? 0 : 1)) * D.grund.RUECK / 100, da = liegenListe(); return um == 2 ? `<h2>${W.d.frei}</h2><p>${W.d.frei_frage}</p><p><button class="knopf haupt" data-umja>${W.d.um_ja2}</button></p>` : `<h2>${W.d.um}</h2><p>${W.s('um_frage', { n: String(Math.round(n * 10) / 10).replace('.', ',') })}${S.g_n ? W.d.um_mit : ''}</p><p><button class="knopf haupt" data-umja>${W.d.um_ja}</button></p>${da ? `<h3>${W.d.w_bisher}</h3><ul>${da}</ul>` : ''}`; };
+  const umFrage = () => K.um() == 2 ? W.d.frei_frage : W.s('um_frage', { n: String(Math.round((S.tiefe + (S.w_da ? 0 : 1)) * D.grund.RUECK / 10) / 10).replace('.', ',') }) + (S.g_n ? W.d.um_mit : '');
+  const umSeite = () => { const um = K.um(), da = liegenListe(); return um == 2 ? `<h2>${W.d.frei}</h2><p>${umFrage()}</p><p><button class="knopf haupt" data-umja>${W.d.um_ja2}</button></p>` : `<h2>${W.d.um}</h2><p>${umFrage()}</p><p><button class="knopf haupt" data-umja>${W.d.um_ja}</button></p>${da ? `<h3>${W.d.w_bisher}</h3><ul>${da}</ul>` : ''}`; };
   /* Vorhaben: wie weit es ist */
   const zielName = () => W.d['ziel' + (S.ziel + 1)], zielSoll = () => D.grund.ZIELE[S.ziel], vorhaben = (n = S.vorhaben, plus = 0) => { const z = zielSoll(); return `<div class="vorhaben" role="img" aria-label="${zielName()}: ${W.s('vor_stand', { v: n, n: z })}"><i style="width:${Math.min(100, 100 * n / z)}%"></i>${plus ? `<i class="plus" style="width:${Math.min(100 - Math.min(100, 100 * n / z), 100 * plus / z)}%"></i>` : ''}<em>${W.d.vorhaben.replace('{z}', zielName())}: <b>${W.s('vor_stand', { v: n, n: z })}</b></em></div>`; };
   /* zu Hause: was man für die Beute bekommt, Stück für Stück */
@@ -89,7 +90,7 @@
   function endeText() {
     const r = K.versuche(C.T_FERTIG); if (!r) return ''; const p = r.danach, dl = p.leben - S.leben, ds = p.stress - S.stress; let bleibt = 0; const g = summe(r.e.filter((x, i) => x.t == C.E_TREFFER && i && r.e[i - 1].t == C.E_GIFT_WIRKT));
     const gi = Object.entries(g).filter(([, x]) => x.l).map(([i, x]) => `${z0('gegner1', { i: +i + 1 })} ${W.d.g_minus}${x.l}`);
-    return p.phase == C.P_ENDE ? `<b>${W.d.tod}</b>` : p.phase != C.P_KAMPF ? `<b>${W.d.sieg}</b>` + (dl ? `, ${W.d.leben} ${v(dl)}` : '') + (ds ? `, ${W.d.stress} ${v(ds)}` : '') : `${W.d.leben} <b>${v(dl)}</b>` + (ds ? `, ${W.d.stress} ${v(ds)}` : '') + (gi.length ? W.d.durchgift + (hoch && gi.length > 1 ? gi[0].split(' ')[0] + ' ' + gi.map(x => x.slice(x.indexOf(' ') + 1)).join(', ') : gi.join(', ')) : '');
+    return p.phase == C.P_ENDE ? `<b>${W.d.tod}</b>` : !p.g_n ? `<b>${r.e.some(x => x.t == C.E_FLUCHT) && !r.e.some(x => x.t == C.E_SIEG) ? W.d.weg : W.d.sieg}</b>` + (dl ? `, ${W.d.leben} ${v(dl)}` : '') + (ds ? `, ${W.d.stress} ${v(ds)}` : '') : `${W.d.leben} <b>${v(dl)}</b>` + (ds ? `, ${W.d.stress} ${v(ds)}` : '') + (gi.length ? W.d.durchgift + (hoch && gi.length > 1 ? gi[0].split(' ')[0] + ' ' + gi.map(x => x.slice(x.indexOf(' ') + 1)).join(', ') : gi.join(', ')) : '');
   }
   /* Handkarte mit den Werten, die sie jetzt wirklich hat (rechnet der Kern); Abweichungen vom Aufdruck fett */
   function jetztZeilen(i, k, st) {
@@ -115,7 +116,8 @@
   /* du: deine Substanz als Glaskörper; Puffer liegt als zweite Schicht außen herum, je mehr, desto dicker */
   const leib = () => `<div class="leib${S.ruestung ? ' umhuellt' : ''}${A.ui.h != null && baut(A.ui.h) ? ' ziel' : ''}" data-ich style="--schicht:${S.ruestung ? Math.min(9, 2 + Math.sqrt(S.ruestung) * .9).toFixed(1) : 0}px"><div class="kern"><i style="width:${100 * Math.max(0, S.leben) / S.lebenmax}%"></i><em>${W.d.leben} <b>${S.leben}<small>/${S.lebenmax}</small></b></em></div><span>${W.d.rue} <b>${S.ruestung}</b></span></div>`;
   const nebenbei = () => [z0('runde', { n: `<b>${S.runde}</b>` }), z0('gespielt', { n: `<b>${S.karten}</b>` }), z0('stapel', { n: S.zieh_n }), z0('ablage', { n: S.abl_n + S.gesp_n }), `${W.d.giftdu} <b>${S.gift}</b>`, ...(hoch ? [] : [uhrText()])];
-  const stressDanach = () => `<span class="weh">${S.k_weh ? z0('weh', { n: S.k_weh }) : W.d.wehlos}${W.d.beisieg}<b>${v(Math.max(K.kampfstress(), S.sockel - S.stress))}</b></span>`;
+  const wehOffen = () => Array.from(S.o_weh).reduce((a, x, i) => a + (S.o_id[i] ? x : 0), 0);   /* nur, was noch offen ist: Gelöstes ist schon abgerechnet */
+  const stressDanach = () => `<span class="weh">${wehOffen() ? z0('weh', { n: wehOffen() }) : W.d.wehlos}${W.d.beisieg}<b>${v(Math.max(K.kampfstress(), S.sockel - S.stress))}</b></span>`;
   /* Jede Sorte behält ihren Platz, solange die Begegnung dauert (PK, 27.12.2026): Wird eine vom Stapel gespielt, bleibt der Stapel stehen; neue Sorten kommen hinten dazu, wiederkehrende an ihre alte Stelle. Gilt in allen Welten, auch nach einem Wechsel. */
   const ordne = l => { const wo = A.saat.join() + '/' + S.begeg, p = A.platz && A.platz.wo == wo ? A.platz : A.platz = { wo, l: [] }, name = x => x.k + '.' + x.st, stelle = x => p.l.indexOf(name(x)); for (const x of l) if (stelle(x) < 0) p.l.push(name(x)); return l.sort((a, b) => stelle(a) - stelle(b)); };
   function hand(u) {
@@ -134,8 +136,11 @@
 
   /* ---------------- Wege */
   const abSchritt = (m, nr) => m.map((_, j) => m[(nr + j) % m.length]);   /* wie im Kern: Der zweite in der Reihe beginnt mit seinem zweiten Schritt */
-  /* Wo man gerade steht: unterwegs zählt der Ort, an dem etwas geschieht, erst danach die Kreuzung */
-  const ortZahl = () => S.tiefe + (S.rueck <= 0 && (S.phase == C.P_KAMPF || S.phase == C.P_TAUSCH || (S.phase == C.P_LOHN || S.phase == C.P_KARTE) && S.anlass != C.AN_START) ? 1 : 0);
+  /* Wo man gerade steht: unterwegs zählt der Ort, an dem etwas geschieht, erst danach die Kreuzung (w_da: Die nächste ist schon erreicht). Zu Hause 0. */
+  const daheim = () => S.phase == C.P_BASIS || S.phase == C.P_BEHALTEN;
+  const ortZahl = () => daheim() ? 0 : S.tiefe + (!S.heimweg && !S.w_da && (S.phase == C.P_KAMPF || S.phase == C.P_TAUSCH || S.phase == C.P_ENDE && !S.sieg || (S.phase == C.P_LOHN || S.phase == C.P_KARTE) && S.anlass != C.AN_START) ? 1 : 0);
+  /* derselbe Ort in Worten: hinaus die Entfernung, zurück, wie viel noch kommt */
+  const wo = (w = W) => daheim() ? w.d.ba_titel : S.rueck > 0 ? w.s('zurueck', { n: S.rueck }) : S.heimweg ? w.d.fast : w.s('tiefe', { n: ortZahl() });
   const nachAufbruch = st => Math.min(220, st + D.grund.SOCKEL_PLUS);
   /* was ein Gegenüber der Reihe nach tut, als ein Satz; Wertvolles zusammengefasst, sonst stünde fünfmal fast dasselbe da */
   const ablauf = (x, st, nr = 0) => { const w = (op, n) => starkBei(n, st), m = abSchritt(x.muster, nr), wert = m.filter(z => z[0][0] == 'WERT'); return wert.length > 1 ? W.s('s_WERTE', { k: wert.length, n: wert.reduce((a, z) => a + z[0][1], 0) }) + schritt(m[m.length - 1], w) : m.map(z => schritt(z, w)).join(' → '); };
@@ -298,6 +303,6 @@ ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `<li>${z0('h' + i, x)}</li>`).joi
     else if (n == 0) A.zug(C.T_NICHTS); else if ([C.P_ZIEL, C.P_WEG, C.P_LOHN, C.P_TAUSCH, C.P_BASIS].includes(S.phase)) A.zug(C.T_WAHL, n - 1);
   }
   /* Dieselben Fakten für die farbigen Welten: jede reicht ihre Sprache mit (worte.js) */
-  window.FAKT = { abSchritt, ortZahl: () => ortZahl(), nachAufbruch, setze(api, worte) { W = worte; A = api; K = api.K; S = api.s; C = api.C; D = api.D; hoch = true; }, h, v, fak, starkBei, kosten, zeilen, stufenzeilen, jetztZeilen, schritt, deckreihe, regelText, eigene, summe, vorschau, endeText, auswahl, nachfrage, toedlich, dich, stressDanach, gegnerKurz, steckbrief, liegen, liegenListe, greifbare, baut, bauPlatz, ziele, zielwort, ziel1, waehlt, trifft, kipptIn, hilfen, uhrText, uhrGleich, neben, umSeite, zielName, zielSoll, vorhaben, angebote, ordne, wegHilfe, kurve, hilfe, mitSeite, mitTafel, mitWahl, steinSeite, belebe };
+  window.FAKT = { umFrage, abSchritt, ortZahl: () => ortZahl(), wo: w => wo(w), nachAufbruch, setze(api, worte) { W = worte; A = api; K = api.K; S = api.s; C = api.C; D = api.D; hoch = true; }, h, v, fak, starkBei, kosten, zeilen, stufenzeilen, jetztZeilen, schritt, deckreihe, regelText, eigene, summe, vorschau, endeText, auswahl, nachfrage, toedlich, dich, stressDanach, gegnerKurz, steckbrief, liegen, liegenListe, greifbare, baut, bauPlatz, ziele, zielwort, ziel1, waehlt, trifft, kipptIn, hilfen, uhrText, uhrGleich, neben, umSeite, zielName, zielSoll, vorhaben, angebote, ordne, wegHilfe, kurve, hilfe, mitSeite, mitTafel, mitWahl, steinSeite, belebe };
   skin({ id: 'transparent', farbe: 'transparent', name: 'Transparent', zeige, taste, weg: () => { licht(false); uhrAus(); document.body.classList.remove('fest', 'ohnerahmen'); }, mitspieler: () => { W = TT; const a = A.ort.querySelectorAll('.mit'); a.forEach(x => { x.outerHTML = mitTafel(); }); }, texte: TT });
 })();

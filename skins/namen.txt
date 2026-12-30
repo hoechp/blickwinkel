@@ -1,8 +1,8 @@
-# Namen zum Erzählen: Geschlecht (m f n), „!“ = schwache Beugung (den Kriegsherrn), „a“ = hauptwörtliches Eigenschaftswort (das Nehmende, dem Nehmenden). Eigenschaftswörter klein und ohne Endung davor.
+# Namen zum Erzählen: Geschlecht (m f n), „!“ = schwache Beugung (den Markgrafen), „a“ = hauptwörtliches Eigenschaftswort (das Nehmende, dem Nehmenden). Eigenschaftswörter klein und ohne Endung davor.
 # Nach „/“ die Mehrzahl, nur wo gleiche Gegner zusammen vorkommen; „×“ heißt: „zweimal Kleinkram“ statt einer Mehrzahl. Muss zu worte.txt passen (test/geschichte.py vergleicht).
 # Schlüssel|Kern|Rot|Grün|Gelb|Blau
 ANGREIFER|a Nehmend|m Plünderer|f Tomate|m Steuereintreiber|f Frist
-WACHSER|a Wachsend|m Berserker|f Zucchini|m! Kriegsherr|f offen Rechnung
+WACHSER|a Wachsend|m Berserker|f Zucchini|m! Markgraf|f offen Rechnung
 PANZER|a Sperrend|m Schildträger|m Kaktus|m Bedenkenträger|m inner Schweinehund
 GIFTER|a Nagend|f Spinne|m Kohl|m Zöllner|m Kaffee
 STRESSER|a Lastend|m Fackellöscher|f Pusteblume|n Klatschmaul|f Handysucht
@@ -19,7 +19,7 @@ ZAEHLER|a Zählend|m blind Jäger|f Mimose|m misstrauisch Rat|m voll Terminkalen
 BRECHER|a Aufhebend|m Axtkämpfer|m Reis|m Rechnungsprüfer|m schlecht Schlaf
 DIEB|a Flüchtig|m Dieb|f Kirsche|f Pfefferladung|m schön Abend
 RAECHER|a Nachtragend/Nachtragende|m Wolf/Wölfe|f Kletterrose/Kletterrosen|m treu Vetter/treue Vettern|n schlecht Gewissen/×
-B_WACHS|a Überwachsend|m Dämon|m Riesenkürbis|m! Kriegsfürst|m Schuldenberg
+B_WACHS|a Überwachsend|m Dämon|m Riesenkürbis|m! Kurfürst|m Schuldenberg
 B_RUFER|a Versammelnd|m Rattenkönig|f wuchernd Minze|m Zunftmeister|f Pechsträhne
 B_UHR|a Aufgestaut|m! Riese|f Königin der Nacht|m Kardinal|f Altlast
 B_STRESS|a Erdrückend|f Schattenkönigin|f Titanwurz|n Konkurrenzhaus|f Überlastung

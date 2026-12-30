@@ -4,7 +4,7 @@ const sprache = nr => {
   const zeiten = d.tageszeit && d.tageszeit.split(',');
   const T = { d, s, st: [0, 1, 2].map(i => d['st' + i]),
     /* Ort auf dem Weg; Blau nennt statt der Tiefe die Tageszeit */
-    ort: n => zeiten ? zeiten[n - 1] || `${d.nachts} (${n}.)` : s('ort', { n }),
+    ort: n => zeiten ? zeiten[Math.max(n, 1) - 1] || `${d.nachts} (${n}.)` : s('ort', { n }),
     name: (id, kampf) => T.gegner[id == 'KLEIN' && kampf && kampf.some(g => DATEN.gegner[g].id == 'B_RUFER') ? 'KLEIN_RUF' : id] };
   /* Name einer Karte in dieser Welt; Blau wird mit jeder Stufe sicherer. Transparent hat keine Namen. */
   T.karte = (id, st) => { const n = KARTENNAMEN[nr][id]; if (!n) return ''; const l = n.split(' / '); return l[Math.min(st, l.length - 1)]; };
@@ -15,7 +15,7 @@ const sprache = nr => {
   T.schritt = (op, n, m, w) => s(op == 'ANG' && m > 1 ? 's_ANG_M' : 's_' + op, { n, m, w, g: op == 'RUF' ? d.KLEIN_RUF : '' });
   T.eigen = (k, n, w, e = 1) => s('e_' + k, { n, w, e, k: n + 1 });
   /* alle Eigenarten eines Gegenübers als Sätze; f rechnet Werte auf die jetzige Schwere um */
-  T.eigenarten = (x, f) => Object.entries(x.eigen).map(([k, n]) => k == 'GUT' ? '' : k == 'HILFT' ? s('e_HILFT' + x.eigen.GUT, { n, w: f(n), r: DATEN.grund.HILFE_RUNDEN }) : k == 'BAUT' ? s('e_BAUT', { g: T.gegner[DATEN.gegner[n].id] }) : T.eigen(k, n, f(n), f(1))).filter(Boolean);
+  T.eigenarten = (x, f) => Object.entries(x.eigen).map(([k, n]) => k == 'GUT' ? '' : k == 'HILFT' ? s('e_HILFT' + x.eigen.GUT, { n, w: f(n), r: DATEN.grund.HILFE_RUNDEN }) : k == 'BAUT' ? s('e_BAUT', { g: T.gegner[DATEN.gegner[n].id], n: DATEN.gegner[n].eigen.ENTSPANNT }) : T.eigen(k, n, f(n), f(1))).filter(Boolean);
   T.gib = Object.fromEntries(['LEBEN', 'STRESS', 'BEUTE'].map(k => [k, n => s('gib_' + k, { n })]));
   T.bekomme = Object.fromEntries(['LEBEN', 'STRESS', 'BEUTE', 'UPGRADE', 'ENTSORGEN', 'KOPIE', 'KARTE'].map(k => [k, n => s('bek_' + (k == 'ENTSORGEN' && n == 1 ? 'ENTSORGEN1' : k), { n, st: T.st[n] })]));
   /* Wirkung mit dem wirklichen Wert w; ziel: false, wenn der Wert vom noch offenen Ziel abhängt */

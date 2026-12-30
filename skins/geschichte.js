@@ -117,16 +117,17 @@ const erzaehler = nr => ERZAEHLER[nr] = ERZAEHLER[nr] || (() => {
   })();
   const ruf = x => x && x.t == 'k' && DATEN.kaempfe[x.id].g.some(a => id(a) == 'B_RUFER');
   /* ein bestimmter Gegner (Art * 10 + Nummer), mit Nummer nur, wenn es im Kampf mehrere davon gab */
-  const wer = (w, x) => { if (!w) return { g: '…', a: '…', d: '…', er: 'es', G: '…' }; const art = Math.floor(w / 10), n = name(id(art) == 'KLEIN' && ruf(x) ? 'KLEIN_RUF' : id(art)), viele = x && x.t == 'k' && ((DATEN.kaempfe[x.id].g.filter(g => g == art).length > 1) || ruf(x) && id(art) == 'KLEIN' || id(art) == 'TEIL'), nr = viele ? ' ' + w % 10 : ''; return { ...n, g: n.g + nr, a: n.a + nr, d: n.d + nr, G: gross(n.g) + nr }; };
+  const sache = a => Q.sachen.split(',').includes(id(a));   /* Sachen, Tiere, Wetter: Wo sie nicht reifen oder unterschreiben können, gilt der Satz mit +SACHE */
+  const wer = (w, x) => { if (!w) return { g: '…', a: '…', d: '…', er: 'es', G: '…' }; const art = Math.floor(w / 10), n = name(id(art) == 'KLEIN' && ruf(x) ? 'KLEIN_RUF' : id(art)), viele = x && x.t == 'k' && ((DATEN.kaempfe[x.id].g.filter(g => g == art).length > 1) || ruf(x) && id(art) == 'KLEIN' || id(art) == 'TEIL'), nr = viele ? ' ' + w % 10 : ''; return { ...n, g: n.g + nr, a: n.a + nr, d: n.d + nr, G: gross(n.g) + nr, sache: sache(art) }; };
   /* alle Gegner eines Kampfs als Aufzählung; eins = Tätigkeitswort in der Einzahl */
-  const alle = x => { const l = DATEN.kaempfe[x.id].g, m = new Map(); for (const a of l) m.set(a, (m.get(a) || 0) + 1); const t = [...m].map(([a, n]) => { const q = name(id(a)); return n == 1 ? q.g : q.mehr == '×' ? `${{ 2: 'zweimal', 3: 'dreimal' }[n]} ${q.bloss}` : `${zw(n)} ${q.mehr}`; }), einzeln = {}; [...m].forEach(([a, n], j) => { const q = name(id(a)), p = n > 1 && q.mehr != '×'; for (const c of 'gad') einzeln[c + (j + 1)] = p ? `${zw(n)} ${q.mehr}` : q[c]; }); const eins = m.size == 1 && (l.length == 1 || t[0].includes('mal ')); return { g: t.length > 1 ? t.slice(0, -1).join(', ') + ' und ' + t[t.length - 1] : t[0], eins, ...einzeln, ...(l.length == 1 ? { er: name(id(l[0])).er, ihn: name(id(l[0])).ihn, ihm: name(id(l[0])).ihm, a: name(id(l[0])).a, d: name(id(l[0])).d } : { er: eins ? 'es' : 'sie', ihn: eins ? 'es' : 'sie', ihm: eins ? 'ihm' : 'ihnen' }) }; };
+  const alle = x => { const l = DATEN.kaempfe[x.id].g, m = new Map(); for (const a of l) m.set(a, (m.get(a) || 0) + 1); const t = [...m].map(([a, n]) => { const q = name(id(a)); return n == 1 ? q.g : q.mehr == '×' ? `${{ 2: 'zweimal', 3: 'dreimal' }[n]} ${q.bloss}` : `${zw(n)} ${q.mehr}`; }), einzeln = {}; [...m].forEach(([a, n], j) => { const q = name(id(a)), p = n > 1 && q.mehr != '×'; for (const c of 'gad') einzeln[c + (j + 1)] = p ? `${zw(n)} ${q.mehr}` : q[c]; }); const eins = m.size == 1 && (l.length == 1 || t[0].includes('mal ')); return { g: t.length > 1 ? t.slice(0, -1).join(', ') + ' und ' + t[t.length - 1] : t[0], eins, sache: sache(l[0]), ...einzeln, ...(l.length == 1 ? { er: name(id(l[0])).er, ihn: name(id(l[0])).ihn, ihm: name(id(l[0])).ihm, a: name(id(l[0])).a, d: name(id(l[0])).d } : { er: eins ? 'es' : 'sie', ihn: eins ? 'es' : 'sie', ihm: eins ? 'ihm' : 'ihnen' }) }; };
   const karte = (k, st) => { const n = T.karte(DATEN.karten[k].id, st), z = zeilen(k, st); return !n ? '„' + z + '“' : (nr == 2 || nr == 3 ? n : '„' + n + '“') + (z ? ` (${z.replace(/ \(([^)]*)\)/g, ', $1')})` : ''); }, zeilen = (k, st) => DATEN.karten[k].w.map(([op, n, m]) => T.wirkung(op, n[st], m[st])).filter(Boolean).join(', ');
   const kurzname = (k, st) => { const n = T.karte(DATEN.karten[k].id, st); return !n ? '„' + zeilen(k, st) + '“' : nr == 2 || nr == 3 ? n : '„' + n + '“'; };
   const NULL = '-';
   /* Satz bauen: Fassung wählen, [Gegnerzahl] und <Zahl> auflösen, einsetzen, Artikel verschmelzen */
   let dreh = 0, zahl = null; const quer = t => { let n = 0; for (const c of String(t)) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; }, partie = b => { dreh = quer(b.p); };   /* jede Partie und jeder Satz beginnt bei einer anderen Fassung; innerhalb einer Partie kommt eine Fassung erst wieder, wenn alle anderen dran waren (zahl) */
   const satz = (k, x = {}, wahl) => {
-    let t = Q[k]; if (t === undefined) throw new Error('Satz fehlt: ' + k); if (t == NULL) return ''; const l = t.split(' ¦ '); t = l[wahl == null ? 0 : ((zahl ? zahl[k] = (zahl[k] || 0) + 1 : wahl) + dreh + quer(k)) % l.length];
+    if (x.sache && Q[k + '+SACHE'] && Q[k + '+SACHE'] != NULL) k += '+SACHE'; let t = Q[k]; if (t === undefined) throw new Error('Satz fehlt: ' + k); if (t == NULL) return ''; const l = t.split(' ¦ '); t = l[wahl == null ? 0 : ((zahl ? zahl[k] = (zahl[k] || 0) + 1 : wahl) + dreh + quer(k)) % l.length];
     t = t.replace(/\[([^\]/]*)\/([^\]]*)\]/g, (_, a, b) => x.eins === false ? b : a).replace(/<([^/>]*)\/([^>]*)>/g, (_, a, b) => (x.anz ?? x.n) == 1 ? a : b).replace(/\{(\w+)\}/g, (_, q) => { if (x[q] !== undefined) return x[q]; if (q[0] != q[0].toLowerCase() && x[q.toLowerCase()] !== undefined) return gross(String(x[q.toLowerCase()])); if (q[q.length - 1] == 'z' && x[q.slice(0, -1)] !== undefined) return zw(x[q.slice(0, -1)]); throw new Error(`Satz ${k}: ${q} fehlt`); });
     return gross(t).replace(/\b([Bb]ei|[Vv]on|[Ii]n|[Zz]u) dem\b/g, (_, p) => ({ bei: 'beim', von: 'vom', in: 'im', zu: 'zum' })[p.toLowerCase()].replace(/^./, c => p[0] == p[0].toUpperCase() ? c.toUpperCase() : c));
   };
@@ -135,7 +136,7 @@ const erzaehler = nr => ERZAEHLER[nr] = ERZAEHLER[nr] || (() => {
   const auffaellig = (x, i, b) => {
     const A = alle(x), viele = DATEN.kaempfe[x.id].g.length, l = [], sag = (w, k, o = {}) => l.push([w, k, { ...A, ...o }]), anteil = x.l / Math.max(1, x.m), fertig = !!x.z;
     if (x.v && (anteil <= .15 || x.l <= 6)) sag(100 - anteil * 100, DATEN.kaempfe[x.id].rang ? 's_knapp' : 's_klein', { l: x.l, anz: x.l });
-    if (x.e) { const w = wer(x.e[0], x); sag(viele > 1 ? 55 : 80, x.e.length > 2 ? 's_hieb_mit' : 's_hieb', { h: w.g, t: x.e.length > 2 ? kurzname(x.e[2], x.e[3]) : '' }); } else if (fertig && x.n == 1 && x.tot) sag(78, 's_eins', { er: A.er });
+    if (x.e) { const w = wer(x.e[0], x); sag(viele > 1 ? 55 : 80, x.e.length > 2 ? 's_hieb_mit' : 's_hieb', { h: w.g, sache: w.sache, t: x.e.length > 2 ? kurzname(x.e[2], x.e[3]) : '' }); } else if (fertig && x.n == 1 && x.tot) sag(78, 's_eins', { er: A.er });
     if (x.fl) sag(75, x.fl[1] ? 's_flucht' : 's_flucht0', { f: wer(x.fl[0], x).g, n: x.fl[1] });
     const selbst = x.sv >= 8 && x.sv > x.v; if (selbst) sag(46 + x.sv, 's_selbst', { v: x.sv });
     if (fertig && !x.v && x.tot && !selbst) { let n = 1; for (let j = i - 1; j >= 0; --j) { const y = b.k[j]; if (y.t != 'k') continue; if (y.v || !y.z) break; ++n; } if (n >= 3 && (n % 3 == 0 || n == 5)) sag(60 + n, 's_serie', { n }); else if (x.n > 1) sag(48, 's_heil'); } if (x.v >= x.m * .22) sag(40 + 60 * x.v / x.m, 's_viel', { v: x.v }); if (x.b >= 25 && x.b >= x.v) sag(38 + Math.min(20, x.b / 6), 's_schild', { b: x.b });
@@ -170,23 +171,24 @@ const erzaehler = nr => ERZAEHLER[nr] = ERZAEHLER[nr] || (() => {
   const epilog = (b, nurVerlust) => {
     const l = b.k.filter(x => x.t == 'k'), aus = l.find(x => x.ende); if (!aus && !b.sieg) return ''; partie(b); const fertig = l.filter(x => x.z), m = {}, o = [], bosse = fertig.filter(x => DATEN.kaempfe[x.id].rang > 2 && x.tot).length;
     for (const x of l) for (const w in x.nimmt || {}) { const a = Math.floor(w / 10); if (DATEN.gegner[a]) m[a] = (m[a] || 0) + x.nimmt[w]; } const [a, n] = Object.entries(m).sort((p, q) => q[1] - p[1])[0] || [];
-    if (b.sieg && !nurVerlust) o.push(satz('e_ziel' + (b.ziel + 1), {}, 0)); if (fertig.length > 1 && !nurVerlust) o.push(satz('e_weg', { n: fertig.length, k: Math.max(...b.k.map(x => x.w ? 0 : x.o || 0)) }, 0)); if (bosse && !nurVerlust) o.push(satz('e_boss', { n: bosse }, 0)); if (a && n >= 10 && l.length > 2) o.push(satz('e_feind', { ...name(id(a)), n }, 0)); return o.join(' ');
+    if (b.sieg && !nurVerlust) o.push(satz('e_ziel' + (b.ziel + 1), {}, 0)); if (fertig.length > 1 && !nurVerlust) o.push(satz('e_weg', { n: fertig.length + b.k.filter(x => x.t == 'a').length, k: Math.max(...b.k.map(x => x.w ? 0 : x.o || 0)) }, 0)); if (bosse && !nurVerlust) o.push(satz('e_boss', { n: bosse }, 0)); if (a && n >= 10 && l.length > 2) o.push(satz('e_feind', { ...name(id(a)), n }, 0)); return o.join(' ');
   };
   const fehlt = n => n > 0 ? Q.fehlt_.replace('{n}', n) : T.d.fertig;
+  const noch = n => n > 0 ? 'noch ' + n : T.d.geschafft_;
   const schritt = (y, x) => {                               /* ein einzelner Schritt als Satz */
     const k = SCHRITT[y[0]], [, a, b, c, e] = y, w = () => wer(a, x);
     switch (k) {
     case 'karte': { const p = DATEN.karten[a].e[b]; return satz(k, { ene: T.d.ene, e: p < 0 ? c : p, t: karte(a, b) }); }
-    case 'treffer': case 'giftwirkt': { const neu = Math.max(0, e - b); return satz(k == 'treffer' && c ? b ? 'treffer_teil' : 'treffer_null' : k, { ...w(), n: b, r: c, ges: b + c, alt: Math.max(0, e), neu, fehlt: fehlt(neu) }); }
+    case 'treffer': case 'giftwirkt': { const neu = Math.max(0, e - b); return satz(k == 'treffer' && c ? b ? 'treffer_teil' : 'treffer_null' : k, { ...w(), n: b, r: c, ges: b + c, alt: Math.max(0, e), neu, fehlt: fehlt(neu), noch: noch(neu) }); }
     case 'tot': case 'dornen': return satz(k, w());
     case 'teilt': case 'wut': case 'brech': case 'klau': case 'flucht': return satz(k == 'flucht' && !b ? 's_flucht0' : k, { ...w(), f: w().g, n: b });
     case 'ruf': return satz(k, w());
     case 'helfer': return satz(k, w());
-    case 'hilft': return satz(DATEN.gegner[Math.floor(a / 10)].eigen.GUT == 1 ? 'hilft1' : 'hilft2', { ...w(), n: b, r: c });
+    case 'hilft': return satz(DATEN.gegner[Math.floor(a / 10)].eigen.GUT == 1 ? 'hilft1' : 'hilft2', { ...w(), n: b, r: c, anz: c });
     case 'wandel': { const q = wer(b, x); return satz(k, { ...w(), h: q.g }); }
     case 'bau': case 'wert': return satz(k, { ...w(), n: b, neu: c });
     case 'uhr': return satz(k, { n: a, neu: b });
-    case 'f_rue': case 'f_heil': case 'f_gift': return satz(k, { ...w(), n: b, neu: c, fehlt: fehlt(c) });
+    case 'f_rue': case 'f_heil': case 'f_gift': return satz(k, { ...w(), n: b, neu: c, fehlt: fehlt(c), noch: noch(c) });
     case 'gift': return satz(e ? 'gift_mal' : k, { ...w(), n: b, neu: c });
     case 'angriff': return satz(!c ? k : b - c ? 'angriff_teil' : 'angriff_null', { ...w(), ges: b, r: c, n: b - c, alt: e, neu: Math.max(0, e - b + c) });
     case 'giftdu': return satz(k, { n: a, alt: b, neu: Math.max(0, b - a) });
@@ -196,7 +198,7 @@ const erzaehler = nr => ERZAEHLER[nr] = ERZAEHLER[nr] || (() => {
     case 'runde_': return satz(k, { k: a });
     case 'sieg_': return satz(b ? 'sieg_leer' : k, { n: a });
     case 'l_karte': case 'l_entsorgen': case 'l_kopie': return satz(k, { t: karte(a, b) });
-    case 'l_upgrade': return satz(k, { t0: karte(a, b), t: karte(a, Math.min(2, b + 1)) });
+    case 'l_upgrade': { const p = DATEN.karten[a].e, q = Math.min(2, b + 1); return satz(k, { t0: karte(a, b), t: karte(a, q), e: p[q] != p[b] ? `, ${T.d.ene} ${p[b]} → ${p[q]}` : '' }); }
     default: return satz(k, { n: a });
     }
   };
@@ -204,7 +206,7 @@ const erzaehler = nr => ERZAEHLER[nr] = ERZAEHLER[nr] || (() => {
   /* Heimkehr: engste Stelle, beste Stelle, was davon bleibt. Liefert die Teile einzeln, jede Welt setzt sie in ihre eigene Form. */
   const kurz = (b, reise) => { partie(b);
     const l = b.k.filter(x => x.r == reise && x.t == 'k' && x.z), i = reise, o = { eng: '', best: [], mehr: [], bleibt: '' }, haupt = x => x.nimmt ? +Object.entries(x.nimmt).sort((p, q) => q[1] - p[1])[0][0] || DATEN.kaempfe[x.id].g[0] * 10 + 1 : DATEN.kaempfe[x.id].g[0] * 10 + 1, ohne = w => Math.floor(w / 10) * 10 + 1;
-    const nm = (w, x) => { const q = name(id(Math.floor(w / 10)) == 'KLEIN' && ruf(x) ? 'KLEIN_RUF' : id(Math.floor(w / 10))); return { ...q, eins: true }; };
+    const nm = (w, x) => { const q = name(id(Math.floor(w / 10)) == 'KLEIN' && ruf(x) ? 'KLEIN_RUF' : id(Math.floor(w / 10))); return { ...q, eins: true, sache: sache(Math.floor(w / 10)) }; };
     if (!l.length && b.k.some(x => x.r == reise && x.t == 'a')) return null;   /* vor dem Mitschreiben gespielt */
     if (!l.length) { o.eng = satz('h_eng3', {}, i); return o; }
     const weh = l.filter(x => x.v), eng = (weh.length ? weh : l).reduce((p, q) => q.l / q.m < p.l / p.m ? q : p), an = eng.l / eng.m; o.anteil = l[l.length - 1].z[0] / l[l.length - 1].m; o.engx = eng;

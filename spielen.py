@@ -96,7 +96,7 @@ def als_text(l):
          f"Du: {w['leben']} {l['leben']}/{l['lebenmax']} · {w['stress']} {l['stress']} (Grund {l['sockel']}, Gegenüber ×{l['gegnerfaktor']}) · {w['beute']} {l['beute']}" + (f" · Vorhaben {l['vorhaben']}/{l['vorhaben_soll']}" if l['vorhaben_soll'] else '') + f" · {w['deck']} {l['deck']}"]
     if l['regeln']: o.append('Dauerregeln: ' + ' · '.join(l['regeln']))
     if l['phase'] == 'kampf':
-        o += [f"Runde {l['runde']}: {w['ene']} {l['energie']} · {w['rue']} {l['ruestung']}" + (f" · auf dir liegt {w['g_gift']} {l['gift']}" if l['gift'] else '') + f" · Stapel {l['stapel']}, Ablage {l['ablage']}"] + ['  ' + x for x in l['hinweise']]
+        o += [f"Runde {l['runde']}: {w['ene']} {l['energie']} · {w['rue']} {l['ruestung']}" + (f" · auf dir liegt {w['gift']} {l['gift']}" if l['gift'] else '') + f" · Stapel {l['stapel']}, Ablage {l['ablage']}"] + ['  ' + x for x in l['hinweise']]
         for g in l['gegner']:
             z = '' if g.get('friedlich') else f"{w['bau_l']} {g['fehlt']}" if g.get('bau') else f"{w['g_leben']} {g['leben']}/{g['max']}" + ''.join(f' · {w[k]} {g[q]}' for k, q in (('g_rue', 'ruestung'), ('g_gift', 'gift')) if g[q])
             o.append(f"[{g['nr']}] {g['name']}" + (f': {z}' if z else '') + (f"\n    jetzt: {g['jetzt']}" if g.get('jetzt') else '') + (f"\n    danach: {' → '.join(g['danach'])}" if g.get('danach') else '') + ''.join('\n    ' + x for x in g.get('stand', []) + g['eigenarten']))
@@ -109,7 +109,7 @@ def als_text(l):
     return '\n'.join(o)
 def zeige(r, roh):
     if roh: return json.dumps(r, ensure_ascii=False, indent=1)
-    if isinstance(r, list): return '\n'.join(x if isinstance(x, str) else f"{x['mal']}× {x['code']:7}{x['name']}: {x['text']}" for x in r)
+    if isinstance(r, list): return '\n'.join(x if isinstance(x, str) else f"{x['mal']}× {x['code']:7}{x['name']} ({x['preis']}): {x['text']}" for x in r)
     if 'geschehen' in r: return '\n'.join([f"> {x['code']} ({x['text'][:60]})" + ''.join('\n    ' + y for y in x['danach']) for x in r['geschehen']] + ([f"ANGEHALTEN: {r['halt']}"] if r.get('halt') else []) + ['', als_text(r['lage'])])
     return als_text(r) if 'zuege' in r else '\n'.join(f'{k}: {" | ".join(v) if isinstance(v, list) else v}' for k, v in r.items() if v)
 def tu(p, was, a):
