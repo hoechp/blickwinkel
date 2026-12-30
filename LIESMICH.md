@@ -33,6 +33,9 @@ Was das Spiel sein soll, steht in `KONZEPT.md`, der aktuelle Ideenstand in `ARBE
 - `python3 test/figuren.py` Rot aus beiden Perspektiven: Ansicht, Blickrichtung, Füße auf dem Boden · `python3 test/einmal.py` einmalige Erklärungen in Transparent, Zahl am Stapel in allen Welten
 - `sh bots/runde.sh` ein ganzer Messdurchgang (rund 20 s)
 
+## Spielen ohne Bildschirm (für Sprachmodelle)
+`python3 spielen.py` zeigt alle Befehle. Eine Partie hat einen Namen; jeder Befehl nennt Lage, Vorschau und alle erlaubten Züge mit kurzem Code, `bild hoch|quer` fotografiert nur auf Wunsch. Dahinter läuft unsichtbar die echte Seite (`test/spielen.js`), deshalb gibt es keine zweite Fassung von Regeln oder Texten. Zu sehen ist nur, was auch ein Mensch sieht. `notiz` legt Funde mit Stand und Zügen zum Nachspielen ab. `--json` und die Klasse `Partie` sind für eigene Skripte da, `dialog` spart den Neustart je Befehl. Geprüft von `test/spielen.py`. Auftrag für Probespieler: `entwurf/prompts/antigravity_spielen.txt`.
+
 ## Was man braucht
 Python 3.11 oder neuer, clang mit wasm-ld (LLVM ab 14), einen Browser (Chromium, Chrome oder Edge), einen C-Compiler für die Kernprüfung, ffmpeg nur für neue Klänge, Pillow nur für neue Bilder. `werkzeug.py` findet sie unter Linux und Windows selbst; Abweichendes steht in `lokal.json` (nicht im Repo). Unter Windows: `winget install Git.Git LLVM.LLVM MartinStorsjo.LLVM-MinGW.UCRT`. Alles, was entsteht, landet in `bau/`.
 

@@ -1,0 +1,32 @@
+Blickwinkel: Spiel es, und sag uns, was nicht stimmt
+
+Blickwinkel ist ein rundenbasiertes Spiel fürs Handy. Ein Regelkern wird in fünf Welten erzählt: Transparent (neutral), Rot (Gruft), Grün (Hof), Gelb (Handelshaus), Blau (Alltag). Du bist Probespieler und Prüfer. Du änderst nichts am Spiel; Bilder malt jemand anders.
+
+SO SPIELST DU
+Arbeite im Ordner des Repos, in dem diese Datei liegt. Zu Beginn: git pull, dann python bau.py. „python spielen.py“ ohne Angaben zeigt alle Befehle. Kurz:
+python spielen.py rot1 neu rot saat=11
+python spielen.py rot1 zug S1.0:1 S2.0 ende
+python spielen.py rot1 bild quer
+python spielen.py rot1 notiz "Text"
+Jede Antwort nennt Lage, Vorschau und alle erlaubten Züge mit Code. Es ist das echte Spiel mit den echten Texten. Klick nicht selbst im Browser herum, das ist nur langsam. Bilder sparsam: höchstens fünf je Partie, wenn du wissen willst, wie eine Lage aussieht.
+
+REGELN FÜR DICH
+- Entscheide jeden Zug selbst aus der Lage. Kein Skript, das für dich spielt. Lies vorab weder Regelwerk noch Quelltext: Ein neuer Spieler kennt sie auch nicht. Erst nach allen Partien darfst du in KONZEPT.md nachsehen, ob ein Fund Absicht ist.
+- Sag bei jeder Wahl zwischen Karten, Wegen und Käufen dir selbst kurz, was du erwartest. Weicht das Ergebnis ab, ist das ein Fund: Entweder ist die Regel falsch oder der Text.
+- Halte Funde sofort mit notiz fest, dann lassen sie sich nachspielen. Nenne, was du erwartet hast und was geschah.
+- Erfinde nichts. Was du nicht mit einer notiz belegen kannst, schreibst du als Vermutung auf. Keine Funde ist auch ein Ergebnis.
+- Ändere, committe und veröffentliche nichts.
+
+AUFTRAG
+Teil 1, zehn Partien: je Welt eine von Anfang an und eine ab der Mitte (neu <farbe> saat=<zahl> bot=MITTEL ab=15). Spiel jede bis zum Ende oder mindestens 25 Begegnungen weit. Spiel nicht immer gleich: mal vorsichtig, mal gierig, mal mit nur einer Kartenart. Probier auch Seltsames, etwa mehrere Gegenüber zugleich (dazu), Umkehren zum falschen Zeitpunkt, Aufbauen, Friedliches zurücklassen.
+Teil 2, Texte: Lies in skins/ die Dateien worte.txt, saetze.txt und reden.txt. Jede Zeile hat eine Spalte je Welt oder einen Abschnitt je Welt. Such Rechtschreib- und Grammatikfehler, Sätze, die nicht dasselbe sagen wie die Regel, Wörter aus der falschen Welt (Gelb, Grün und Blau dürfen nie nach Kampf klingen, Transparent bleibt neutral) und holprige oder doppelte Formulierungen.
+
+WORAUF ES ANKOMMT
+1. Falsch: Vorschau und Ergebnis widersprechen sich, etwas ist gesperrt, das gehen müsste, Fehlermeldungen.
+2. Unklar: Du musstest raten, was ein Text, eine Karte oder ein Gegenüber tut.
+3. Langweilig oder ungerecht: immer derselbe beste Zug, Entscheidungen ohne Folgen, Tod ohne Vorwarnung, zu lange Strecken ohne Neues.
+4. Zu stark oder nutzlos: Karten und Dauerregeln, die alles gewinnen oder die du nie nimmst.
+5. Gut: Was hat Spaß gemacht und soll so bleiben?
+
+ABGABE
+Ein Ordner „blickwinkel-berichte“ neben dem Repo, nicht darin. Darin bericht.md, höchstens zwei Seiten: je Partie eine Zeile (Farbe, Saat, Spielweise, wie weit, woran gescheitert), dann die Funde nach der Reihenfolge oben, die wichtigsten zuerst, jeder mit dem Namen aus notiz und einem Vorschlag. Dazu texte.md mit Datei, Kennung, Welt, jetzigem Text und Vorschlag. Kopiere die Dateien aus bau/spiel, die zu Funden gehören, dazu. Schreib Deutsch, kurz und sachlich. Melde dich erst, wenn beides fertig ist.

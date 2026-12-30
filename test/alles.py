@@ -10,6 +10,7 @@ zaeh.py finger 1
 zaeh.py lang
 klang.py
 skins.py
+spielen.py
 worte.py gelb
 worte.py transparent
 worte.py rot
