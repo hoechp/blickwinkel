@@ -28,7 +28,7 @@ GRUND = dict(
     FUND_TIEFE=6,         # % je Tiefe, dass eine angebotene Karte schon verbessert ist
     BEUTE_TIEFE=3,        # Beute je Kampf auf dem Hinweg zusätzlich: Tiefe * n / 2
     START_STUFE=1,        # Stufe der drei Karten zur Wahl am Anfang
-    GEGNER_PROZENT=70,    # Gegnerwerte bei 0 Stress in % der Tabelle unten
+    GEGNER_PROZENT=56,    # Gegnerwerte bei 0 Stress in % der Tabelle unten
 )
 
 # ------------------------------------------------ Karten: Bauart, Seltenheit (3 häufig, 2, 1 selten), Kosten, Wirkungen
