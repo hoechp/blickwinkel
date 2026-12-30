@@ -7,6 +7,7 @@ class Leise(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.wasm': 'application/wasm', '.webp': 'image/webp', '.mp3': 'audio/mpeg'}
     def log_message(self, *a): pass
 class Lieferant(http.server.ThreadingHTTPServer):
+    request_queue_size = 256   # Vorrat an wartenden Verbindungen; mit den üblichen fünf wies der Server unter Last Bilder ab (ERR_CONNECTION_REFUSED)
     def handle_error(self, *a): pass                                 # der Browser bricht beim Schließen Übertragungen ab
 class Seite:
     def __init__(s, breite=1280, hoehe=800, dunkel=False, handy=False, dichte=1, thema=None, ordner=W + '/bau/web', ruhig=False, vorab=''):
