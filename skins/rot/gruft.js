@@ -27,7 +27,8 @@ const GRUFT = (() => {
       if (S.wendet) { const i = R.bild(`rot/figuren_hoch/${n}_dreh`); if (i) return { i, echt: false, steil: true, n: `hoch ${n}_dreh` }; }
       if (S.steil && R.hat(`rot/figuren_hoch/${n}_${a.id == 'BAU' ? pose : 'stehen'}`)) return suche(n, a.id == 'SOELDNER' && a.hilft && pose == 'stehen' ? 'hilft' : pose, true) || { i: null, echt: false, steil: true, n: '-' };
     }
-    return suche(n, pose, false) || { i: R.eigen('rot-' + n, a.held != null ? held(a.held) : feind(a.id, a.boss)), echt: false, n: 'rot-' + n };
+    /* Bis das gemalte Bild geladen ist, steht auch quer niemand da: Die alte Zeichnung hätte keine Fackel */
+    return suche(n, pose, false) || (a.id != 'BAU' && R.hat(`rot/figuren/${n}_stehen`) ? { i: null, echt: false, n: '-' } : 0) || { i: R.eigen('rot-' + n, a.held != null ? held(a.held) : feind(a.id, a.boss)), echt: false, n: 'rot-' + n };
   };
   /* Alle Bilder schauen nach links. Von der Seite dreht sich nur, wer für einen kämpft; hochkant, wer links vom Helden steht: Er schaut nach rechts zu ihm. Schatten und Lichtkante rechnen das mit */
   const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE)$/;
