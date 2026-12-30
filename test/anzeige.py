@@ -9,7 +9,7 @@ with browser.Seite(ordner=W + '/bau/web', breite=360, hoehe=740, handy=True) as 
     s.warte(.5); s.js(HELFER + ";0")
     r = s.js("""(()=>{const F=window.FAKT,C=api.C,K=api.K,S=api.s,D=api.D,m={weg:[],basis:[],ort:[],text:[],runde:[],geloest:[],weh:[]},n={weg:0,basis:0,ort:0,text:0,runde:0,geloest:0,weh:0};
       const A0=aktiv,zeig=()=>{A0.zeige(api,[]);return document.querySelector('.feld').innerText.replace(/\\u00a0/g,' ')};aktiv={...aktiv,zeige(){}};
-      for(let p=1;p<15;++p){R=p*71;api.erster=false;api.ui={};api.neu([p*733,41],[]);if(p%3)gestaerkt();
+      for(let p=1;p<50;++p){R=p*71;api.erster=false;api.ui={};api.neu([p*733,41],[]);if(p%3)gestaerkt();
         for(let i=0;i<420&&S.phase!=C.P_ENDE;++i){const ph=S.phase,wege=ph==C.P_WEG?Array.from(S.w_art).slice(0,S.w_n).map((a,j)=>[a,S.w_id[j],S.w_stress[j]]):null,ort=F.ortZahl(),st=S.stress,re=S.reise,los=ph==C.P_BEHALTEN?F.nachAufbruch(S.stress):0;
           if(wege){const j=wege.findIndex(x=>x[0]==C.W_KAMPF);if(j>=0&&i%2){                         /* genau diesen Weg gehen: Stimmt der erste Schritt, stimmen Leben und Zahl? */
               const id=wege[j][1],da=S.g_n,vor=api.K.passt?api.K.passt(j):1,soll=D.kaempfe[id].g.map((g,q)=>[g,JSON.stringify(F.abSchritt(D.gegner[g].muster,q)[0]),F.starkBei(D.gegner[g].leben,st+wege[j][2])]);if(!vor)continue;api.zug(C.T_WAHL,j,0);
