@@ -62,32 +62,36 @@ const GRUFT = (() => {
   }
   /* Atmen: Die Figur wird in Streifen gezeichnet, die von den Füßen bis zu ihrem Scheitel immer mehr mitgehen. Kleine Tiere füllen nur den unteren Teil ihres Bilds; gemessen wird deshalb ab dem Scheitel, nicht ab dem Bildrand */
   const scheitel = new Map(), oben = g => { if (!scheitel.has(g.n)) { const c = document.createElement('canvas'); c.width = c.height = 64; const m = c.getContext('2d', { willReadFrequently: true }); m.drawImage(g.i, 0, 0, 64, 64); const d = m.getImageData(0, 0, 64, 64).data; let y = 0; for (let n = 0; y < 48; ++y) { n = 0; for (let q = 0; q < 64; ++q) n += d[(y * 64 + q) * 4 + 3] > 90; if (n > 2) break; } scheitel.set(g.n, y / 64); } return scheitel.get(g.n); };
-  const atem = (a, t) => R.ruhig() || a.sinkt || a.pose == 'gefallen' ? 0 : Math.sin(t * (a.pose == 'schwach' ? 3.3 : /^(KLEIN|TEIL$)/.test(a.id) ? 3.1 : a.boss ? 1.6 : 1.95) + a.takt);
+  /* Stein und Holz atmen nicht, der Steinwächter und das Baumwesen kaum, der Schildträger wenig (PK, 30.12.2026) */
+  const ATMET = { QUELLE: 0, BAU: 0, WAECHTER: .35, ZAEHER: .55, PANZER: .7 };
+  const atem = (a, t) => R.ruhig() || a.sinkt || a.pose == 'gefallen' ? 0 : (ATMET[a.id] ?? 1) * Math.sin(t * (a.pose == 'schwach' ? 3.3 : /^(KLEIN|TEIL$)/.test(a.id) ? 3.1 : a.boss ? 1.6 : 1.95) + a.takt);
   /* wie weit ein Punkt in Höhe k (0 Füße, 1 Scheitel) beim Einatmen steigt, sich neigt und wie viel breiter der Brustkorb dort wird */
   const zug = (a, s, at, k) => { const klein = /^(KLEIN|TEIL$)/.test(a.id), h = Math.max(klein ? 1.1 : 1.3, s * (klein ? .0078 : .0075)) * at, b = (k - .6) / .24; return [h * .5 * k * k * (a.held != null ? -1 : 1), -h * k, at * (klein ? .012 : .011) * Math.exp(-b * b)]; };
   /* Hochkant blickt man in die Tiefe, die Fackel steht vor den Gegnern. Jede Körperhöhe H wirft einen Strahl vom Licht (Höhe lh) durch die Figur: Trifft er den Boden, bevor die Wand kommt, liegt der Schatten dort, sonst steigt er von der Kante an ihr hinauf, größer und zur Seite gewandert. Beide Teile treffen sich an der Kante.
      Alle Schatten kommen deckend auf eine eigene, gröbere Leinwand und dann zusammen ins Bild: weiche Ränder, keine Nähte, nichts wird doppelt dunkel. */
   const TIEFE = .45, dunkel = document.createElement('canvas'), dx2 = dunkel.getContext('2d');
-  function wurfschatten(x, a, i, px, py, s, um, t) {
+  function wurfschatten(x, a, i, px, py, s, um, t, sch) {
     const L = S.lampe, nah = L.y - py, zf = (Math.abs(nah) < 26 ? nah < -13 ? -26 : 26 : nah) / TIEFE, zw = zf + (py - S.linie) / TIEFE, lx = L.x + R.flacker(t, 3) * 1.6, lh = L.h * (1 + R.flacker(t, 7) * .012), kopf = FUSS * s, tau = H => H >= lh * .84 ? 6 : lh / (lh - H), wand = zf > 0 && zw > zf, H0 = wand ? Math.min(kopf, lh * (1 - zf / zw)) : Math.min(kopf, lh * .84);
-    const stueck = (ha, hb, m) => { x.save(); x.transform(...m); if (um) x.scale(-1, 1); const q = 256 / s, v = (kopf - hb) * q, w = (hb - ha) * q; x.drawImage(i, 0, v, 256, w, -s / 2, -hb, s, hb - ha); x.restore(); };   /* Streifen des Umrisses zwischen zwei Körperhöhen */
+    const at = a.sinkt ? 0 : atem(a, t), zugbei = H => at ? zug(a, s, at, Math.max(0, Math.min(1, H / (kopf - sch * s)))) : [0, 0, 0];
+    const stueck = (ha, hb, m, naht = 0) => { x.save(); x.transform(...m); if (um) x.scale(-1, 1); const q = 256 / s, v = (kopf - hb) * q, w = (hb - ha) * q, [u, , br] = zugbei((ha + hb) / 2), va = zugbei(ha)[1], vb = zugbei(hb)[1]; x.drawImage(i, 0, v, 256, w, -s / 2 + u - s * br / 2, -hb + vb, s * (1 + br), hb - ha + va - vb + naht); x.restore(); };   /* Streifen des Umrisses zwischen zwei Körperhöhen; er atmet mit der Figur */
     x.globalAlpha = a.a; const n = Math.max(4, Math.min(18, Math.ceil(H0 / 6)));
     for (let k = 0; k < n; ++k) {
       const ha = k ? H0 * k / n : -.03 * s, hb = H0 * (k + 1) / n, ta = tau(Math.max(0, ha)), tb = tau(hb), ya = py - (ta - 1) * zf * TIEFE, yb = py - (tb - 1) * zf * TIEFE, d = (ya - yb) / (hb - ha), c = (tb - ta) * (px - lx) / (hb - ha);
       if (ya < -99 || ya > 9999) break; stueck(ha, hb, [(ta + tb) / 2, 0, -c, d, lx + ta * (px - lx) - c * ha, ya + d * ha]);
     }
-    if (wand && H0 < kopf) { const g = zw / zf; stueck(H0, kopf, [g, 0, 0, g, lx + g * (px - lx), S.linie - lh + g * lh]); }
+    if (wand && H0 < kopf) { const g = zw / zf, n = at ? 12 : 1; for (let k = 0; k < n; ++k) stueck(H0 + (kopf - H0) * k / n, H0 + (kopf - H0) * (k + 1) / n, [g, 0, 0, g, lx + g * (px - lx), S.linie - lh + g * lh], k ? .8 : 0); }
     x.globalAlpha = 1;
   }
   /* Der Held hält die Fackel selbst; aus seinem Umriss von hinten lässt sich sein Schatten nicht ableiten. Er ist deshalb für jede Haltung gemalt, von der Fackel aus gesehen. Das Figurenbild liegt im mittleren Drittel des doppelt so breiten Schattenbilds, oben bündig */
-  function eigenschatten(x, a, g, px, py) {
+  function eigenschatten(x, a, g, px, py, t) {
     const n = 'rot/schatten_hoch/', i = R.bild(n + g.n.replace('hoch ', '')) || R.bild(n + nenne(a) + '_stehen'), s = a.S; if (!i) return;
-    x.save(); x.globalAlpha = a.a; x.translate(px, py); if (a.sx < 0) x.scale(-1, 1); x.drawImage(i, -s * 5 / 6, -s * FUSS, s * 2, s * 4 / 3); x.restore();
+    x.save(); x.globalAlpha = a.a; x.translate(px, py); if (a.sx < 0) x.scale(-1, 1); const at = atem(a, t); x.transform(1 + at * .006, 0, at * .008, 1 + at * .012, 0, 0); x.drawImage(i, -s * 5 / 6, -s * FUSS, s * 2, s * 4 / 3); x.restore();
   }
   /* Schlagschatten, von der Fackel weg; er liegt am Boden und wird mit ihm dunkel. Im Fallen gehört er zur neuen Haltung */
   function schatten(x, a, t) {
     const g = gestalt(a, a.pose), s = a.S, px = a.x + a.dx, b = a.sinkt && a.phase && a.bogen; if (a.a <= 0 || !b && !g.i) return; let i; if (b) { const h = b.naturalHeight, n = 'fall' + b.src.slice(-15) + a.phase; if (!farbig.has(n + '#000')) { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(b, (a.phase - 1) * h, 0, h, h, 0, 0, 256, 256); i = schablone({ i: c, n }, '#000'); } else i = farbig.get(n + '#000'); } else i = schablone(g, '#000');
-    if (!i) return; if (S.wurf) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
+    if (S.wurf && a.id == 'QUELLE' && a.hilft) { x.globalAlpha = a.a; x.beginPath(); x.ellipse(px + s * .05, a.y + a.dy - s * .055, s * .35, s * .085, 0, 0, 7); x.fillStyle = '#000'; x.fill(); x.globalAlpha = 1; return; }   /* flach und rund: Der Schatten liegt dicht um den Rand */
+    if (!i) return; if (S.wurf) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t, g.i ? oben(g) : 0);
     x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (gewendet(a, g)) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
   }
   const farbe = document.createElement('canvas').getContext('2d');
@@ -128,6 +132,7 @@ const GRUFT = (() => {
     /* Tönungen (Treffer, Gift, Wut) kommen vorher auf die ganze Figur, sonst sähe man die Streifen */
     const ton = [[a.held != null ? '#5f8a24' : '#ff6a1c', !a.sinkt && a.gift ? (.10+.06*Math.sin(t*3+a.takt))*Math.min(1,.5+a.gift/12) : 0], ['#c81c10', !a.sinkt && a.wut ? Math.min(.25,.06+a.wut*.012)*(.75+.25*Math.sin(t*5+a.takt)) : 0], [a.bf, a.blitz]].filter(q => q[1] > .005);
     if (ton.length) { const w = Math.max(8, Math.round(s * Math.min(3, devicePixelRatio || 1))), c = farbe.canvas; if (c.width != w) c.width = c.height = w; farbe.globalCompositeOperation = 'source-over'; farbe.globalAlpha = 1; farbe.clearRect(0, 0, w, w); farbe.drawImage(g.i, 0, 0, w, w); farbe.globalCompositeOperation = 'source-atop'; for (const [f, k] of ton) { farbe.globalAlpha = Math.min(1, k); farbe.fillStyle = f; farbe.fillRect(0, 0, w, w); } streif(c); } else streif(g.i);
+    if (a.id == 'QUELLE' && !R.ruhig()) for (let i = 0; i < 2; ++i) { const k = (t * .32 + i * .5 + a.takt) % 1; x.globalAlpha = a.a * Math.sin(k * Math.PI) * .5; x.strokeStyle = '#d6fff6'; x.lineWidth = Math.max(.7, s * .005); x.beginPath(); x.ellipse(-.025 * s, (.755 - FUSS) * s, s * (.03 + .13 * k), s * (.008 + .033 * k), 0, 0, 7); x.stroke(); }   /* nur das Wasser bewegt sich */
     x.restore();
   }
   /* Hochformat: Im Kampf blickt man steiler hinab, die Bodenplatten reichen bis unten (Wand bis BODEN der Höhe, im Bild endet sie bei LINIE). Bilder von Orten sind nur im linken Teil gemalt; der füllt dann die Breite. */
@@ -162,14 +167,16 @@ const GRUFT = (() => {
     if (S.wurf && !S.steil) { S.lampe.y = ich.y + Math.max(46, ich.S * .5); S.lampe.h = Math.max(ich.S * .45, ich.y - ly); }   /* quer steht das Licht etwas vor den Figuren: Der Schatten geht über den Boden und die Wand hinauf */
 
     S.brennt = fs > 0 && [fx, fy];   /* für die Prüfung: Die Fackel darf nie weg sein */
+    const raum = S.wurf ? [...S.weg, ...S.h].filter(a => a.id == 'QUELLE' && a.hilft) : [];   /* Der Brunnen neben dem Helden gehört zum Raum: Er bekommt das Licht der Fackel, und der Schatten des Helden fällt über ihn */
     const alle = S.art == 'ende' ? [] : [...S.weg, ...S.l, ...S.h, ...(ich ? [ich] : [])];
-    if (S.wurf) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); const selbst = ich && S.lampe.hand && gestalt(ich, ich.pose).steil; for (const a of alle) if (a != ich || !selbst) schatten(dx2, a, t); if (selbst) eigenschatten(x, ich, gestalt(ich, ich.pose), ich.x + ich.dx, ich.y + ich.dy); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; } else for (const a of alle) schatten(x, a, t);
+    if (S.wurf) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); const selbst = ich && S.lampe.hand && gestalt(ich, ich.pose).steil; for (const a of alle) if (a != ich || !selbst) schatten(dx2, a, t); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; for (const a of raum) male(x, a, t); if (selbst) eigenschatten(x, ich, gestalt(ich, ich.pose), ich.x + ich.dx, ich.y + ich.dy, t); } else for (const a of alle) schatten(x, a, t);
     /* Dunkelheit als Lichtkarte, dann mal genommen */
     const q = 5, kb = Math.ceil(b / q), kh = Math.ceil(h / q); if (karte.width != kb || karte.height != kh) { karte.width = kb; karte.height = kh; } const irr = S.irr, fl = 1 + R.flacker(t) * (.035 + irr * .06), an = (S.art == 'ende' ? .25 : 1) * S.licht; kx.globalCompositeOperation = 'source-over'; const gr = lag ? [62, 60, 92] : [[50, 40, 48], [40, 44, 62], [48, 32, 58]][z].map((v, i) => v - irr * [28, 26, 22][i]); kx.fillStyle = `rgb(${gr.map(v => Math.max(6, v + S.blitz * 120) | 0)})`; kx.fillRect(0, 0, kb, kh); kx.globalCompositeOperation = 'lighter';
     if (kalt) { schein(kx, kalt[0] / q, kalt[1] / q, kalt[4] * .62 / q, 'rgba(142,150,186,1)', 1); schein(kx, kalt[2] / q, kalt[3] / q, kalt[4] * .3 / q, 'rgba(255,120,50,1)', .75 + R.flacker(t) * .2); } const r = (lag ? h * 1.15 : Math.max(b * .62, h) * (1.12 - irr * .52)) * fl * (.55 + .45 * an); schein(kx, lx / q, ly / q, r / q, `rgba(255,${176 - irr * 22 | 0},${104 - irr * 30 | 0},1)`, an); schein(kx, lx / q, ly / q, r * .5 / q, 'rgba(255,190,120,.8)', an);
     if (!lag && !opfer && S.art != 'ende') schein(kx, b * (steil ? .5 : .62) / q, h * (steil ? .36 : .55) / q, (steil ? h * .5 : b * .5) / q, 'rgba(190,136,116,.95)', 1 - irr * .5); for (const a of S.l) { schein(kx, (a.x + a.dx) / q, (a.y - a.S * .4) / q, a.S * .62 / q, 'rgba(150,116,104,1)', a.a * (.12 + irr * .6)); if (a.gift) schein(kx, (a.x + a.dx) / q, (a.y - a.S * .25) / q, a.S * .55 / q, 'rgba(255,120,40,.7)', Math.min(1, .3 + a.gift / 14) * (1 + R.flacker(t, a.takt) * .15)); if (a.boss) schein(kx, a.x / q, (a.y - a.S * .5) / q, a.S * .7 / q, 'rgba(150,40,30,.55)'); }
     if (S.lampe && S.lampe.hand && S.steil) schein(kx, (lx + ich.S * .3) / q, (ich.y - ich.S * .05) / q, ich.S * 1.2 * fl / q, 'rgba(255,186,120,1)', an * (1 - irr * .4));   /* und beleuchtet den Boden um ihn, darin liegt sein Schatten */
     if (S.steil && kampf) schein(kx, (lx + (b * .5 - lx) * .7) / q, (S.linie - h * .06) / q, b * .8 * fl / q, 'rgba(255,180,112,.62)', an * (1 - irr * .55));   /* die Fackel reicht bis an die Wand, davor stehen die Schatten */
+    for (const a of raum) schein(kx, (a.x + a.dx) / q, (a.y - a.S * .16) / q, a.S * .62 / q, 'rgba(150,205,190,1)', a.a * (S.steil ? .95 : .4));   /* das heilende Wasser leuchtet schwach */
     for (const p of staub.l) if (p.hell) schein(kx, p.x / q, p.y / q, p.hell / q, 'rgba(255,170,90,.8)', 1 - p.alter / p.ms);
     x.globalCompositeOperation = 'multiply'; x.imageSmoothingEnabled = true; x.drawImage(karte, -wx - 12, -wy - 12, b + 24, h + 24); x.globalCompositeOperation = 'source-over';
     // Lichtkarte betrifft Wand, Pfeiler und Boden. Spielfiguren bleiben lesbar.
@@ -177,7 +184,7 @@ const GRUFT = (() => {
       x.save(); x.fillStyle=S.steil?'rgba(9,8,12,.18)':'rgba(9,8,12,.32)';
       x.fillRect(-20,-20,b+40,h+40); x.restore();
     }
-    for (const a of S.weg) male(x, a, t); for (const a of S.steil ? S.l.slice().sort((p, q) => p.y + p.dy - q.y - q.dy) : S.l) male(x, a, t); for (const a of S.h) male(x, a, t); if (ich) male(x, ich, t);
+    for (const a of S.weg) if (!raum.includes(a)) male(x, a, t); for (const a of S.steil ? S.l.slice().sort((p, q) => p.y + p.dy - q.y - q.dy) : S.l) male(x, a, t); for (const a of S.h) if (!raum.includes(a)) male(x, a, t); if (ich) male(x, ich, t);
     staub.geh(x, dt);
     if (!lag && !opfer && S.art != 'ende') ziehe(ort(z, 'vorn'), 1.55, true);
     /* was selbst leuchtet, kommt nach der Dunkelheit */
@@ -342,7 +349,7 @@ const GRUFT = (() => {
     const neu = L.map((g, i) => { const da = basis[i], p = ort(i), a = da && da.id == g.id && !da.geht ? da : figur({ id: g.id, boss: g.boss }); a.links = links[i]; a.kopf = koepfe && koepfe[i]; a.schwer = koepfe && koepfe.schwer[i]; hin(a, koepfe ? koepfe[i] - (mass(g.id)[0] - .5) * gr[i] * (links[i] ? -1 : 1) : p.x, p.y - 3 - hebt(i), gr[i], a != da); a.teil = g.teil; a.max = g.max; a.gift = g.gift; a.wut = g.wut; return a; });
     if (m.art == 'kampf' && neu.length) { const nr = S.bodennr = (S.bodennr || 0) + 1, soll = Math.max(.2, (Math.min(...orte.map((p, i) => p.y - (S.hoch && L[i] ? hebt(i) * .5 : 0))) - Math.max(14, R0.height * .09)) / R0.height), von = S.boden; if (!von || alt != 'kampf' || gedreht || R.ruhig()) S.boden = soll; else if (Math.abs(von - soll) > .005) z.neben(260, k => { if (S.bodennr == nr) S.boden = von + (soll - von) * R.weich(k); }); }
     /* Helfer stehen neben dir; wer eben noch gegenüber stand, geht hinüber */
-    const hp = [...el.querySelectorAll('.hfig')].map(platz), hda = S.h.slice(); S.h = (m.helfer || []).map((h, i) => { const j = hda.findIndex(q => q.id == h.id), a = j < 0 ? figur({ id: h.id }) : hda.splice(j, 1)[0], p = hp[i] || { x: S.b * .3, y: R0.height, h: 90, b: 90 }; a.hilft = 1; a.dreh = h.id == 'SOELDNER'; a.pose = h.id == 'QUELLE' ? 'hilft' : 'stehen'; a.gift = a.wut = 0; hin(a, p.x, p.y - 2, Math.min(p.h * 1.12, p.b * 1.7), j < 0); return a; }); for (const a of hda) if (!S.weg.includes(a)) S.weg.push(a), z.neben(600, (k, aus) => { a.a = 1 - k; if (aus) S.weg = S.weg.filter(q => q != a); });
+    const hp = [...el.querySelectorAll('.hfig')].map(platz), hda = S.h.slice(); S.h = (m.helfer || []).map((h, i) => { const j = hda.findIndex(q => q.id == h.id), a = j < 0 ? figur({ id: h.id }) : hda.splice(j, 1)[0], p = hp[i] || { x: S.b * .3, y: R0.height, h: 90, b: 90 }; a.hilft = 1; a.dreh = h.id == 'SOELDNER'; a.pose = h.id == 'QUELLE' ? 'hilft' : 'stehen'; a.gift = a.wut = 0; const tief = S.hoch && h.id == 'QUELLE' ? p.h * .3 : 0; hin(a, p.x + tief * .25, p.y - 2 - tief, Math.min(p.h * 1.12, p.b * 1.7) * (tief ? .92 : 1), j < 0); return a; }); for (const a of hda) if (!S.weg.includes(a)) S.weg.push(a), z.neben(600, (k, aus) => { a.a = 1 - k; if (aus) S.weg = S.weg.filter(q => q != a); });
     // Vor dem ersten Schlag asynchron laden. Kein Warten in der Spielschleife.
     const o = S.hoch ? '_hoch' : ''; for (const a of neu) { R.bild(`rot/effekte${o}/${nenne(a)}`); for (const p of ['getroffen', 'angriff']) R.bild(`rot/figuren${o}/${nenne(a)}_${p}`); }
     for (const a of S.ich ? [S.ich, ...neu] : neu) { R.bild(`rot/figuren_hoch/${nenne(a)}_dreh`); R.bild(`rot/figuren${S.hoch ? '' : '_hoch'}/${nenne(a)}_stehen`); }   /* damit das Drehen des Geräts nicht erst laden muss */
@@ -354,5 +361,5 @@ const GRUFT = (() => {
   }
   /* Vorschau ohne Bühne: Bild oder Umriss für Tore, Listen */
   const schild = (id, boss) => { const q = R.quelle(`rot/figuren/${BILD[id] || id}_${id == 'BAU' ? 3 : 'stehen'}`); return `<img class="klein" alt="" src="${q || 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(feind(id, boss))}">`; };
-  return { zeige, gehe, schild, S, gestalt, still: () => S.weg.every(a => a.a <= .03), boden: () => boden(S.b, S.hh) * S.hh };
+  return { zeige, gehe, schild, S, gestalt, atem, schatten, still: () => S.weg.every(a => a.a <= .03), boden: () => boden(S.b, S.hh) * S.hh };
 })();
