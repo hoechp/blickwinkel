@@ -1,0 +1,26 @@
+Blickwinkel, Welt Rot, Querformat: Held im Fackellicht
+
+Deine Bilder fürs Hochformat sind eingebaut und wirken großartig. Jetzt soll der Held im Querformat dieselbe Qualität bekommen. Dort sieht man ihn von der Seite, er blickt nach rechts. Er ist noch überall gleich hell, und in vier Haltungen fehlt ihm die Fackel. Regel im ganzen Spiel: Der Held hält die Fackel immer. Sie erlischt erst, wenn er scheitert.
+
+Vorlage: held0_*, held1_*, held2_* in skins/rot/bilder/figuren, je Held neun Haltungen: stehen, gehen1 bis gehen4, angriff, abwehr, getroffen, schwach. Das sind 27 Bilder. rast und gefallen bleiben, wie sie sind.
+
+1. Licht
+- Figur, Haltung, Umriss, Lage im Bild, Standlinie und Tuschestil bleiben gleich. Die Bilder müssen sich deckungsgleich austauschen lassen.
+- Licht kommt nur von der Fackel in seiner Hand. Warm beleuchtet sind die Flächen, die zu ihr zeigen, beim Stehen und Gehen also Gesicht, Brust, vorderer Arm und vordere Kanten von Rüstung und Bein.
+- Rücken, Umhang und abgewandte Seite liegen im Schatten: tiefes, dunkles Rot und kühles Dunkelgrau, kein reines Schwarz. Dieselben Farben und dieselbe Härte wie bei deinen Bildern in skins/rot/bilder/figuren_hoch, damit es beim Drehen des Handys derselbe Mann bleibt.
+- Auf dem Handy ist er im Querformat nur etwa 130 Punkte hoch. Gesicht, Waffe und Haltung müssen dabei sofort lesbar sein. Ein feiner Lichtrand darf ihn vom Hintergrund lösen.
+
+2. Fackel in jeder Haltung
+- Bei angriff, abwehr, getroffen und schwach hält er sie bisher nicht. Zeichne sie ihm in die linke Hand, glaubhaft gegriffen, und richte das Licht nach ihrem Ort. Der übrige Umriss bleibt.
+- Sie zeigt immer nach oben oder schräg nach oben und verdeckt weder Gesicht noch Waffe. Als Anhalt dienen deine Hochformat-Bilder derselben Haltung.
+- Sense und Hammer führt er in diesen Haltungen bisher beidhändig. Künftig schwingt er sie allein mit der rechten Hand und mit voller Wucht: Er ist ein Held, das darf mächtig aussehen. Die linke Hand gehört immer der Fackel. Beide Arme darfst du dafür neu zeichnen, Waffe und Schlagrichtung bleiben.
+- Ohne Flamme, die zeichnet das Spiel.
+
+Schatten brauchst du diesmal nicht zu malen: Von der Seite stimmt der Umriss, das Spiel wirft ihn selbst auf Boden und Wand.
+
+Format: 720 × 720, durchsichtig, Dateinamen wie die Vorlagen. Dazu platzierung.json wie beim letzten Mal, je Haltung mit kopf (Flammenansatz als Anteil an Breite und Höhe) und sichtbar.
+
+Ablauf
+Stufe 1 ist eine Probe mit held0_stehen, held0_angriff und held2_angriff. Setz sie vor gewoelbe_hinten neben einen Gegner aus skins/rot/bilder/figuren und sieh sie dir bei 780 × 150 Punkten an. Bessere nach, bis Licht und Griff stimmen, und zeig mir das Bild. Nach meinem Ja machst du den Rest in einem Zug fertig.
+
+Ablage: Ordner rot-licht-quer in deiner Werkstatt mit fertig/, probe/, platzierung.json und stand.md. Am Spiel selbst änderst du nichts, eingebaut wird es von Claude.

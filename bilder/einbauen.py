@@ -9,10 +9,18 @@ def hochkant(p):                                                                
     o = f'{W}/skins/rot/bilder/' + '/'.join(p.replace(os.sep, '/').split('/')[-2:])[:-4] + '.webp'; i = Image.open(p).convert('RGBA'); g = 900 if os.path.basename(p).startswith(('B_', 'DIEB')) else 720
     if 'figuren' in o and i.width > g: i = i.resize((g, g), Image.LANCZOS)
     os.makedirs(os.path.dirname(o), exist_ok=True); i.save(o, quality=80, method=6); return os.path.getsize(o)
+def licht(p):                                                                    # Held im Fackellicht, sein Schatten, Böden fürs Hochformat
+    n = os.path.basename(p)[:-4]; i = Image.open(p); art, g, q = ('orte', (1536, 1152), 80) if n.endswith('_boden') else ('schatten_hoch', (1080, 720), 60) if n.endswith('_schatten') else ('figuren_hoch', (720, 720), 82)
+    o = f'{W}/skins/rot/bilder/{art}/{n.removesuffix("_schatten")}.webp'; os.makedirs(os.path.dirname(o), exist_ok=True); (i if i.size == g else i.resize(g, Image.LANCZOS)).save(o, quality=q, method=6); return os.path.getsize(o)
+if w == 'rot-licht':  # python3 bilder/einbauen.py rot-licht: Ordner rot_licht in lokal.json mit fertig/ und platzierung.json
+    import concurrent.futures; Q = werkzeug.L.get('rot_licht') or sys.exit('In lokal.json fehlt rot_licht'); l = sorted(glob.glob(Q + '/fertig/*.png'))
+    with concurrent.futures.ThreadPoolExecutor(6) as pool: m = sum(pool.map(licht, l))
+    f = {k: [*v['fackel']['kopf'], v['fackel']['boden_y'], v['fackel']['hoehe'], int(v['fackel']['sichtbar'])] for k, v in json.load(open(Q + '/platzierung.json', encoding='utf-8'))['haltungen'].items()}
+    open(f'{W}/skins/rot/fackel_hoch.js', 'w', encoding='utf-8', newline='\n').write('/* Rot hochkant, je Haltung (aus bilder/einbauen.py rot-licht): Kopf der Fackel als Anteil am Figurenbild, wo ihr Licht auf dem Boden steht, wie hoch es für die Schatten der Gegner ist, ob die Flamme zu sehen ist */\nconst ROTFACKEL_HOCH = ' + json.dumps(f) + ';\n')
+    print(f'{len(l)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
 if w == 'rot-hoch':   # python3 bilder/einbauen.py rot-hoch: eigener Ordner (rot_hoch in lokal.json) mit figuren_hoch, effekte_hoch und fackel.json
-    import concurrent.futures; Q = werkzeug.L.get('rot_hoch') or sys.exit('In lokal.json fehlt rot_hoch: der Ordner mit figuren_hoch und effekte_hoch'); l = sorted(glob.glob(Q + '/*_hoch/*.png'))
+    import concurrent.futures; Q = werkzeug.L.get('rot_hoch') or sys.exit('In lokal.json fehlt rot_hoch: der Ordner mit figuren_hoch und effekte_hoch'); l = [p for p in sorted(glob.glob(Q + '/*_hoch/*.png')) if not os.path.basename(p).startswith('held')]   # der Held kommt aus rot-licht
     with concurrent.futures.ThreadPoolExecutor(6) as pool: m = sum(pool.map(hochkant, l))
-    f = {k: v for k, v in json.load(open(Q + '/fackel.json', encoding='utf-8')).items() if v}; open(f'{W}/skins/rot/fackel_hoch.js', 'w', encoding='utf-8', newline='\n').write('/* Rot hochkant: Kopf der Fackel als Anteil am Figurenbild, je Haltung (aus bilder/einbauen.py). Fehlt eine Haltung, ist keine Fackel im Bild */\nconst ROTFACKEL_HOCH = ' + json.dumps(f) + ';\n')
     print(f'{len(l)} Bilder eingebaut, {m // 1024} KB'); sys.exit()
 os.makedirs(Z + '/roh', exist_ok=True); subprocess.run([sys.executable, H + '/auftrag.py', Z], check=True, stdout=subprocess.DEVNULL); liste = {x['datei']: x for x in json.load(open(Z + '/liste.json', encoding='utf-8')) if x['datei'].startswith(w + '/') and x['stufe'] <= st}
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()

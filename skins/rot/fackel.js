@@ -1,4 +1,4 @@
 /* Rot: wo die Fackel je Haltung sitzt, als Anteil am quadratischen Figurenbild. Zwei Zahlen: Kopf der Fackel, die schon im Bild ist. Drei Zahlen: Fuß und Neigung einer Fackel, die das Spiel dazusetzt (figuren/fackel, 23 % der Bildhöhe). Fehlt eine Haltung beim Gehen, gilt die vom Stehen */
-const ROTFACKEL = { held0_stehen: [.815, .185], held0_gehen1: [.834, .19], held0_gehen2: [.79, .16], held0_gehen3: [.82, .195], held0_gehen4: [.786, .17], held0_angriff: [.235, .5, -.12], held0_abwehr: [.93, .945, .05], held0_getroffen: [.665, .175, .45], held0_schwach: [.93, .945, .05],
-  held1_stehen: [.85, .195], held1_angriff: [.10, .945, -.05], held1_abwehr: [.93, .945, .05], held1_getroffen: [.80, .46, .75], held1_schwach: [.93, .945, .05],
-  held2_stehen: [.815, .185], held2_angriff: [.10, .945, -.05], held2_abwehr: [.93, .945, .05], held2_getroffen: [.80, .44, .75], held2_schwach: [.93, .945, .05] };
+const ROTFACKEL = { held0_stehen: [.815, .185], held0_gehen1: [.834, .19], held0_gehen2: [.79, .16], held0_gehen3: [.82, .195], held0_gehen4: [.786, .17], held0_angriff: [.275, .55, -.18], held0_abwehr: [.655, .66, .75], held0_getroffen: [.62, .24, .4], held0_schwach: [.62, .72, .6],
+  held1_stehen: [.85, .195], held1_angriff: [.765, .73, .12], held1_abwehr: [.71, .665, .6], held1_getroffen: [.69, .22, .4], held1_schwach: [.745, .74, .4],
+  held2_stehen: [.815, .185], held2_angriff: [.735, .74, .02], held2_abwehr: [.69, .55, .75], held2_getroffen: [.70, .21, .4], held2_schwach: [.735, .69, .4] };

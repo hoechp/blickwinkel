@@ -33,7 +33,7 @@ const GRUFT = (() => {
   const gewendet = (a, g) => !!(g.steil ? a.links : a.dreh), OHNESEITE = /^(BAU|QUELLE)$/;
   const fallbild = a => { const n = BILD[a.id] || a.id; return S.steil && R.bild('rot/effekte_hoch/' + n) || R.bild('rot/effekte/' + n); };
   /* Fackel in der Hand: Anteil an Breite und Höhe des Bilds, je Haltung; wird beim Einbau der Bilder nachgeführt */
-  const FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
+  const STAB = .23, FACKEL = { ...ROTFACKEL }; for (const k in ROTFACKEL_HOCH) FACKEL['hoch ' + k] = ROTFACKEL_HOCH[k];
   /* einfarbige Schablonen für Schatten, Treffer und Gift */
   const farbig = new Map(), schablone = (g, f) => { const k = g.n + f; let c = farbig.get(k); if (!c && g.i) { if (farbig.size > 48) farbig.clear(); c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.drawImage(g.i, 0, 0, 256, 256); x.globalCompositeOperation = 'source-in'; x.fillStyle = f; x.fillRect(0, 0, 256, 256); farbig.set(k, c); } return c; };
 
@@ -79,28 +79,15 @@ const GRUFT = (() => {
     if (wand && H0 < kopf) { const g = zw / zf; stueck(H0, kopf, [g, 0, 0, g, lx + g * (px - lx), S.linie - lh + g * lh]); }
     x.globalAlpha = 1;
   }
-  /* Der Held hält die Fackel selbst, seitlich neben sich. Von dort aus sieht man ihn im Profil, und genau das zeigen seine Bilder fürs Querformat. Sein Schatten ist deshalb dieser Umriss derselben Haltung (ohne die Fackel), auf den Boden geworfen: Er setzt am hinteren Fuß an, folgt der Blickrichtung in die Tiefe und wird vom Licht weg immer größer und blasser, bis zum Kopf (PK, 30.12.2026).
-     PROFIL: wo im Querbild der Fuß steht, der hochkant vorn beim Betrachter ist. Die Lampe steht für den Schatten etwas höher und weiter weg als gemalt, sonst läge der Kopf weit außerhalb des Bilds */
-  const PROFIL = [{ stehen: .3, angriff: .11, abwehr: .22, getroffen: .37, schwach: .36, gehen1: .2, gehen2: .51, gehen3: .18, gehen4: .61 }, { stehen: .24, angriff: .12, abwehr: .25, getroffen: .36, schwach: .45, gehen1: .2, gehen2: .5, gehen3: .2, gehen4: .6 }, { stehen: .31, angriff: .09, abwehr: .3, getroffen: .4, schwach: .47, gehen1: .24, gehen2: .57, gehen3: .25, gehen4: .63 }];
-  const fuesse = new Map(), fussort = g => { if (!fuesse.has(g.n)) { const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const m = c.getContext('2d', { willReadFrequently: true }); m.drawImage(g.i, 0, 0, N, N); const d = m.getImageData(0, 0, N, N).data; let n = 0, sx = 0, y = N - 1; for (; y > 0 && n < 5; --y) { n = sx = 0; for (let q = 0; q < N; ++q) if (d[(y * N + q) * 4 + 3] > 90) { ++n; sx += q + .5; } } fuesse.set(g.n, n ? sx / n / N : .4); } return fuesse.get(g.n); };
-  const profil = (held, pose) => { const n = 'held' + held + '_' + pose, k = 'profil ' + n; let c = farbig.get(k); if (c) return c; const i = R.bild('rot/figuren/' + n); if (!i) return null; c = document.createElement('canvas'); c.width = c.height = 256; const m = c.getContext('2d'), f = ROTFACKEL[n]; m.drawImage(i, 0, 0, 256, 256); if (f) m.clearRect((f[0] - .08) * 256, (f[1] - .08) * 256, 41, 77); m.globalCompositeOperation = 'source-in'; m.fillStyle = '#000'; m.fillRect(0, 0, 256, 256); farbig.set(k, c); return c; };
-  const eigen = document.createElement('canvas'), ex = eigen.getContext('2d');
-  function eigenschatten(x, a, g, px, py, t) {
-    const pose = PROFIL[a.held] && PROFIL[a.held][a.pose] != null ? a.pose : 'stehen', i = profil(a.held, pose) || profil(a.held, 'stehen'); if (!i) return;
-    const s = a.S, um = a.sx < 0 ? -1 : 1, Q = .4, B = Math.ceil(S.b * Q), HH = Math.ceil(x.canvas.height * 2 * Q), u0 = PROFIL[a.held][pose], x0 = fussort(g) - .5;
-    if (eigen.width != B || eigen.height != HH) { eigen.width = B; eigen.height = HH; } ex.setTransform(1, 0, 0, 1, 0, 0); ex.globalCompositeOperation = 'source-over'; ex.clearRect(0, 0, B, HH); ex.setTransform(Q * um, 0, 0, Q, Q * px, Q * py);
-    const VX = .74, VY = -.44, lx = -.44 + R.flacker(t, 3) * .008, ly = -.05, lh = 1.45 + R.flacker(t, 7) * .012, tau = H => lh / (lh - H), N = 30, ho = .92;
-    for (let k = 0; k < N; ++k) {   /* Streifen von den Füßen bis zum Scheitel */
-      const ha = -.03 + ho * k / N, hb = -.03 + ho * (k + 1) / N + .004, ta = tau(Math.max(0, ha)), tb = tau(hb), m = (ta + tb) / 2, ort = (q, u) => [(lx + q * (x0 + (u - u0) * VX - lx)) * s, (ly + q * ((u - u0) * VY - ly)) * s], [xa, ya] = ort(ta, .5), [xb, yb] = ort(tb, .5), h = (hb - ha) * s;
-      ex.save(); ex.transform(m * VX, m * VY, (xa - xb) / h, (ya - yb) / h, xb, yb); ex.drawImage(i, 0, (FUSS - hb) * 256, 256, (hb - ha) * 256, -s / 2, 0, s, h); ex.restore();
-    }
-    const f = ex.createRadialGradient(x0 * s, 0, s * .15, x0 * s, 0, s * 1.25); f.addColorStop(0, '#000'); f.addColorStop(.45, 'rgba(0,0,0,.86)'); f.addColorStop(1, 'rgba(0,0,0,.45)'); ex.globalCompositeOperation = 'destination-in'; ex.fillStyle = f; ex.fillRect(-9999, -9999, 19998, 19998);
-    x.globalAlpha = a.a; x.drawImage(eigen, 0, 0, B / Q, HH / Q); x.globalAlpha = 1;
+  /* Der Held hält die Fackel selbst; aus seinem Umriss von hinten lässt sich sein Schatten nicht ableiten. Er ist deshalb für jede Haltung gemalt, von der Fackel aus gesehen. Das Figurenbild liegt im mittleren Drittel des doppelt so breiten Schattenbilds, oben bündig */
+  function eigenschatten(x, a, g, px, py) {
+    const n = 'rot/schatten_hoch/', i = R.bild(n + g.n.replace('hoch ', '')) || R.bild(n + nenne(a) + '_stehen'), s = a.S; if (!i) return;
+    x.save(); x.globalAlpha = a.a; x.translate(px, py); if (a.sx < 0) x.scale(-1, 1); x.drawImage(i, -s * 5 / 6, -s * FUSS, s * 2, s * 4 / 3); x.restore();
   }
   /* Schlagschatten, von der Fackel weg; er liegt am Boden und wird mit ihm dunkel. Im Fallen gehört er zur neuen Haltung */
   function schatten(x, a, t) {
     const g = gestalt(a, a.pose), s = a.S, px = a.x + a.dx, b = a.sinkt && a.phase && a.bogen; if (a.a <= 0 || !b && !g.i) return; let i; if (b) { const h = b.naturalHeight, n = 'fall' + b.src.slice(-15) + a.phase; if (!farbig.has(n + '#000')) { const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').drawImage(b, (a.phase - 1) * h, 0, h, h, 0, 0, 256, 256); i = schablone({ i: c, n }, '#000'); } else i = farbig.get(n + '#000'); } else i = schablone(g, '#000');
-    if (!i) return; if (a == S.ich && !b && S.steil && S.lampe && S.lampe.hand) return eigenschatten(x, a, g, px, a.y + a.dy, t); if (S.steil && S.lampe) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
+    if (!i) return; if (S.wurf) return wurfschatten(x, a, i, px, a.y + a.dy, s, gewendet(a, g), t);
     x.save(); x.globalAlpha = a.a * .8; x.translate(px, a.y + a.dy); x.transform(1, 0, S.licht_x < px ? -.9 : .9, -.17, 0, -2); if (gewendet(a, g)) x.scale(-1, 1); x.drawImage(i, -s / 2, -s * FUSS, s, s); x.restore();
   }
   const farbe = document.createElement('canvas').getContext('2d');
@@ -121,6 +108,8 @@ const GRUFT = (() => {
       x.restore();
       return;
     }
+    /* Die Fackel ist nie einfach weg: Wo sie im Bild fehlt, steckt sie das Spiel in die Hand, hinter der Figur */
+    const F = a.held != null && !g.steil && S.licht > 0 && FACKEL[g.n], fb = F && F.length == 3 && R.bild('rot/figuren/fackel'); if (fb) { const hh = STAB * s; x.save(); x.translate((F[0] - .5) * s, (F[1] - FUSS) * s); x.rotate(F[2]); x.drawImage(fb, -hh * fb.naturalWidth / fb.naturalHeight / 2, -hh, hh * fb.naturalWidth / fb.naturalHeight, hh); x.restore(); }
     const at = atem(a, t), n = at ? 24 : 1, sch = at ? oben(g) : 0;
     const streif = (i, dx = 0, dy = 0) => { const W = i.naturalWidth || i.width, H = i.naturalHeight || i.height; for (let q = 0; q < n; ++q) { const [u, v, w] = at ? zug(a, s, at, Math.max(0, Math.min(1, (FUSS - (q + .5) / n) / (FUSS - sch)))) : [0, 0, 0]; x.drawImage(i, 0, H * q / n, W, H / n, X + dx + u - s * w / 2, Y + dy + s * q / n + v, s * (1 + w), s / n + (n > 1 ? .8 : 0)); } };
     const deck = (farbe,k,dx=0,dy=0) => {
@@ -149,45 +138,50 @@ const GRUFT = (() => {
     if (R.ruhig()) t = 0;
     const z = S.zone; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#050203'; x.fillRect(0, 0, b, h); const wack = S.ruck * 5, wx = wack * Math.sin(t * 71), wy = wack * Math.cos(t * 83), nah = 1 + S.nah * .13; x.save(); x.translate(b * S.nx, h * .72); x.scale(nah, nah); x.translate(-b * S.nx + wx, -h * .72 + wy);
     const steil = kampfsteil(b, h), lag = S.art == 'lager', kampf = S.art == 'kampf', bo = kampf ? boden(b, h) : 0, H = steil ? h * .5 / LINIE : Math.max(h, 270) * (kampf ? 1 - .5 * (kante(b, h) - bo) : 1), y0 = kampf ? h * bo - H * LINIE : h - H, y1v = steil ? 0 : h - H * .91, ziehe = (i, k, vorn) => { if (!i) return; const W = H * i.naturalWidth / i.naturalHeight, c = S.cam * k; const m = S.tiefer ? 40 + b * .1 : 40; for (let n = Math.floor((c - m) / W); n * W - c < b + m; ++n) { x.save(); x.translate(n * W - c, vorn && kampf ? y1v : y0); if (n & 1) { x.translate(W, 0); x.scale(-1, 1); } if (kampf && k != 1 && (steil || !vorn)) { const iw = i.naturalWidth, ih = i.naturalHeight, o = vorn ? .5 : LINIE, u = vorn ? .88 : LINIE, y1 = vorn ? H * .88 + h - H : H * LINIE, da = vorn ? H * .12 : h * (1 - bo), q = Math.min(1 - u, da / H); x.drawImage(i, 0, 0, iw, ih * o, 0, 0, W + .8, H * o); x.drawImage(i, 0, ih * u, iw, ih * q, 0, y1 - .5, W + .8, da + 1); } else x.drawImage(i, 0, 0, W + .8, H); x.restore(); } };
-    const opfer = S.art == 'schrein'; let altar = null, herd = null, kalt = null; if (lag || opfer || S.art == 'ende') { const i = R.bild(`rot/orte/${S.art}`) || (lag ? R.eigen('rot-lager', lager) : ort(z, 'hinten')); if (i) { const W = ortbreite(b, h), Hh = W * i.naturalHeight / i.naturalWidth; x.drawImage(i, 0, h - Hh, W, Hh); if (lag && R.hat('rot/orte/lager')) herd = [.171 * W, h - Hh + .822 * Hh, Hh * .15]; if (S.art == 'ende') kalt = [.13 * W, h - Hh + .70 * Hh, .213 * W, h - Hh + .735 * Hh, Hh]; if (opfer) altar = [[.153, .60, 1], [.209, .726, .62], [.2485, .796, .5]].map(q => [q[0] * W, h - Hh + q[1] * Hh, q[2] * Hh * .085]); } } else if (S.tiefer) { const y = kampf ? h * bo : h - H * (1 - LINIE); x.save(); x.translate(b / 2, y); x.scale(S.tiefer, S.tiefer); x.translate(-b / 2, -y); ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); x.restore(); } else { ziehe(ort(z, 'hinten'), .8); ziehe(ort(z, 'mitte'), 1); }
+    /* Hochkant ein eigener Boden, der am Fuß der Wand beginnt und nach vorn größer wird; waagerecht nahtlos. Ist unten weniger Platz, fehlt sein vorderer Teil */
+    const gang = () => { ziehe(ort(z, 'hinten'), .8); const i = S.hoch && R.bild(`rot/orte/${ZN[z]}_boden`); if (i) { const y = kampf ? h * bo : h - H * (1 - LINIE), da = h - y + 2, W = Math.max(b * 1.12, da * 4 / 3), iw = i.naturalWidth, m = S.tiefer ? 40 + b * .1 : 40, c = S.cam + (W - b) / 2; for (let n = Math.floor((c - m) / W); n * W - c < b + m; ++n) x.drawImage(i, 0, 0, iw, Math.min(i.naturalHeight, da / W * iw), n * W - c, y, W + .8, da); } ziehe(ort(z, 'mitte'), 1); };
+    const opfer = S.art == 'schrein'; let altar = null, herd = null, kalt = null; if (lag || opfer || S.art == 'ende') { const i = R.bild(`rot/orte/${S.art}`) || (lag ? R.eigen('rot-lager', lager) : ort(z, 'hinten')); if (i) { const W = ortbreite(b, h), Hh = W * i.naturalHeight / i.naturalWidth; x.drawImage(i, 0, h - Hh, W, Hh); if (lag && R.hat('rot/orte/lager')) herd = [.171 * W, h - Hh + .822 * Hh, Hh * .15]; if (S.art == 'ende') kalt = [.13 * W, h - Hh + .70 * Hh, .213 * W, h - Hh + .735 * Hh, Hh]; if (opfer) altar = [[.153, .60, 1], [.209, .726, .62], [.2485, .796, .5]].map(q => [q[0] * W, h - Hh + q[1] * Hh, q[2] * Hh * .085]); } } else if (S.tiefer) { const y = kampf ? h * bo : h - H * (1 - LINIE); x.save(); x.translate(b / 2, y); x.scale(S.tiefer, S.tiefer); x.translate(-b / 2, -y); gang(); x.restore(); } else gang();
     /* Lichtquelle */
     const ich = S.ich;
-    let lx = b * .13, ly = h * .5, fs = 0, hand = false;
+    let lx = b * .13, ly = h * .5, fs = 0, hand = false, am = null;
     if (altar) { [lx, ly] = altar[0]; ly -= h * .06; }
     else if (lag) { lx = herd ? herd[0] : S.feuer_x || b * .17; ly = herd ? herd[1] : h * .86; }
     else if (ich && ich.a && !kalt) {
-      // Nur eine gezeichnete Fackel trägt eine Flamme. Bei freien Händen
-      // bleibt die Lichtquelle am Standplatz, auch während des Ausfalls.
+      // Der Held hält die Fackel in jeder Haltung, ihr Licht kommt immer genau von dort.
       const g = gestalt(ich, ich.pose);
-      const stab = /_(stehen|gehen[1-4]|dreh)$/.test(g.n); hand = true;
+      const stab = g.steil ? !!FACKEL[g.n] : /_(stehen|gehen[1-4]|angriff|abwehr|getroffen|schwach)$/.test(g.n); hand = true;
       const stand = FACKEL[(g.steil ? 'hoch ' : '')+'held'+ich.held+'_stehen'] || [.815,.185];
-      const o = stab && FACKEL[g.n] || stand;
+      let o = stab && FACKEL[g.n] || stand; if (o.length == 3) o = [o[0] + STAB * .93 * Math.sin(o[2]), o[1] - STAB * .93 * Math.cos(o[2])];
       lx = ich.x + (stab ? ich.dx : 0) + (o[0]-.5)*ich.S*(ich.sx < 0 ? -1 : 1);
       ly = ich.y + (stab ? ich.dy : 0) + (o[1]-FUSS)*ich.S;
-      if (stab) { fs = ich.S*.10; const at = atem(ich, t); if (g.i && at) { const [u, v, w] = zug(ich, ich.S, at, Math.max(0, Math.min(1, (FUSS-o[1])/(FUSS-oben(g))))); lx += (u + (o[0]-.5)*ich.S*w)*(ich.sx < 0 ? -1 : 1); ly += v; } }
+      am = o; if (stab) { fs = o[4] === 0 ? 0 : ich.S*.10; const at = atem(ich, t); if (g.i && at) { const [u, v, w] = zug(ich, ich.S, at, Math.max(0, Math.min(1, (FUSS-o[1])/(FUSS-oben(g))))); lx += (u + (o[0]-.5)*ich.S*w)*(ich.sx < 0 ? -1 : 1); ly += v; } }
     }
-    S.licht_x = lx; S.linie = kampf ? h * bo : h - H * (1 - LINIE); S.lampe = ich ? { x: lx, y: ich.y + (S.linie - ich.y) * .42, h: ich.S * .62, hand, flamme: ly } : null;
+    /* die Flamme sitzt genau an der Fackel, ihr Licht gleitet beim Wechsel der Haltung nach, sonst sprängen alle Schatten */
+    const fx = lx, fy = ly; if (am) { const v = S.schein, k = !v || R.ruhig() || S.wendet || Math.abs(v.b - b) > 1 ? 1 : 1 - Math.exp(-dt * 16), zu = (a, b) => a + (b - a) * k, n = { x: lx, y: ly, o: am[2] || .47, h: am[3] || .62 }; S.schein = v ? { x: zu(v.x, n.x), y: zu(v.y, n.y), o: zu(v.o, n.o), h: zu(v.h, n.h), b } : { ...n, b }; lx = S.schein.x; ly = S.schein.y; } else S.schein = null;
+    S.licht_x = lx; S.linie = kampf ? h * bo : h - H * (1 - LINIE); S.lampe = ich ? { x: lx, y: Math.max(ich.y + (S.linie - ich.y) * .42, S.schein ? ich.y + (S.schein.o - FUSS) * ich.S : 0), h: ich.S * (S.schein ? S.schein.h : .62), hand } : null; S.wurf = !!S.lampe && (S.steil || hand);
+    if (S.wurf && !S.steil) { S.lampe.y = ich.y + Math.max(46, ich.S * .5); S.lampe.h = Math.max(ich.S * .45, ich.y - ly); }   /* quer steht das Licht etwas vor den Figuren: Der Schatten geht über den Boden und die Wand hinauf */
 
+    S.brennt = fs > 0 && [fx, fy];   /* für die Prüfung: Die Fackel darf nie weg sein */
     const alle = S.art == 'ende' ? [] : [...S.weg, ...S.l, ...S.h, ...(ich ? [ich] : [])];
-    if (S.steil && S.lampe) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); for (const a of alle) schatten(dx2, a, t); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; } else for (const a of alle) schatten(x, a, t);
+    if (S.wurf) { const B = Math.ceil(b / 2), HH = Math.ceil(h / 2); if (dunkel.width != B || dunkel.height != HH) { dunkel.width = B; dunkel.height = HH; } dx2.setTransform(1, 0, 0, 1, 0, 0); dx2.clearRect(0, 0, B, HH); dx2.scale(.5, .5); const selbst = ich && S.lampe.hand && gestalt(ich, ich.pose).steil; for (const a of alle) if (a != ich || !selbst) schatten(dx2, a, t); if (selbst) eigenschatten(x, ich, gestalt(ich, ich.pose), ich.x + ich.dx, ich.y + ich.dy); x.globalAlpha = .86; x.drawImage(dunkel, 0, 0, B * 2, HH * 2); x.globalAlpha = 1; } else for (const a of alle) schatten(x, a, t);
     /* Dunkelheit als Lichtkarte, dann mal genommen */
     const q = 5, kb = Math.ceil(b / q), kh = Math.ceil(h / q); if (karte.width != kb || karte.height != kh) { karte.width = kb; karte.height = kh; } const irr = S.irr, fl = 1 + R.flacker(t) * (.035 + irr * .06), an = (S.art == 'ende' ? .25 : 1) * S.licht; kx.globalCompositeOperation = 'source-over'; const gr = lag ? [62, 60, 92] : [[50, 40, 48], [40, 44, 62], [48, 32, 58]][z].map((v, i) => v - irr * [28, 26, 22][i]); kx.fillStyle = `rgb(${gr.map(v => Math.max(6, v + S.blitz * 120) | 0)})`; kx.fillRect(0, 0, kb, kh); kx.globalCompositeOperation = 'lighter';
     if (kalt) { schein(kx, kalt[0] / q, kalt[1] / q, kalt[4] * .62 / q, 'rgba(142,150,186,1)', 1); schein(kx, kalt[2] / q, kalt[3] / q, kalt[4] * .3 / q, 'rgba(255,120,50,1)', .75 + R.flacker(t) * .2); } const r = (lag ? h * 1.15 : Math.max(b * .62, h) * (1.12 - irr * .52)) * fl * (.55 + .45 * an); schein(kx, lx / q, ly / q, r / q, `rgba(255,${176 - irr * 22 | 0},${104 - irr * 30 | 0},1)`, an); schein(kx, lx / q, ly / q, r * .5 / q, 'rgba(255,190,120,.8)', an);
     if (!lag && !opfer && S.art != 'ende') schein(kx, b * (steil ? .5 : .62) / q, h * (steil ? .36 : .55) / q, (steil ? h * .5 : b * .5) / q, 'rgba(190,136,116,.95)', 1 - irr * .5); for (const a of S.l) { schein(kx, (a.x + a.dx) / q, (a.y - a.S * .4) / q, a.S * .62 / q, 'rgba(150,116,104,1)', a.a * (.12 + irr * .6)); if (a.gift) schein(kx, (a.x + a.dx) / q, (a.y - a.S * .25) / q, a.S * .55 / q, 'rgba(255,120,40,.7)', Math.min(1, .3 + a.gift / 14) * (1 + R.flacker(t, a.takt) * .15)); if (a.boss) schein(kx, a.x / q, (a.y - a.S * .5) / q, a.S * .7 / q, 'rgba(150,40,30,.55)'); }
-    if (S.lampe && S.lampe.hand && S.steil) schein(kx, (lx + ich.S * .3) / q, (ich.y - ich.S * .05) / q, ich.S * .95 * fl / q, 'rgba(255,170,96,.8)', an * (1 - irr * .4));   /* und beleuchtet den Boden um ihn, darin liegt sein Schatten */
+    if (S.lampe && S.lampe.hand && S.steil) schein(kx, (lx + ich.S * .3) / q, (ich.y - ich.S * .05) / q, ich.S * 1.2 * fl / q, 'rgba(255,186,120,1)', an * (1 - irr * .4));   /* und beleuchtet den Boden um ihn, darin liegt sein Schatten */
     if (S.steil && kampf) schein(kx, (lx + (b * .5 - lx) * .7) / q, (S.linie - h * .06) / q, b * .8 * fl / q, 'rgba(255,180,112,.62)', an * (1 - irr * .55));   /* die Fackel reicht bis an die Wand, davor stehen die Schatten */
     for (const p of staub.l) if (p.hell) schein(kx, p.x / q, p.y / q, p.hell / q, 'rgba(255,170,90,.8)', 1 - p.alter / p.ms);
     x.globalCompositeOperation = 'multiply'; x.imageSmoothingEnabled = true; x.drawImage(karte, -wx - 12, -wy - 12, b + 24, h + 24); x.globalCompositeOperation = 'source-over';
     // Lichtkarte betrifft Wand, Pfeiler und Boden. Spielfiguren bleiben lesbar.
     if (!lag && !opfer && !kalt) {
-      x.save(); x.fillStyle='rgba(9,8,12,.32)';
+      x.save(); x.fillStyle=S.steil?'rgba(9,8,12,.18)':'rgba(9,8,12,.32)';
       x.fillRect(-20,-20,b+40,h+40); x.restore();
     }
     for (const a of S.weg) male(x, a, t); for (const a of S.steil ? S.l.slice().sort((p, q) => p.y + p.dy - q.y - q.dy) : S.l) male(x, a, t); for (const a of S.h) male(x, a, t); if (ich) male(x, ich, t);
     staub.geh(x, dt);
     if (!lag && !opfer && S.art != 'ende') ziehe(ort(z, 'vorn'), 1.55, true);
     /* was selbst leuchtet, kommt nach der Dunkelheit */
-    if (altar) altar.forEach(([X, Y, s], i) => flamme(x, X, Y, s, t + i * 1.7, S.licht)); else if (lag) feuer(x, lx, ly, herd ? herd[2] * .80 : h * .125, t, 1, true); else if (fs && S.art != 'ende') { feuer(x, lx, ly, fs * (1.15 - irr * .42) * (.75 + .25 * an), t, Math.min(1, .6+.4*an), false); x.globalCompositeOperation = 'lighter'; schein(x, lx, ly, fs * 3.2, 'rgba(255,140,50,.30)', an * fl); x.globalCompositeOperation = 'source-over'; }
+    if (altar) altar.forEach(([X, Y, s], i) => flamme(x, X, Y, s, t + i * 1.7, S.licht)); else if (lag) feuer(x, lx, ly, herd ? herd[2] * .80 : h * .125, t, 1, true); else if (fs && S.art != 'ende') { feuer(x, fx, fy, fs * (1.15 - irr * .42) * (.75 + .25 * an), t, Math.min(1, .6+.4*an), false); x.globalCompositeOperation = 'lighter'; schein(x, fx, fy, fs * 3.2, 'rgba(255,140,50,.30)', an * fl); x.globalCompositeOperation = 'source-over'; }
     for (const p of staub.l) if (p.glut) { x.globalAlpha = 1 - p.alter / p.ms; x.globalCompositeOperation = 'lighter'; p.art(x, p, p.alter / p.ms); } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.restore();
     /* schwebender Staub im Fackelschein, Glut an Brennenden */
     if (!R.ruhig()) { if (Math.random() < dt * 7) staub.dazu({ x: lx + R.wurf(-r * .5, r * .7), y: R.wurf(h * .15, h * .85), vx: R.wurf(-5, 7), vy: R.wurf(-5, 2), ms: 2600, art: koernchen }); for (const a of S.l) if (a.gift && Math.random() < dt * Math.min(9, 2 + a.gift * .5)) staub.dazu({ x: a.x + R.wurf(-.17, .17) * a.S, y: a.y - R.wurf(.02, .4) * a.S, vx: R.wurf(-6, 6), vy: R.wurf(-34, -14), ms: 800, glut: 1, art: funke('#ff8a34', 1.5) }); if (lag && Math.random() < dt * 9) staub.dazu({ x: lx + R.wurf(-6, 6), y: ly - 8, vx: R.wurf(-8, 12), vy: R.wurf(-60, -28), ms: 1500, glut: 1, art: funke('#ffa24a', 1.1) }); }
@@ -352,7 +346,7 @@ const GRUFT = (() => {
     // Vor dem ersten Schlag asynchron laden. Kein Warten in der Spielschleife.
     const o = S.hoch ? '_hoch' : ''; for (const a of neu) { R.bild(`rot/effekte${o}/${nenne(a)}`); for (const p of ['getroffen', 'angriff']) R.bild(`rot/figuren${o}/${nenne(a)}_${p}`); }
     for (const a of S.ich ? [S.ich, ...neu] : neu) { R.bild(`rot/figuren_hoch/${nenne(a)}_dreh`); R.bild(`rot/figuren${S.hoch ? '' : '_hoch'}/${nenne(a)}_stehen`); }   /* damit das Drehen des Geräts nicht erst laden muss */
-    if (S.ich && S.hoch) for (const p of ['stehen', 'angriff', 'abwehr', 'getroffen', 'gehen1', 'gehen2', 'gehen3', 'gehen4']) { R.bild(`rot/figuren_hoch/${nenne(S.ich)}_${p}`); R.bild(`rot/figuren/${nenne(S.ich)}_${p}`); }
+    if (S.ich && S.hoch) for (const p of ['stehen', 'angriff', 'abwehr', 'getroffen', 'schwach', 'dreh', 'gehen1', 'gehen2', 'gehen3', 'gehen4']) for (const o of ['figuren', 'schatten']) R.bild(`rot/${o}_hoch/${nenne(S.ich)}_${p}`);
     if (S.ich) R.bild('rot/effekte/'+(m.art === 'lager' ? 'lager' : 'fackel'));
     if (R.ruhig()) { S.weg.length = 0; staub.l.length = 0; }
     else for (const a of S.l) if (!neu.includes(a) && !S.weg.includes(a)) { S.weg.push(a); z.neben(500, (k, aus) => { a.a = Math.min(a.a, 1 - k); if (aus) S.weg = S.weg.filter(q => q != a); }, 350); } S.l = neu;
